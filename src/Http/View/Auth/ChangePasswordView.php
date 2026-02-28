@@ -1,9 +1,10 @@
 <?php
 namespace Plinct\Cms\Http\View\Auth;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 
-class ChangePasswordView extends ComponentAbstract
+class ChangePasswordView extends TemplateViewAbstract
 {
 
 	public function index(array $data = null): void
@@ -11,7 +12,7 @@ class ChangePasswordView extends ComponentAbstract
 		$selector =	$this->getQuerystring('selector');
 		$validator = $this->getQuerystring('validator');
 		// FORM
-		$form = $this->form('changePassword',['class'=>'form formPadrao form-changePassword']);
+		$form = ComponentFactory::form('changePassword',['class'=>'form formPadrao form-changePassword']);
 		$form->action('/admin/auth/change-password')->method('post');
 		$form->content("<h3>"._('Change your password')."</h3>");
 		// HIDDEN

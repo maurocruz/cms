@@ -1,24 +1,25 @@
 <?php
 namespace Plinct\Cms\Http\View\Config;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 
-class ConfigView extends ComponentAbstract
+class ConfigView extends TemplateViewAbstract
 {
-	public function __construct(ComponentFactory $componentFactory, Template $template)
+	public function __construct(Template $template)
 	{
-		parent::__construct($componentFactory, $template);
+		parent::__construct($template);
 	}
 
 	public function index(array $data = null): void
 	{
 		$this->addHeader(
-			$this->navbar(_('Configuration'),2,[
-				'/admin/configuration' => $this->icon()->home(),
-				'/admin/thing' => _('Thing')
-				])->ready()
+			ComponentFactory::navbar()
+				->title(_('Configuration'))
+				->newTab('/admin/configuration', ComponentFactory::icon()->home())
+				->newTab('/admin/thing', _('Thing'))
+				->ready()
 		);
 		// MODULES ENABLED
 		$modulesEnabled = $this->getContext()->getModulesEnabled();

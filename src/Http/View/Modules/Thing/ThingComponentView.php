@@ -1,7 +1,6 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing;
 
-use Plinct\Cms\Domain\Config\ConfigDomain;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Contracts\ModuleComponentViewInterface;
@@ -29,7 +28,7 @@ class ThingComponentView implements ModuleComponentViewInterface
 		return $form->ready();
 	}
 
-	public static function formFragment(Form $form, array $value = null, array $excludes = []): Form
+	public static function formFragment(Form $form, array $value = null, bool $isChildren = false, array $excludes = []): Form
 	{
 		$case = 'new';
 		$idthing = null;
@@ -38,7 +37,6 @@ class ThingComponentView implements ModuleComponentViewInterface
 		$alternateName = $value['alternateName'] ?? null;
 		$description = $value['description'] ?? null;
 		$disambiguatingDescription = $value['disambiguatingDescription'] ?? null;
-		$apihost = ConfigDomain::getApiHost();
 		$url = $value['url'] ?? null;
 		$image = $value['image'] ?? null;
 		if ($value) {
@@ -79,22 +77,24 @@ class ThingComponentView implements ModuleComponentViewInterface
 		// image url
 		$form->fieldsetWithInput('image',$image, _('Image path'));
 		// additionalType
-		//$form->content("<div class='plinct-shell' data-property='additionalType' data-idhaspart='$this->idthing' data-apihost='$apihost'></div>");
+		$form->content(
+			ComponentFactory::reactShell($type)->setProperty('addtionalType')->setIdHasPart($idthing)->ready()
+		);
 		// attachments
 		if ($value) {
 			// date registered
 			$form->fieldsetWithInput("dateRegistered", $dateRegistered, _("Date registered"), "datetime-local", null, ["disabled"]);
 			// last modified
 			$form->fieldsetWithInput("lastModified", $lastModified, _("Last modified"), "datetime-local", null, ["disabled"]);
-		} /*else {
-			$accept = match ($this->type) {
+		} else {
+			$accept = match ($type) {
 				"audioObject" => "audio/*",
 				"imageObject" => "image/*",
 				"videoObject" => "video/*",
 				default => null
 			};
 			$form->fieldsetWithInput('uploadfile[]', null, _('Attachment'), 'file', null, ['accept' => $accept]);
-		}*/
+		}
 		// end form-thing-extract
 		$form->content("</div>");
 

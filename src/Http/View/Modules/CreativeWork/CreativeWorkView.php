@@ -1,34 +1,40 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\CreativeWork;
 
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
+use Plinct\Cms\Http\View\Template\Template;
 
 class CreativeWorkView extends ThingView
 {
 
+	public function __construct(Template $template)
+	{
+		parent::__construct($template);
+		//
+		$this->addHeader(CreativeWorkComponentView::navbar());
+	}
+
 	public function index(array $data = null): void
 	{
-		// NAVBAR
-		$this->addHeader(CreativeWorkComponentView::navbar());
 		// CONTENT MAIN
 		$this->addMain(
-			$this->reactShell('creativeWork')->ready()
+			ComponentFactory::reactShell('creativeWork')->ready()
 		);
 	}
 
 	public function new(array $data = null): void
 	{
-		// NAVBAR
-		$this->addHeader(CreativeWorkComponentView::navbar());
 		// CONTENT MAIN
-		$form = $this->form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
+		$form = ComponentFactory::form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
 		$this->addMain(
-			$this->box()->expandingBox(_('New creativeWork'), CreativeWorkComponentView::form($form), true)
+			ComponentFactory::box()->expandingBox(_('New creativeWork'), CreativeWorkComponentView::form($form), true)
 		);
 	}
 
 	public function edit(array $data = null): void
 	{
-		var_dump($data);
+		// TODO fazer edição aqui
+		var_dump("Fazer edição de CreativeWork aqui");
 	}
 }

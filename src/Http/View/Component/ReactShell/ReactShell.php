@@ -116,6 +116,7 @@ class ReactShell
 	 */
 	public function setIdHasPart(?int $idHasPart): ReactShell
 	{
+		if (!$idHasPart) return $this;
 		$this->setAttribute('data-idhaspart', $idHasPart);
 		return $this;
 	}

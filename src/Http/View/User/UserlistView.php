@@ -1,21 +1,21 @@
 <?php
 namespace Plinct\Cms\Http\View\User;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 
-class UserlistView extends ComponentAbstract
+class UserlistView extends TemplateViewAbstract
 {
-	public function __construct(ComponentFactory $componentFactory, Template $template)
+	public function __construct(Template $template)
 	{
-		parent::__construct($componentFactory,  $template);
+		parent::__construct($template);
 
 		// NAVBAR
-		$navbar = $this->navbar()
+		$navbar = ComponentFactory::navbar()
 			->setTitle(_("Users"))
-			->newTab("/admin/user",$this->icon()->home())
-			->newTab("/admin/user/new",$this->icon()->plus())
+			->newTab("/admin/user", ComponentFactory::icon()->home())
+			->newTab("/admin/user/new", ComponentFactory::icon()->plus())
 			->search();
 		$this->addHeader($navbar->ready());
 
@@ -26,10 +26,10 @@ class UserlistView extends ComponentAbstract
 		$items = $data['data'];
 		$orderBy = $data['queryParams']['orderBy'];
 		$ordering = $data['queryParams']['ordering'];
-		$iconEdit = $this->icon()->edit();
+		$iconEdit = ComponentFactory::icon()->edit();
 
 		$this->addMain(['tag'=>'p','content'=>sprintf(_("Showing %s items order by %s %s!"), count($items), $orderBy, $ordering )]);
-		$table = $this->table()
+		$table = ComponentFactory::table()
 			->caption(_("Users"))
 			->labels(_("Name"), _('Email'), _('Date modified'))
 			->setOrderBy($orderBy)

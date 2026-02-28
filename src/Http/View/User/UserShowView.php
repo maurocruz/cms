@@ -1,16 +1,16 @@
 <?php
 namespace Plinct\Cms\Http\View\User;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 use Plinct\Cms\Http\View\User\Component\UserPrivilegesComponentView;
 
-class UserShowView extends ComponentAbstract
+class UserShowView extends TemplateViewAbstract
 {
-	public function __construct(ComponentFactory $componentFactory, Template $template, private readonly UserPrivilegesComponentView $usePrivilegesComponentView)
+	public function __construct(Template $template, private readonly UserPrivilegesComponentView $usePrivilegesComponentView)
 	{
-		parent::__construct($componentFactory, $template);
+		parent::__construct($template);
 	}
 
 	public function index(array $data = null): void
@@ -22,7 +22,7 @@ class UserShowView extends ComponentAbstract
 		} else {
 			$name = $item['name'];
 			// NAVBAR
-			$this->navbar($name, 3);
+			ComponentFactory::navbar($name,[], 3);
 			// FROM USER
 			$this->formUser($item);
 			// PRIVILEGES
@@ -39,7 +39,7 @@ class UserShowView extends ComponentAbstract
 		$email = $item['email'];
 		$dateCreated = $item['dateCreated'];
 		$dateModified = $item['dateModified'];
-		$form = $this->form("form-user",['class'=>'box form-basic form-user']);
+		$form = ComponentFactory::form("form-user",['class'=>'box form-basic form-user']);
 		$form->action("/admin/user/update")->method('post');
 		$form->content("<h3>"._('Edit User')."</h3>");
 		// ID

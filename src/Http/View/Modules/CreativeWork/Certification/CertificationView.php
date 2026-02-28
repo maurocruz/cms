@@ -8,24 +8,24 @@ use Plinct\Cms\Http\View\Template\Template;
 class CertificationView extends CreativeWorkView
 {
 
-	public function __construct(ComponentFactory $componentFactory, Template $template)
+	public function __construct(Template $template)
 	{
-		parent::__construct($componentFactory, $template);
+		parent::__construct($template);
 		$this->addHeader(CertificationComponentView::navbar());
 	}
 
 	public function index(array $data = null, array $queryParams = []): void
 	{
 		$this->addMain(
-			$this->reactShell('certification')->setColumnsTable(['alternateName'=>_('Alternate name'),'certificationIdentification'=>_("Certification identification")])->setDataset('params',http_build_query($queryParams))->ready()
+		  ComponentFactory::reactShell('certification')->setColumnsTable(['alternateName'=>_('Alternate name'),'certificationIdentification'=>_("Certification identification")])->setDataset('params',http_build_query($queryParams))->ready()
 		);
 	}
 
 	public function new(array $data = null): void
 	{
-		$form = $this->form("form-certification",['class'=>'form-basic form-certification']);
+		$form = ComponentFactory::form("form-certification",['class'=>'form-basic form-certification']);
 		$this->addMain(
-			$this->box()->expandingBox(_('New certification'), CertificationComponentView::form($form), true)
+			ComponentFactory::box()->expandingBox(_('New certification'), CertificationComponentView::form($form), true)
 		);
 	}
 
@@ -33,9 +33,9 @@ class CertificationView extends CreativeWorkView
 	{
 		// NAVBAR
 		$this->addHeader(CertificationComponentView::navbarItem($data));
-		$form = $this->form("form-certification",['class'=>'form-basic form-certification']);
+		$form = ComponentFactory::form("form-certification",['class'=>'form-basic form-certification']);
 		$this->addMain(
-			$this->box()->expandingBox(_('Edit certification'), CertificationComponentView::form($form, 'edit', $data), true)
+			ComponentFactory::box()->expandingBox(_('Edit certification'), CertificationComponentView::form($form, 'edit', $data), true)
 		);
 	}
 }

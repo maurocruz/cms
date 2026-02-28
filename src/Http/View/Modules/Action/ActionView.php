@@ -2,6 +2,7 @@
 namespace Plinct\Cms\Http\View\Modules\Action;
 
 use Plinct\Cms\Http\Support\SupportHttp;
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Product\ProductComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
 use Plinct\Cms\Support\Support;
@@ -31,7 +32,7 @@ class ActionView extends ThingView
 		$params = http_build_query($this->getQuerystrings());
 		$apiHost = $this->getContext()->getApiHost();
 		$this->addMain(
-			$this->reactShell('action')->setApiHost($apiHost)->setColumnsTable(['object'=>_('Object')])->setDataset('params',$params)->ready()
+			ComponentFactory::reactShell('action')->setApiHost($apiHost)->setColumnsTable(['object'=>_('Object')])->setDataset('params',$params)->ready()
 		);
 	}
 
@@ -51,7 +52,7 @@ class ActionView extends ThingView
 		);
 
 		// FORM
-		$form = $this->form('form-action', ['class'=>'form-basic form-action']);
+		$form = ComponentFactory::form('form-action', ['class'=>'form-basic form-action']);
 		$this->addMain(
 			ActionComponentView::form($form, 'new', $data)
 		);
@@ -76,9 +77,9 @@ class ActionView extends ThingView
 		$this->addHeader(ActionComponentView::navbarItem($name, $idaction, ['object' => $idobject]));
 
 		// CONTENT
-		$form = $this->form('form-action', ['class'=>'form-basic form-action']);
+		$form = ComponentFactory::form('form-action', ['class'=>'form-basic form-action']);
 		$this->addMain(
-			$this->box()->expandingBox(_('Edit action'), ActionComponentView::form($form, 'edit', $data), true)
+			ComponentFactory::box()->expandingBox(_('Edit action'), ActionComponentView::form($form, 'edit', $data), true)
 		);
 	}
 }

@@ -5,12 +5,7 @@ namespace Plinct\Cms;
 use DI\Bridge\Slim\Bridge;
 use DI\ContainerBuilder;
 use Exception;
-use Plinct\Cms\Controller\Controller;
 use Plinct\Cms\Domain\Config\ConfigDomain;
-use Plinct\Cms\Helpers\Helpers;
-use Plinct\Cms\Model\Model;
-use Plinct\Cms\View\View;
-use Plinct\Tool\ToolBox;
 use Slim\App;
 
 class CmsFactory
@@ -35,7 +30,6 @@ class CmsFactory
 		$builder->addDefinitions(['settings' => $settings]);
 		// BUILD CONTAINER
 		$container = $builder->build();
-
 		// SLIM APP (middlewares and routes)
 		$slimApp = Bridge::create($container);
 		// MIDDLEWARES
@@ -45,25 +39,4 @@ class CmsFactory
 		// RETURN
 		return $slimApp;
   }
-
-	public static function controller(): Controller {
-		return new Controller();
-	}
-
-	public static function helpers(): Helpers
-	{
-		return new Helpers();
-	}
-
-	public static function model(): Model {
-		return new Model();
-	}
-
-	public static function toolBox(): ToolBox
-	{
-		return new ToolBox();
-	}
-	public static function view(): View {
-		return new View();
-	}
 }

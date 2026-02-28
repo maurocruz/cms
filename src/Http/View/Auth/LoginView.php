@@ -1,9 +1,10 @@
 <?php
 namespace Plinct\Cms\Http\View\Auth;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 
-class LoginView extends ComponentAbstract
+class LoginView extends TemplateViewAbstract
 {
 	/**
 	 * @param array|null $data
@@ -12,7 +13,7 @@ class LoginView extends ComponentAbstract
 	public function index(array $data = null): void
 	{
 		$email = $data['email'] ?? null;
-		$form = $this->form('form-login', ['class'=>'form formPadrao form-login']);
+		$form = ComponentFactory::form('form-login', ['class'=>'form formPadrao form-login']);
 		$form->action('/admin/auth/login')->method('post');
 		$form->addMandatories(['email','password']);
 		$form->content("<h3>"._('Log in')."</h3>");

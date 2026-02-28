@@ -2,11 +2,11 @@
 namespace Plinct\Cms\Http\View\User\Component;
 
 use Plinct\Cms\Application\User\UserCommand;
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 
-class UserPrivilegesComponentView extends ComponentAbstract
+class UserPrivilegesComponentView extends TemplateViewAbstract
 {
 	private array $functionOptions = [
 		'1'=>'visitor',
@@ -17,9 +17,9 @@ class UserPrivilegesComponentView extends ComponentAbstract
 	];
 	private $modulesAvailable;
 
-	public function __construct(ComponentFactory $componentFactory, Template $template, private readonly UserCommand $userCommand)
+	public function __construct(Template $template, private readonly UserCommand $userCommand)
 	{
-		parent::__construct($componentFactory, $template);
+		parent::__construct($template);
 	}
 
 	public function list(array $data = null): void
@@ -42,14 +42,14 @@ class UserPrivilegesComponentView extends ComponentAbstract
 		// USER PRIVILEGES
 		if ($data) {
 			foreach ($data as $valuePrivileges) {
-				$content[] = $this->box()->simpleBox($this->privilegesForm('edit', $valuePrivileges), _('Edit'));
+				$content[] = ComponentFactory::box()->simpleBox($this->privilegesForm('edit', $valuePrivileges), _('Edit'));
 			}
 		}
 		// NEW PRIVILEGES
 		if ($this->userCommand->comparePrivileges($data,5,'crud','all')) {
-			$content[] = $this->box()->simpleBox($this->privilegesForm('new', ['iduser'=>$user->getIduser()]), _('Add new'));
+			$content[] = ComponentFactory::box()->simpleBox($this->privilegesForm('new', ['iduser'=>$user->getIduser()]), _('Add new'));
 		}
-		return $this->box()->expandingBox(_('Privileges'),$content);
+		return ComponentFactory::box()->expandingBox(_('Privileges'),$content);
 	}
 
 	/**
@@ -65,7 +65,7 @@ class UserPrivilegesComponentView extends ComponentAbstract
 		$action = $value['action'] ?? null;
 		$namespace = $value['namespace'] ?? null;
 		$userCreator = $value['userCreator'] ?? null;
-		$form = $this->form("form-privileges",['class'=>'form-basic form-user-privileges'])
+		$form = ComponentFactory::form("form-privileges",['class'=>'form-basic form-user-privileges'])
 			->action("/admin/user/privileges/$case")->method('post');
 		// HIDDEN
 		$form->input('iduser', (string) $iduser, 'hidden');

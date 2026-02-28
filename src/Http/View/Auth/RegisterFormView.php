@@ -1,16 +1,17 @@
 <?php
 namespace Plinct\Cms\Http\View\Auth;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 
-class RegisterFormView extends ComponentAbstract
+class RegisterFormView extends TemplateViewAbstract
 {
 
 	public function index(array $data = null): void
 	{
 		$name = $data['name'] ?? null;
 		$email = $data['email'] ?? null;
-		$form = $this->form('form-register',['class'=>'form formPadrao form-register']);
+		$form = ComponentFactory::form('form-register',['class'=>'form formPadrao form-register']);
 		$form->action('/admin/auth/register')->method('post');
 		$form->addMandatories(['name','email','password','passwordRepeat']);
 		$form->content("<h3>"._('Sign on')."</h3>");

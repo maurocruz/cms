@@ -1,7 +1,6 @@
 <?php
 namespace Plinct\Cms\Http\View\Component\Form;
 
-use Plinct\Cms\Domain\Config\ConfigDomain;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\ElementDecorator;
 use Plinct\Web\Element\ElementFactory;
@@ -24,8 +23,6 @@ class FormDecorator extends ElementDecorator implements FormInterface
 	 */
 	protected array $mandatories = array();
 
-	private ComponentFactory $componentFactory;
-
 	/**
 	 */
   public function __construct()
@@ -46,14 +43,6 @@ class FormDecorator extends ElementDecorator implements FormInterface
 	{
 		$this->form->attributes($attributes);
 		return $this;
-	}
-
-	/**
-	 * @param ComponentFactory $componentFactory
-	 */
-	public function setComponentFactory(ComponentFactory $componentFactory): void
-	{
-		$this->componentFactory = $componentFactory;
 	}
 
 	/**
@@ -199,7 +188,7 @@ class FormDecorator extends ElementDecorator implements FormInterface
 	{
 		$this->content([
 			"<fieldset class='$propertyName'><legend>". self::writeLegend($propertyName, $legend) ."</legend>",
-			$this->componentFactory->reactShell($type)->setApiHost(ConfigDomain::getApiHost())->getItemType($propertyName, $value)->ready(),
+				ComponentFactory::reactShell($type)->getItemType($propertyName, $value)->ready(),
 			"</fieldset>"
 		]);
 		return $this;

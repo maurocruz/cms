@@ -80,7 +80,7 @@ class CollectionView extends CreativeWorkView implements TypeViewInterface
 	 */
 	private function formCollection(string $case = 'new', array $value = null): array
 	{
-		$form = CmsFactory::view()->fragment()->form('form-collection',['class'=>'form-basic form-collection']);
+
 		$form->action("/admin/collection/$case")->method('post');
 		if ($value) {
 			$tbCollection = CmsFactory::toolBox()->typeBuilder($value);

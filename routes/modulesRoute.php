@@ -2,6 +2,7 @@
 
 use Plinct\Cms\Http\Controllers\Modules\ActionController;
 use Plinct\Cms\Http\Controllers\Modules\CertificationController;
+use Plinct\Cms\Http\Controllers\Modules\CollectionController;
 use Plinct\Cms\Http\Controllers\Modules\CreativeWorkController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleUpdateController;
@@ -18,6 +19,10 @@ return function (RouteCollectorProxy $route)
 	$route->get('/certification', [CertificationController::class,'index'])->setName('certification.modules.index');
 	$route->get('/certification/edit/{id}', [CertificationController::class,'edit'])->setName('certification.modules.edit');
 	$route->get('/certification/new', [CertificationController::class,'new'])->setName('certification.modules.new');
+	// COLLECTION
+	$route->get('/collection', [CollectionController::class,'index'])->setName('collection.modules.index');
+	$route->get('/collection/edit/{id}', [CollectionController::class,'edit'])->setName('collection.modules.edit');
+	$route->get('/collection/new', [CollectionController::class,'new'])->setName('collection.modules.new');
 	// CREATIVEWORK
 	$route->get('/creativeWork', [CreativeWorkController::class,'index'])->setName('creativeWork.modules.index');
 	$route->get('/creativeWork/edit/{id}', [CreativeWorkController::class,'edit'])->setName('creativeWork.modules.edit');

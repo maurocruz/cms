@@ -119,7 +119,7 @@ class ActionComponentView implements ModuleComponentViewInterface
 		return ComponentFactory::box()->expandingBox(_('Edit action'), $form->ready(), true);
 	}
 
-	public static function formFragment(Form $form, array $value = null): Form
+	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
 	{
 		return $form;
 	}

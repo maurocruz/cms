@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Component;
 
+use Plinct\Cms\Domain\Config\ConfigDomain;
 use Plinct\Cms\Http\View\Component\Box\Box;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Component\Navbar\Navbar;
@@ -25,10 +26,9 @@ class ComponentFactory
 	}
 
 	// FORM
-	public function form(string $formName, array $attributes = null): Form
+	public static function form(string $formName, array $attributes = null): Form
 	{
 		$form = new Form();
-		$form->setComponentFactory($this);
 		$form->setFormName($formName);
 		$form->setAttributes($attributes);
 		return $form;
@@ -41,16 +41,18 @@ class ComponentFactory
 	}
 
 	// REACT
-	public function reactShell(string $type, array $attributes = []): ReactShell
+	public static function reactShell(string $type, array $attributes = []): ReactShell
 	{
-		return new ReactShell($type, $attributes);
+		$reactShell = new ReactShell($type, $attributes);
+		$reactShell->setApiHost(ConfigDomain::getApiHost());
+		return $reactShell;
 	}
 
 	/**
 	 * @param array|null $attributes
 	 * @return Table
 	 */
-	public function table(array $attributes = null): Table
+	public static function table(array $attributes = null): Table
 	{
 		return new Table($attributes);
 	}

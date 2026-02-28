@@ -1,11 +1,12 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing;
 
-use Plinct\Cms\Http\View\Abstracts\ComponentAbstract;
+use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
+use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Support\Support;
 
-class ThingView extends ComponentAbstract
+class ThingView extends TemplateViewAbstract
 {
 	protected string $type;
 	protected ?string $idthing = null;
@@ -18,6 +19,7 @@ class ThingView extends ComponentAbstract
 	{
 		$this->idthing = $idthing;
 	}
+
 
 	/**
 	 * @param string $type
@@ -63,7 +65,7 @@ class ThingView extends ComponentAbstract
 			$case = 'edit';
 		}
 		// Expandig box
-		$form->content($this->box()->expandingBoxWithoutContent(_("Thing"), "form-thing", true));
+		$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Thing"), "form-thing", true));
 
 		if (!$form->getIdform()) {
 			$form->setIdform("form-".($type ?? "type")."-".($idthing ?? 'new'));
@@ -85,7 +87,7 @@ class ThingView extends ComponentAbstract
 		}
 		// description
 		$form->content(
-			$this->box()->expandingBox(_('Description'),"<textarea name='description' class='thing-description' id='description$idthing' style='min-height: 300px;'>$description</textarea>", false,'width: 100%;')
+			ComponentFactory::box()->expandingBox(_('Description'),"<textarea name='description' class='thing-description' id='description$idthing' style='min-height: 300px;'>$description</textarea>", false,'width: 100%;')
 		);
 		$form->setEditor("description$idthing", "editor$case$idthing");
 		// url
