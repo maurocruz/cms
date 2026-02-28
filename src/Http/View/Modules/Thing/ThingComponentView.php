@@ -77,9 +77,11 @@ class ThingComponentView implements ModuleComponentViewInterface
 		// image url
 		$form->fieldsetWithInput('image',$image, _('Image path'));
 		// additionalType
-		$form->content(
-			ComponentFactory::reactShell($type)->setProperty('addtionalType')->setIdHasPart($idthing)->ready()
-		);
+		if ($type) {
+			$form->content(
+				ComponentFactory::reactShell($type)->setProperty('addtionalType')->setIdHasPart($idthing)->ready()
+			);
+		}
 		// attachments
 		if ($value) {
 			// date registered

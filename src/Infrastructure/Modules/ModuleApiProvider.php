@@ -34,4 +34,11 @@ readonly class ModuleApiProvider
 		return $this->client->put($moduleName, $params);
 	}
 
+	/**
+	 * @throws GuzzleException
+	 */
+	public function delete(string $moduleName, $params = [])
+	{
+		return $this->client->delete($moduleName, $params);
+	}
 }

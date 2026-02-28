@@ -4,14 +4,14 @@ namespace Plinct\Cms\Http\Controllers\Modules;
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Application\Modules\ActionUseCase;
-use Plinct\Cms\Http\Controllers\Abstracts\ControllerAbstract;
+use Plinct\Cms\Http\Controllers\SupportController;
 use Plinct\Cms\Http\View\Modules\Action\ActionView;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-class ActionController extends ControllerAbstract
+readonly class ActionController
 {
-	public function __construct(private readonly ActionView $view, private readonly ActionUseCase $actionUseCase)
+	public function __construct(private ActionView $view, private ActionUseCase $actionUseCase)
 	{
 	}
 
@@ -40,7 +40,7 @@ class ActionController extends ControllerAbstract
 		// USE CASE
 		$dataUseCase = $this->actionUseCase->show($id, $queryParams);
 		// VIEW
-		$this->returnEditClause($this->view, $dataUseCase);
+		SupportController::returnEditClause($this->view, $dataUseCase);
 		$response->getBody()->write($this->view->render());
 		return $response;
 	}

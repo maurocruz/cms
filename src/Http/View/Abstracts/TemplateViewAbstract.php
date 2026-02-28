@@ -27,6 +27,9 @@ abstract class TemplateViewAbstract implements TemplateInterface
 		// PARSE QUERYSTRINGS
 		parse_str($context->getQuery(),$queryArray);
 		$this->querystring = $queryArray;
+
+		//
+
 		// warning cript
 		if (array_key_exists('warnc',$queryArray) || array_key_exists('wrnc',$queryArray)) {
 			$message = $queryArray['wrnc'] ?? $queryArray['warnc'];
@@ -37,6 +40,10 @@ abstract class TemplateViewAbstract implements TemplateInterface
 			$this->warning($queryArray['wrn']);
 		}
 		// notice
+		if (array_key_exists('ntcc',$queryArray)) {
+			$message = $queryArray['ntc'];
+			$this->notice(SupportHttp::decodeCript($message));
+		}
 		if (array_key_exists('ntc',$queryArray)) {
 			$this->notice($queryArray['ntc']);
 		}

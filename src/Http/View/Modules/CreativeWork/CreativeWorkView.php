@@ -34,7 +34,9 @@ class CreativeWorkView extends ThingView
 
 	public function edit(array $data = null): void
 	{
-		// TODO fazer edição aqui
-		var_dump("Fazer edição de CreativeWork aqui");
+		$form = ComponentFactory::form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
+		$this->addMain(
+			ComponentFactory::box()->expandingBox(_('Edit creativeWork'), CreativeWorkComponentView::form($form, 'edit', $data), true)
+		);
 	}
 }

@@ -5,6 +5,7 @@ use Plinct\Cms\Http\Controllers\Modules\CertificationController;
 use Plinct\Cms\Http\Controllers\Modules\CollectionController;
 use Plinct\Cms\Http\Controllers\Modules\CreativeWorkController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
+use Plinct\Cms\Http\Controllers\Modules\ModuleActionController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleUpdateController;
 use Plinct\Cms\Http\Controllers\Modules\ProductController;
 use Slim\Routing\RouteCollectorProxy;
@@ -21,7 +22,7 @@ return function (RouteCollectorProxy $route)
 	$route->get('/certification/new', [CertificationController::class,'new'])->setName('certification.modules.new');
 	// COLLECTION
 	$route->get('/collection', [CollectionController::class,'index'])->setName('collection.modules.index');
-	$route->get('/collection/edit/{id}', [CollectionController::class,'edit'])->setName('collection.modules.edit');
+	$route->get('/collection/edit[/{id}]', [CollectionController::class,'edit'])->setName('collection.modules.edit');
 	$route->get('/collection/new', [CollectionController::class,'new'])->setName('collection.modules.new');
 	// CREATIVEWORK
 	$route->get('/creativeWork', [CreativeWorkController::class,'index'])->setName('creativeWork.modules.index');
@@ -34,4 +35,5 @@ return function (RouteCollectorProxy $route)
 	// MODULES
 	$route->post('/{type}/create', ModuleCreateController::class)->setName('module.create');
 	$route->post('/{type}/update', ModuleUpdateController::class)->setName('module.update');
+	$route->post('/{type}/delete', [ModuleActionController::class,'delete'])->setName('module.delete');
 };

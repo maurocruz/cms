@@ -113,6 +113,24 @@ class ApiClient
 	}
 
 	/**
+	 * @throws GuzzleException
+	 */
+	public function delete(string $uri, array $queryparams = null)
+	{
+		$this->method = 'DELETE';
+		// URL
+		$this->url = $this->url ?? $uri ? $this->apiHost.$uri : $this->apiHost.$this->uri;
+		if ($queryparams !== null) {
+			if (!isset($queryparams['limit'])) {
+				$queryparams['limit'] = '1';
+			}
+			$this->options['query'] = isset($this->options['query']) ? array_merge($this->options['query'], $queryparams) : $queryparams;
+			$this->response = $this->client->delete($this->url, $this->options);
+		}
+		return $this->render();
+	}
+
+	/**
 	 * @return array|mixed
 	 */
 	private function render(): mixed
