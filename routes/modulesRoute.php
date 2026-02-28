@@ -1,6 +1,7 @@
 <?php
 
 use Plinct\Cms\Http\Controllers\Modules\ActionController;
+use Plinct\Cms\Http\Controllers\Modules\CertificationController;
 use Plinct\Cms\Http\Controllers\Modules\CreativeWorkController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleUpdateController;
@@ -13,6 +14,10 @@ return function (RouteCollectorProxy $route)
 	$route->get('/action', [ActionController::class,'index'])->setName('action.modules.index');
 	$route->get('/action/edit/{id}', [ActionController::class,'edit'])->setName('action.modules.edit');
 	$route->get('/action/new', [ActionController::class,'new'])->setName('action.modules.new');
+	// CERTIFICATION
+	$route->get('/certification', [CertificationController::class,'index'])->setName('certification.modules.index');
+	$route->get('/certification/edit/{id}', [CertificationController::class,'edit'])->setName('certification.modules.edit');
+	$route->get('/certification/new', [CertificationController::class,'new'])->setName('certification.modules.new');
 	// CREATIVEWORK
 	$route->get('/creativeWork', [CreativeWorkController::class,'index'])->setName('creativeWork.modules.index');
 	$route->get('/creativeWork/edit/{id}', [CreativeWorkController::class,'edit'])->setName('creativeWork.modules.edit');

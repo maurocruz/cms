@@ -5,7 +5,6 @@ use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Application\Modules\CreativeWorkUseCase;
 use Plinct\Cms\Http\Controllers\Abstracts\ControllerAbstract;
-use Plinct\Cms\Http\Controllers\Contracts\ModuleControllerInterface;
 use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkView;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

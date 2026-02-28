@@ -30,8 +30,8 @@ class ProductController extends ControllerAbstract
 	public function edit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
 		$context = $request->getAttribute(RequestContext::class);
-		$data = $this->moduleUseCase->show('product',['idproduct'=>$request->getAttributes()['id']]);
 		$this->view->setContext($context);
+		$data = $this->moduleUseCase->find('product',['idproduct'=>$request->getAttributes()['id']]);
 		$this->returnEditClause($this->view, $data);
 		$response->getBody()->write($this->view->render());
 		return $response;

@@ -50,9 +50,8 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		return $form->ready();
 	}
 
-	public static function formFragment(Form $form, array $value = null, $idIsPartOf = null, string $type = null): Form
+	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
 	{
-		$isPartOf = $idIsPartOf ?? null;
 		$alternativeHeadline = $value['alternativeHeadline'] ?? null;
 		$position = isset($value['position']) ? (string) $value['position'] : null;
 		$publisher = isset($value['publisher']) ? (string) $value['publisher'] : null;
@@ -62,12 +61,8 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		// thing
 		$form = ThingComponentView::formFragment($form, $value);
 
-		if ($type !== 'CreativeWork') {
-			$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork", !$value));
-		}
-		// isPartOf
-		if($isPartOf) {
-			$form->input('idIsPartOf', $isPartOf,'hidden');
+		if ($isChildren) {
+			$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork"));
 		}
 		// headline
 		$form->fieldsetWithInput('headline', $value['headline'] ?? null, _('Headline'));
@@ -117,7 +112,7 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		if ($datePublished) {
 			$form->fieldsetWithInput('datePublished', $datePublished, _('Date published'), 'datetime-local', null, ['disable']);
 		}
-		if ($type !== 'CreativeWork') {
+		if ($isChildren) {
 			$form->content("</div>");
 		}
 		return $form;

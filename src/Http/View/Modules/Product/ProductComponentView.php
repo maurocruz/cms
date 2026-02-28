@@ -90,7 +90,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 		return $form->ready();
 	}
 
-	public static function formFragment(Form $form, array $value = null): Form
+	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
 	{
 		return $form;
 	}

@@ -14,7 +14,7 @@ readonly class ModuleUseCase
 	/**
 	 * @throws GuzzleException
 	 */
-	public function show(string $type, array $params = [] ): array
+	public function find(string $type, array $params = [] ): array
 	{
 		$dataApi = $this->moduleApi->read($type, $params);
 		return SupportApplication::returnsModules($type, $dataApi);
