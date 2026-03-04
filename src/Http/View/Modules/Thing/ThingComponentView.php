@@ -95,7 +95,7 @@ class ThingComponentView implements ModuleComponentViewInterface
 				"videoObject" => "video/*",
 				default => null
 			};
-			$form->fieldsetWithInput('uploadfile[]', null, _('Attachment'), 'file', null, ['accept' => $accept]);
+			$form->fieldsetWithInput('uploadfile', null, _('Attachment'), 'file', null, ['accept' => $accept]);
 		}
 		// end form-thing-extract
 		$form->content("</div>");

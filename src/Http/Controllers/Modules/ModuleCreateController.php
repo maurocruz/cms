@@ -19,7 +19,8 @@ readonly class ModuleCreateController
 	{
 		$type = $request->getAttributes()['type'];
 		$params = $request->getParsedBody();
-		$dataUseCase = $this->moduleCreateUseCase->create($type, $params);
+		$filesUpload = $request->getUploadedFiles();
+		$dataUseCase = $this->moduleCreateUseCase->create($type, $params, $filesUpload);
 		if ($dataUseCase['status'] === true) {
 			$location = "/admin/".$type."/edit/".$dataUseCase['data']['id'.$type];
 		} else {

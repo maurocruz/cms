@@ -1,11 +1,22 @@
 <?php
 namespace Plinct\Cms\Http\Support;
 
+use Plinct\Tool\DateTime\DateTimeInterface;
 use Plinct\Tool\ToolBox;
 use Plinct\Tool\TypeBuilder;
 
 class SupportHttp
 {
+
+	/**
+	 * @param string|null $datetime
+	 * @return DateTimeInterface
+	 */
+	public static function dateTime(string $datetime = null): DateTimeInterface
+	{
+		return ToolBox::dateTime($datetime);
+	}
+
 	/**
 	 * @param string $string
 	 * @return false|string

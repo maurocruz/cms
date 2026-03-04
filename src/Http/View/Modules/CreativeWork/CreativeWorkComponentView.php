@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\CreativeWork;
 
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Contracts\ModuleComponentViewInterface;
@@ -116,5 +117,36 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 			$form->content("</div>");
 		}
 		return $form;
+	}
+
+	public static function tableIsPartOf(array $valueIsPartOf = null): array
+	{
+		$table = ComponentFactory::table(['class' => 'table-isPartOf']);
+		if ($valueIsPartOf) {
+			$table->caption(_('Is part of'));
+			$table->labels(
+				_('Edit'),
+				_('Type'),
+				_('Name'),
+				_(SupportHttp::camelCaseToSentence('encodingFormat')),
+				_('Date modified')
+			);
+			foreach ($valueIsPartOf as $isPartOf) {
+				$tbIsPartOf = SupportHttp::typeBuilder($isPartOf);
+				$typeIsPartOf = $tbIsPartOf->getType();
+				$idIsPartOf = $tbIsPartOf->getIdthing();
+				$name = $tbIsPartOf->getValue('name');
+				$encodingFormat = $tbIsPartOf->getValue('encodingFormat');
+				$lastModified = $tbIsPartOf->getPropertyValue('lastModified');
+				$table->addRow(
+					"<a href='/admin/$typeIsPartOf/edit?thing=$idIsPartOf'>" . ComponentFactory::icon()->edit(18, 18) . "</a>",
+					$typeIsPartOf,
+					$name,
+					$encodingFormat,
+					SupportHttp::dateTime($lastModified)->readyDateTimeWithLiteral(),
+				);
+			}
+		}
+		return $table->ready();
 	}
 }

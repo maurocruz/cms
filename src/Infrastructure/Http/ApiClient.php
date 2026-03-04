@@ -81,13 +81,54 @@ class ApiClient
 	/**
 	 * @throws GuzzleException
 	 */
-	public function post(string $uri = null, array $formParams = null)
+	public function post(string $uri = null, array $formParams = null, array $filesUpload = null)
 	{
 		$this->method = 'POST';
+		unset($this->options['query']);
 		// URL
 		$this->url = $this->url ?? $uri ? $this->apiHost.$uri : $this->apiHost.$this->uri;
+		// FILES UPLOAD
+		if ($filesUpload !== null) {
+			$multipart = [];
+			foreach ($formParams as $name => $contents) {
+				$multipart[] = [
+					'name' => $name,
+					'contents' => $contents
+				];
+			}
+			// IF UPLOAD FILE (1 arquivo)
+			if (isset($filesUpload['uploadfile'])) {
+				$file = $filesUpload['uploadfile'];
+				if ($file->getError() === UPLOAD_ERR_OK ) {
+					$multipart[] = [
+						'name' => 'uploadfile',
+						'contents' => $file->getStream(),
+						'filename' => $file->getClientFilename(),
+						'headers' => [
+							'Content-Type' => $file->getClientMediaType()
+						]
+					];
+				}
+			}
+			// IF UPLOAD FILES (Mais de um arquivo)
+			elseif (isset($filesUpload['uploadfiles'])) {
+				foreach ($filesUpload['uploadfile'] as $file) {
+					if ($file->getError() === UPLOAD_ERR_OK ) {
+						$multipart[] = [
+							'name' => 'uploadfile',
+							'contents' => $file->getStream(),
+							'filename' => $file->getClientFilename(),
+							'headers' => [
+								'Content-Type' => $file->getClientMediaType()
+							]
+						];
+					}
+				}
+			}
+			$this->options['multipart'] = $multipart;
+		}
 		// FORM PARAMS
-		if ($formParams !== null) {
+		elseif ($formParams !== null) {
 			$this->options['form_params'] = isset($this->options['form_params']) ? array_merge($this->options['form_params'], $formParams) : $formParams;
 		}
 		// REQUEST
@@ -118,6 +159,7 @@ class ApiClient
 	public function delete(string $uri, array $queryparams = null)
 	{
 		$this->method = 'DELETE';
+		unset($this->options['query']);
 		// URL
 		$this->url = $this->url ?? $uri ? $this->apiHost.$uri : $this->apiHost.$this->uri;
 		if ($queryparams !== null) {

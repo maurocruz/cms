@@ -16,12 +16,15 @@ readonly class ModuleActionsUseCase
 	public function delete(string $type, array $params = null): array
 	{
 		if ($params) {
-			$id = $params["id$type"] ?? null;
-			if ($id) {
-				$dataApi = $this->moduleApi->delete($type, ["id$type" => $id]);
+			$idthing = $params["idthing"] ?? $params['thing'] ?? null;
+			if ($idthing) {
+				$dataApi = $this->moduleApi->delete($type, ["idthing" => $idthing]);
 				if (isset($dataApi['status']) && $dataApi['status'] === 'success') {
 					return ['status'=>true, 'message'=>"Module $type deleted successfully", 'data'=>[]];
 				} else {
+					if (isset($dataApi['data'][0]) && is_string($dataApi['data'][0])) {
+						$dataApi['message'] = $dataApi['message']." ".$dataApi['data'][0];
+					}
 					return ['status'=>false, 'message'=>$dataApi['message']];
 				}
 			}

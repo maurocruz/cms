@@ -21,9 +21,9 @@ readonly class ModuleApiProvider
 	/**
 	 * @throws GuzzleException
 	 */
-	public function create(string $moduleName, $params = [], $filesUpload = [])
+	public function create(string $moduleName, array $params = [], array $filesUpload = null)
 	{
-		return $this->client->post($moduleName, $params);
+		return $this->client->post($moduleName, $params, $filesUpload);
 	}
 
 	/**

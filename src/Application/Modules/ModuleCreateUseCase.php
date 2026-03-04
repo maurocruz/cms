@@ -3,6 +3,7 @@ namespace Plinct\Cms\Application\Modules;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Infrastructure\Modules\ModuleApiProvider;
+use Plinct\Cms\Support\Support;
 
 readonly class ModuleCreateUseCase
 {
@@ -13,11 +14,21 @@ readonly class ModuleCreateUseCase
 	/**
 	 * @throws GuzzleException
 	 */
-	public function create(string $type, array $data): array
+	public function create(string $type, array $data, array $filesUpload = null): array
 	{
-		$dataApi = $this->moduleApi->create($type, $data);
-		if (isset($dataApi['status']) && $dataApi['status'] === 'success') {
-			return ['status'=>true, 'message'=>'Module created successfully', 'data'=>$dataApi['data'][0]];
+		$dataApi = $this->moduleApi->create($type, $data, $filesUpload);
+		if ($dataApi['status'] === true) {
+			$value = $dataApi['data'][0];
+			if (isset($value["@id"])) {
+				$typeBuilder = Support::typeBuilder($value);
+				$type = $typeBuilder->getType();
+				$idType = $typeBuilder->getId();
+			} else {
+				$type = $value['type'];
+				$idType = $value['id'.lcfirst($type)];
+			}
+			$dataReturn = ['type'=>$type, 'id'.lcfirst($type) => $idType];
+			return ['status'=>true, 'message'=>'Module created successfully', 'data'=>$dataReturn];
 		} else {
 			return ['status'=>false, 'message'=>'Error', 'data'=>$dataApi['message']];
 		}
