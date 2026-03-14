@@ -13,7 +13,7 @@ class RegisterFormView extends TemplateViewAbstract
 		$email = $data['email'] ?? null;
 		$form = ComponentFactory::form('form-register',['class'=>'form formPadrao form-register']);
 		$form->action('/admin/auth/register')->method('post');
-		$form->addMandatories(['name','email','password','passwordRepeat']);
+		$form->addMandatories(['name','email','password','passwordConfirm']);
 		$form->content("<h3>"._('Sign on')."</h3>");
 		// NAME
 		$form->fieldsetWithInput('name', $name, _('Name'));
@@ -21,8 +21,8 @@ class RegisterFormView extends TemplateViewAbstract
 		$form->fieldsetWithInput('email', $email, 'Email', 'email');
 		// PASSWORD
 		$form->fieldsetWithInput('password', null, _('Password'),'password');
-		// REPEAT PASSWORD
-		$form->fieldsetWithInput('passwordRepeat', null, _('Repeat password'),'password');
+		// CONFIRM PASSWORD
+		$form->fieldsetWithInput('passwordConfirm', null, _('Confirm password'),'password');
 		// SUBMIT
 		$form->input('submit', _('Send'),'submit');
 		// RESPONSE

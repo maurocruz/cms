@@ -4,30 +4,36 @@ namespace Plinct\Cms\Http\View\User;
 use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
-use Plinct\Cms\Http\View\User\Component\UserPrivilegesComponentView;
 
 class UserShowView extends TemplateViewAbstract
 {
-	public function __construct(Template $template, private readonly UserPrivilegesComponentView $usePrivilegesComponentView)
+	public function __construct(Template $template)
 	{
 		parent::__construct($template);
 	}
 
-	public function index(array $data = null): void
+	public function showItem(array $data = null): void
 	{
-		$context = $this->getContext();
-		$item = $data['data'];
-		if (empty($item)) {
+		if ($data['status'] === false) {
+			$this->warning($data['message']);
+			return;
+		}
+		$data = $data['data'];
+		if (empty($data)) {
 			$this->warning(_('User not found'));
 		} else {
+			$item = $data[0];
 			$name = $item['name'];
+			$iduser = $item['iduser'];
 			// NAVBAR
-			ComponentFactory::navbar($name,[], 3);
+			$this->addHeader(
+				ComponentFactory::navbar($name,[], 3)->ready()
+			);
 			// FROM USER
 			$this->formUser($item);
 			// PRIVILEGES
 			$this->addMain(
-				$this->usePrivilegesComponentView->privileges($context,$item['privileges'])
+				UserPrivilegesComponentView::privileges($iduser, $item['privileges'])
 			);
 		}
 	}
@@ -41,7 +47,7 @@ class UserShowView extends TemplateViewAbstract
 		$dateModified = $item['dateModified'];
 		$form = ComponentFactory::form("form-user",['class'=>'box form-basic form-user']);
 		$form->action("/admin/user/update")->method('post');
-		$form->content("<h3>"._('Edit User')."</h3>");
+		$form->content("<h3>" . _('Edit') . ' ' . _('User') . "</h3>");
 		// ID
 		$form->input('iduser', $iduser, 'hidden');
 		$form->fieldsetWithInput('iduser', $iduser, 'ID', 'text', null, ['disabled']);
@@ -55,7 +61,7 @@ class UserShowView extends TemplateViewAbstract
 		$form->fieldsetWithInput('dateModified', $dateModified, _("Date modified"), 'text', null, ['disabled']);
 		// submit buttons
 		$form->submitButtonSend();
-		$form->submitButtonDelete('/admin/user/erase');
+		$form->submitButtonDelete('/admin/user/delete');
 		// ready
 		$this->addMain($form->ready());
 	}

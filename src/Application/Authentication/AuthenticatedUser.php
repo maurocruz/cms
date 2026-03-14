@@ -2,7 +2,7 @@
 namespace Plinct\Cms\Application\Authentication;
 
 use GuzzleHttp\Exception\GuzzleException;
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\User\Userlogged;
 use Plinct\Cms\Infrastructure\Auth\ApiAuthProvider;
 
 class AuthenticatedUser

@@ -21,11 +21,16 @@ class UserlistView extends TemplateViewAbstract
 
 	}
 
-	public function index(array $data = null): void
+	public function index(array $data, array $params): void
 	{
+		if ($data['status'] === false) {
+			$this->addMain(['tag'=>'p','content'=>$data['message'], 'attributes'=>['class'=>'error']]);
+			return;
+		}
+
 		$items = $data['data'];
-		$orderBy = $data['queryParams']['orderBy'];
-		$ordering = $data['queryParams']['ordering'];
+		$orderBy = $params['orderBy'];
+		$ordering = $params['ordering'];
 		$iconEdit = ComponentFactory::icon()->edit();
 
 		$this->addMain(['tag'=>'p','content'=>sprintf(_("Showing %s items order by %s %s!"), count($items), $orderBy, $ordering )]);

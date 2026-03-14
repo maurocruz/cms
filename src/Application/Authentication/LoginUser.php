@@ -17,12 +17,11 @@ readonly class LoginUser
 	public function login(string $email, string $password): false|array
 	{
 		$responseLogin = $this->apiAuthProvider->login($email, $password);
-		if (isset($responseLogin['status']) && $responseLogin['status'] === "fail") {
+		if ($responseLogin['status'] === false) {
 			return $responseLogin;
-		} elseif (isset($responseLogin['status']) && $responseLogin['status'] === "success") {
-			// LER O TOKEN E SALVAR EM USER E COOKIE
-			return $this->jwtDecoderHttp->decode($responseLogin['data']['token']);
 		}
-		return false;
+		// LER O TOKEN E SALVAR EM USER E COOKIE
+		return $this->jwtDecoderHttp->decode($responseLogin['data']['token']);
+
 	}
 }

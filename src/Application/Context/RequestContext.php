@@ -2,12 +2,12 @@
 namespace Plinct\Cms\Application\Context;
 
 use Plinct\Cms\Application\Contracts\RequestContextInterface;
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\User\Userlogged;
 
 class RequestContext implements RequestContextInterface
 {
 	private ?Userlogged $user = null;
-	private array $modulesAvailable = [];
+	private static array $modulesAvailable = [];
 	private array $modulesEnabled = [];
 	private string $theme = 'default';
 	private string $locale = 'pt-br';
@@ -139,7 +139,7 @@ class RequestContext implements RequestContextInterface
 	 */
 	public function setModules(array $available, array $enabled): void
 	{
-		$this->modulesAvailable = $available;
+		self::$modulesAvailable = $available;
 		$this->modulesEnabled = $enabled;
 	}
 
@@ -148,15 +148,14 @@ class RequestContext implements RequestContextInterface
 	 */
 	public function setModulesAvailable(array $modulesAvailable): void
 	{
-		$this->modulesAvailable = $modulesAvailable;
-	}
+		self::$modulesAvailable = $modulesAvailable;	}
 
 	/**
 	 * @return array
 	 */
-	public function getModulesAvailable(): array
+	public static function getModulesAvailable(): array
 	{
-		return $this->modulesAvailable;
+		return self::$modulesAvailable;
 	}
 
 	/**

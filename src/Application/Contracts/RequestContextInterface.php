@@ -1,7 +1,7 @@
 <?php
 namespace Plinct\Cms\Application\Contracts;
 
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\User\Userlogged;
 
 interface RequestContextInterface
 {

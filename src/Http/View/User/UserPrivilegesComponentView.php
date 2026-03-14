@@ -1,53 +1,28 @@
 <?php
-namespace Plinct\Cms\Http\View\User\Component;
+namespace Plinct\Cms\Http\View\User;
 
-use Plinct\Cms\Application\User\UserCommand;
+use Plinct\Cms\Application\Context\RequestContext;
+use Plinct\Cms\Domain\User\UserDomain;
+use Plinct\Cms\Domain\User\Userlogged;
 use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Template\Template;
 
 class UserPrivilegesComponentView extends TemplateViewAbstract
 {
-	private array $functionOptions = [
-		'1'=>'visitor',
-		'2'=>'collaborator',
-		'3'=>'moderator',
-		'4'=>'administrator',
-		'5'=>'super'
-	];
-	private $modulesAvailable;
-
-	public function __construct(Template $template, private readonly UserCommand $userCommand)
+	public static function privileges(int $iduser, array $data = null): array
 	{
-		parent::__construct($template);
-	}
-
-	public function list(array $data = null): void
-	{
-		$this->privileges($data);
-	}
-
-	public function privileges($context, array $data = null): array
-	{
-		$user = $context->getUser();
-		$this->modulesAvailable = $context->getModulesAvailable();
 		$content = [];
-		$userLoggedPrivilegesArray = $user->getPrivileges();
-		$userLoggedPrivileges = isset($userLoggedPrivilegesArray[0]) ? $userLoggedPrivilegesArray[0]['function'] : 1;
-		$functionOptions = array_slice($this->functionOptions, 0, $userLoggedPrivileges, true);
-		// TRANSLATE
-		foreach ($functionOptions as $key => $item) {
-			$this->functionOptions[$key] = _($item);
-		}
-		// USER PRIVILEGES
+		// USER PRIVILEGES FORM
 		if ($data) {
 			foreach ($data as $valuePrivileges) {
-				$content[] = ComponentFactory::box()->simpleBox($this->privilegesForm('edit', $valuePrivileges), _('Edit'));
+				$content[] = ComponentFactory::box()->simpleBox(self::privilegesForm('update', $valuePrivileges));
 			}
 		}
-		// NEW PRIVILEGES
-		if ($this->userCommand->comparePrivileges($data,5,'crud','all')) {
-			$content[] = ComponentFactory::box()->simpleBox($this->privilegesForm('new', ['iduser'=>$user->getIduser()]), _('Add new'));
+		// NEW PRIVILEGES FORM
+		if (UserDomain::comparePrivileges(Userlogged::getPrivileges(), 5, 'crud', 'all')) {
+			$content[] = ComponentFactory::box()->simpleBox(self::privilegesForm('create', ['iduser'=>$iduser]), _('Add new'));
+		} else {
+			$content[] = "<p class='warning'>"._('You do not have privileges to access this area!')."</p>";
 		}
 		return ComponentFactory::box()->expandingBox(_('Privileges'),$content);
 	}
@@ -57,7 +32,7 @@ class UserPrivilegesComponentView extends TemplateViewAbstract
 	 * @param array|null $value
 	 * @return array
 	 */
-	private function privilegesForm(string $case = 'add', array $value = null): array
+	private static function privilegesForm(string $case = 'create', array $value = null): array
 	{
 		$iduser_privileges = $value['iduser_privileges'] ?? null;
 		$iduser = $value['iduser'] ?? null;
@@ -72,8 +47,10 @@ class UserPrivilegesComponentView extends TemplateViewAbstract
 		if ($iduser_privileges) {
 			$form->input('iduser_privileges', (string) $iduser_privileges, 'hidden');
 		}
-		// function
-		$form->fieldsetWithSelect('function', $function, $this->functionOptions, _('Function') );
+
+		// FUNCTION
+		$translate = array_map(function ($value) { return _($value); }, UserDomain::FUNCTIONS);
+		$form->fieldsetWithSelect('function', $function, $translate, _('Function') );
 
 		// ACTION
 		$map = ['c'=>'create','r'=>'read','u'=>'update','d'=>'delete'];
@@ -89,14 +66,14 @@ class UserPrivilegesComponentView extends TemplateViewAbstract
 
 		// NAMESPACE
 		$items = [];
-		foreach ($this->modulesAvailable as $valueModule) {
+		foreach (RequestContext::getModulesAvailable() as $valueModule) {
 			$items[$valueModule] = $valueModule;
 		}
 		$items['all'] = 'all';
 		$valuesChecked = [];
 		if (is_string($namespace)) {
 			foreach (explode(',', $namespace) as $char) {
-				if (in_array($char, $this->modulesAvailable)) {
+				if (in_array($char, RequestContext::getModulesAvailable())) {
 					$valuesChecked[$char] = $char;
 				}
 			}
@@ -108,8 +85,8 @@ class UserPrivilegesComponentView extends TemplateViewAbstract
 
 		// BUTTONS
 		$form->submitButtonSend();
-		if($case == 'edit') {
-			$form->submitButtonDelete('/admin/user/privileges/erase');
+		if($case == 'update') {
+			$form->submitButtonDelete('/admin/user/privileges/delete');
 		}
 		//USE CREATOR
 		if (is_array($userCreator)) {

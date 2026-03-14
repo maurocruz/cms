@@ -1,9 +1,10 @@
 <?php
-namespace Plinct\Cms\Http\Controllers\Auth;
+namespace Plinct\Cms\Http\Controllers\User;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Application\User\UserUseCase;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\User\UserlistView;
 use Plinct\Cms\Http\View\User\UserShowView;
 use Psr\Http\Message\ResponseInterface;
@@ -21,17 +22,17 @@ readonly class UserController
 	 */
 	public function list(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
-		// CONTEXT
+		$params = $request->getQueryParams();
 		$context = $request->getAttribute(RequestContext::class);
-		// PARSE QUERYSTRINGS
-		$defaultQueryParams = ['orderBy'=>'dateModified','ordering'=>'DESC'];
-		$queryParams = array_merge($defaultQueryParams, $request->getQueryParams());
-		// GET USE CASE (Application)
-		$apiData = $this->userUseCase->list($queryParams);
-		// SEND VIEW (Http)
+
+		$defaultQueryParams = ['orderBy'=>'lastModified','ordering'=>'DESC'];
+		$params = array_merge($defaultQueryParams, $params);
+
+		$apiData = $this->userUseCase->list($params);
+
 		$this->list->setContext($context);
-		$this->list->index($apiData);
-		// WRITE RESPONSE
+		$this->list->index($apiData, $params);
+
 		$response->getBody()->write($this->list->render());
 		return $response;
 	}
@@ -42,16 +43,29 @@ readonly class UserController
 	public function show(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
 		$id = $request->getAttribute('id');
-		$queryParams = $request->getQueryParams();
 		// CONTEXT
 		$context = $request->getAttribute(RequestContext::class);
 		// GET USE CASE (Application)
 		$apiData = $this->userUseCase->show($id);
 		// SEND VIEW (Http)
 		$this->show->setContext($context);
-		$this->show->index($apiData);
+		$this->show->showItem($apiData);
 		// WRITE RESPONSE
 		$response->getBody()->write($this->show->render());
 		return $response;
+	}
+
+	/**
+	 * @throws GuzzleException
+	 */
+	public function delete(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+	{
+		$parseBody = $request->getParsedBody();
+		$dataUseCase = $this->userUseCase->delete($parseBody);
+		if ($dataUseCase['status'] === true) {
+			return $response->withStatus(302)->withHeader('Location', '/admin/user?ntcc=' . SupportHttp::encodeCript(urlencode($dataUseCase['message'])));
+		} else {
+			return $response->withStatus(302)->withHeader('Location', '/admin/user?wrnc=' . SupportHttp::encodeCript(urlencode($dataUseCase['message'])));
+		}
 	}
 }
