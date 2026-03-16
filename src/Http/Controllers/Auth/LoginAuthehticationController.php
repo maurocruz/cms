@@ -3,6 +3,7 @@ namespace Plinct\Cms\Http\Controllers\Auth;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Authentication\LoginUser;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -22,11 +23,11 @@ readonly class LoginAuthehticationController
 		$loginResponse = $this->loginUser->login($params['email'], $params['password']);
 		// IF FAIL
 		if (isset($loginResponse['status']) && $loginResponse['status'] === "fail")	{
-			return $response->withHeader("Location", "/admin/auth/login?wrn=".urlencode($loginResponse['message']))->withStatus(302);
+			return $response->withHeader("Location", "/admin/auth/login?wrnc=" . SupportHttp::encodeCript($loginResponse['message']))->withStatus(302);
 		} elseif ($loginResponse) {
 			return $response->withHeader("Location", $_SERVER['HTTP_REFERER'] ?? "/admin")->withStatus(302);
 		} else {
-			return $response->withHeader("Location", "/admin/auth/login?wrn=".urlencode("Login failed"))->withStatus(302);
+			return $response->withHeader("Location", "/admin/auth/login?wrnc=" . SupportHttp::encodeCript("Login failed"))->withStatus(302);
 		}
 	}
 

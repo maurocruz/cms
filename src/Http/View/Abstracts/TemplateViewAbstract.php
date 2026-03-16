@@ -2,7 +2,7 @@
 namespace Plinct\Cms\Http\View\Abstracts;
 
 use Plinct\Cms\Application\Context\RequestContext;
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\User\Userlogged;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Contracts\TemplateInterface;
 use Plinct\Cms\Http\View\Template\Template;
@@ -33,7 +33,7 @@ abstract class TemplateViewAbstract implements TemplateInterface
 		// warning cript
 		if (array_key_exists('warnc',$queryArray) || array_key_exists('wrnc',$queryArray)) {
 			$message = $queryArray['wrnc'] ?? $queryArray['warnc'];
-			$this->warning(SupportHttp::decodeCript($message));
+			$this->warning(urldecode(SupportHttp::decodeCript($message)));
 		}
 		// warning
 		if (array_key_exists('wrn',$queryArray)) {
@@ -41,8 +41,8 @@ abstract class TemplateViewAbstract implements TemplateInterface
 		}
 		// notice
 		if (array_key_exists('ntcc',$queryArray)) {
-			$message = $queryArray['ntc'];
-			$this->notice(SupportHttp::decodeCript($message));
+			$message = $queryArray['ntcc'];
+			$this->notice(urldecode(SupportHttp::decodeCript($message)));
 		}
 		if (array_key_exists('ntc',$queryArray)) {
 			$this->notice($queryArray['ntc']);

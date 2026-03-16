@@ -23,7 +23,7 @@ readonly class ModuleActionController
 		$id = $params["id$type"] ?? "";
 		$dataUseCase = $this->moduleActionsUseCase->delete($type, $params);
 		if ($dataUseCase['status'] === true) {
-			$location = "/admin/$type?ntc=$dataUseCase[message]";
+			$location = "/admin/$type?ntcc=" . SupportHttp::encodeCript($dataUseCase['message']);
 		} else {
 			$location = "/admin/".$type."/edit/$id?wrnc=" . SupportHttp::encodeCript($dataUseCase['message']);
 		}

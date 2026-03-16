@@ -3,6 +3,7 @@ namespace Plinct\Cms\Http\Controllers\Auth;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Authentication\ResetPasswordUseCase;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -25,8 +26,6 @@ readonly class ResetPasswordSendEmailController
 		} else {
 			$message = "An error occurred! Please notify an administrator or try again later.";
 		}
-		$warncript = base64_encode(gzdeflate($message));
-		$encodeWarning = urlencode($warncript);
-		return $response->withHeader("Location", "/admin/auth/login?wrnc=$encodeWarning")->withStatus(302);
+		return $response->withHeader("Location", "/admin/auth/login?wrnc=" . SupportHttp::encodeCript($message))->withStatus(302);
 	}
 }

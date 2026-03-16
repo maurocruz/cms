@@ -63,9 +63,9 @@ readonly class UserController
 		$parseBody = $request->getParsedBody();
 		$dataUseCase = $this->userUseCase->delete($parseBody);
 		if ($dataUseCase['status'] === true) {
-			return $response->withStatus(302)->withHeader('Location', '/admin/user?ntcc=' . SupportHttp::encodeCript(urlencode($dataUseCase['message'])));
+			return $response->withStatus(302)->withHeader('Location', '/admin/user?ntcc=' . SupportHttp::encodeCript($dataUseCase['message']));
 		} else {
-			return $response->withStatus(302)->withHeader('Location', '/admin/user?wrnc=' . SupportHttp::encodeCript(urlencode($dataUseCase['message'])));
+			return $response->withStatus(302)->withHeader('Location', '/admin/user?wrnc=' . SupportHttp::encodeCript($dataUseCase['message']));
 		}
 	}
 }

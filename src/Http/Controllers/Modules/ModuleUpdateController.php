@@ -23,9 +23,9 @@ readonly class ModuleUpdateController
 		$dataUseCase = $this->moduleUpdateUseCase->update($type, $params);
 		$httpReferer = strtok($_SERVER['HTTP_REFERER'],'?');
 		if ($dataUseCase['status'] === true) {
-			$location = $httpReferer;
+			$location = $httpReferer . "?ntcc=". SupportHttp::encodeCript($dataUseCase['message']);
 		} else {
-			$location = $httpReferer . "?wrnc=". SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+			$location = $httpReferer . "?wrnc=". SupportHttp::encodeCript($dataUseCase['message'] . " " . ($dataUseCase['data']['message'] ?? ""));
 		}
 		return $response->withHeader('Location', $location)->withStatus(302);
 	}

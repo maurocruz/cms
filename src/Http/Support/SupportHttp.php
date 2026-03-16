@@ -32,7 +32,7 @@ class SupportHttp
 	 */
 	public static function encodeCript(string $string): false|string
 	{
-		return base64_encode(gzdeflate($string));
+		return base64_encode(gzdeflate(urlencode($string)));
 	}
 
 	/**

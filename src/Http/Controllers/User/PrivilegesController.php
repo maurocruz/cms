@@ -20,14 +20,14 @@ readonly class PrivilegesController
 		$parseBody = $request->getParsedBody();
 		$iduser = $parseBody['iduser'] ?? null;
 		if (!$iduser) {
-			$location = "/admin/user?wrnc=". SupportHttp::encodeCript(urlencode('Missing iduser'));
+			$location = "/admin/user?wrnc=". SupportHttp::encodeCript('Missing iduser');
 		} else {
 			$dataUseCase = $this->privilegesUseCase->create($parseBody);
 			$location = "/admin/user/edit/$iduser";
 			if ($dataUseCase['status'] === true) {
-				$location .= "?ntcc=" . SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+				$location .= "?ntcc=" . SupportHttp::encodeCript($dataUseCase['message']);
 			} else {
-				$location .= "?wrnc=" . SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+				$location .= "?wrnc=" . SupportHttp::encodeCript($dataUseCase['message']);
 			}
 		}
 		return $response->withHeader('Location', $location)->withStatus(302);
@@ -42,9 +42,9 @@ readonly class PrivilegesController
 		$dataUseCase = $this->privilegesUseCase->delete($parseBody);
 		$location = "/admin/user/edit/".$dataUseCase['data']['iduser'];
 		if ($dataUseCase['status'] === true) {
-			$location .= "?ntcc=".SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+			$location .= "?ntcc=".SupportHttp::encodeCript($dataUseCase['message']);
 		} else {
-			$location .= "?wrnc=".SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+			$location .= "?wrnc=".SupportHttp::encodeCript($dataUseCase['message']);
 		}
 		return $response->withHeader('Location', $location)->withStatus(302);
 	}
@@ -58,9 +58,9 @@ readonly class PrivilegesController
 		$dataUseCase = $this->privilegesUseCase->update($parseBody);
 		$location = "/admin/user/edit/".$dataUseCase['data']['iduser'];
 		if ($dataUseCase['status'] === true) {
-			$location .= "?ntcc=".SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+			$location .= "?ntcc=".SupportHttp::encodeCript($dataUseCase['message']);
 		} else {
-			$location .= "?wrnc=".SupportHttp::encodeCript(urlencode($dataUseCase['message']));
+			$location .= "?wrnc=".SupportHttp::encodeCript($dataUseCase['message']);
 		}
 		return $response->withHeader('Location', $location)->withStatus(302);
 	}
