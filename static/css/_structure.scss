@@ -7,7 +7,72 @@
 /* HEADER
 ================================================================= */
 .header {
-  background: white;
+  background: #444;
+  display: flex;
+  flex-wrap: wrap;
+
+  .admin-bar-top {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    background-color: #222;
+  }
+
+  .menu {
+    background-color: #4e4e4e;
+    color: #eecc77;
+    padding-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+
+    h1 {
+      margin: 5px;
+      font-size: .9em;
+    }
+
+    a {
+      background-color: #222226;
+      color: #97b7c7;
+      border-color: #aaa;
+      font-weight: 700;
+      height: 22px;
+      border-width: 1px 1px 0 1px;
+      border-style: solid;
+      margin-left: 5px;
+      padding: 5px 5px 0 5px;
+      text-decoration: none;
+      font-size: .8em;
+    }
+    a:hover {
+      color: #99ddff;
+    }
+
+    .menu-tab-icon {
+      font-size: 16px;
+    }
+  }
+  .menu2 {
+    background-color: #4a4a4a;
+  }
+  .menu3 { background-color: #3e3e3e; }
+  .menu4 { background-color: #373737; }
+  .menu5 { background-color: #2e2e2e; }
+  .menu6 { background-color: #272727; }
+}
+
+/* MENU
+======================================================================== */
+
+.navbar-row {
+  display: flex;
+  flex-wrap: wrap;
+
+  .menu {
+    width: fit-content;
+    background-color: inherit;
+  }
 }
 
 /* CONTAINER
@@ -26,56 +91,6 @@
   box-sizing: border-box;
 }
 
-/* MENU
-======================================================================== */
-.menu {
-  background: #3399CC;
-  padding-top: 5px;
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  box-sizing: border-box;
-
-  h1 {
-    margin: 5px;
-    font-size: .9em;
-  }
-
-  a {
-    height: 22px;
-    border-width: 1px 1px 0 1px;
-    border-color: white;
-    border-style: solid;
-    margin-left: 5px;
-    padding: 5px 5px 0 5px;
-    background: #336699;
-    color: #99ccFF;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: .8em;
-    :hover {
-      color: #336666;
-    }
-  }
-
-  .menu-tab-icon {
-    font-size: 16px;
-  }
-}
-.menu2 { background-color: #21C0F5; }
-.menu3 { background-color: #6AD9F7; }
-.menu4 { background-color: #C1E7F8; }
-.menu5 { background-color: #d4ecf7; }
-
-.navbar-row {
-  display: flex;
-  flex-wrap: wrap;
-
-  .menu {
-    width: fit-content;
-    background-color: inherit;
-  }
-}
 /* FOOTER
 ============================================================================= */
 .footer {

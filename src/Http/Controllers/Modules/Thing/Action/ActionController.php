@@ -11,9 +11,10 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class ActionController
 {
-	public function __construct(private ActionView $view, private ActionUseCase $actionUseCase)
-	{
-	}
+	public function __construct(
+		private ActionView $view,
+		private ActionUseCase $actionUseCase
+	)	{	}
 
 	/**
 	 * @throws GuzzleException

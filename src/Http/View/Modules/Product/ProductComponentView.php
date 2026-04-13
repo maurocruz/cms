@@ -38,7 +38,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 		return [];
 	}
 
-	public static function form(Form $form, string $case = 'new', array $value = null): array
+	public static function form(Form $form, string $case = 'create', array $value = null): array
 	{
 		$brand = $value['brand'] ?? null;
 		$category = $value['category'] ?? null;
@@ -55,8 +55,10 @@ class ProductComponentView implements ModuleComponentViewInterface
 		if ($value) {
 			$typeBuilder = Support::typeBuilder($value);
 			$idproduct = $typeBuilder->getId();
+			$idthing = $typeBuilder->getIdthing();
 			$form->action('/admin/product/update');
 			$form->input('idproduct', (string) $idproduct, 'hidden');
+			$form->input('idthing', (string) $idthing, 'hidden');
 		} else {
 			$form->action('/admin/product/create');
 		}

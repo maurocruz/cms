@@ -7,9 +7,9 @@ use Plinct\Cms\Support\Support;
 
 readonly class ModuleCreateUseCase
 {
-	public function __construct(private ModuleApiProvider $moduleApi)
-	{
-	}
+	public function __construct(
+		private ModuleApiProvider $moduleApi
+	) { }
 
 	/**
 	 * @throws GuzzleException
@@ -17,6 +17,12 @@ readonly class ModuleCreateUseCase
 	public function create(string $type, array $data, array $filesUpload = null): array
 	{
 		$dataApi = $this->moduleApi->create($type, $data, $filesUpload);
+
+		// SE HOUVER EXCEPTION NA RESPOSTA
+		if (is_int($dataApi['status'])) {
+			return  ['status' => false, 'message' => 'Error: '. $dataApi['reasonPhrase'], 'data' => $dataApi];
+		}
+
 		if ($dataApi['status'] === true) {
 			$value = $dataApi['data'][0];
 			if (isset($value["@id"])) {
@@ -29,8 +35,9 @@ readonly class ModuleCreateUseCase
 			}
 			$dataReturn = ['type'=>$type, 'id'.lcfirst($type) => $idType];
 			return ['status'=>true, 'message'=>'Module created successfully', 'data'=>$dataReturn];
-		} else {
-			return ['status'=>false, 'message'=>'Error', 'data'=>$dataApi['message']];
 		}
+
+		return ['status'=>false, 'message'=>'Error: '. $dataApi['message'], 'data'=>$dataApi['message']];
+
 	}
 }

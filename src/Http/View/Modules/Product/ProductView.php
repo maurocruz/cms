@@ -21,6 +21,9 @@ class ProductView extends ThingView
 
 	public function new(array $data = null): void
 	{
+		// NAVBAR
+		$this->addHeader(ProductComponentView::navbar());
+
 		$this->type = 'product';
 		$form = ComponentFactory::form("form-product",['class'=>'form-basic form-product']);
 		$this->addMain([
@@ -41,10 +44,18 @@ class ProductView extends ThingView
 		);
 
 		// CONTENT MAIN
-		$form = ComponentFactory::form("form-product",['class'=>'form-basic form-product']);
 		$this->addMain([
-			ComponentFactory::box()->simpleBox(ProductComponentView::form($form,'edit',$data),_('Product')),
-			ComponentFactory::reactShell('imageObject')->setIdHasPart($this->idthing)->setProperty('hasPart')->ready()
+			// FORM
+			ComponentFactory::box()->simpleBox(
+				ProductComponentView::form(
+					ComponentFactory::form("form-product",['class'=>'form-basic form-product']),
+					'update',$data
+				),_('Product')
+			),
+			// ACTIONS
+			ComponentFactory::reactShell('action')->setIdHasPart($this->idthing)->ready(),
+			// IMAGES
+			ComponentFactory::reactShell('imageObject')->setIdHasPart($this->idthing)->ready()
 		]);
 	}
 }

@@ -1,5 +1,4 @@
 <?php
-
 namespace Plinct\Cms\Application\Modules;
 
 use GuzzleHttp\Exception\GuzzleException;
@@ -15,9 +14,12 @@ readonly class ModuleUpdateUseCase
 	/**
 	 * @throws GuzzleException
 	 */
-	public function update(string $type, array $data): array
+	public function update(string $type, array $params): array
 	{
-		$dataApi = $this->moduleApi->update($type, $data);
+		$params = SupportApplication::sanitizeParams($params);
+
+		$dataApi = $this->moduleApi->update($type, $params);
+
 		return SupportApplication::returnsActions('update', $dataApi);
 	}
 }

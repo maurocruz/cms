@@ -28,7 +28,7 @@ class ThingComponentView implements ModuleComponentViewInterface
 		return $form->ready();
 	}
 
-	public static function formFragment(Form $form, array $value = null, bool $isChildren = false, array $excludes = []): Form
+	public static function formFragment(Form $form, array $value = null, bool $isChildren = false, array $excludes = [], bool $richtext = false ): Form
 	{
 		$case = 'new';
 		$idthing = null;
@@ -54,9 +54,12 @@ class ThingComponentView implements ModuleComponentViewInterface
 		}
 		$form->addMandatories(['name']);
 		// CONTENT
-
 		$form->content("<div class='form-thing-extract'>");
 		$form->content("<p class='form-thing-extract-type'>$type</p>");
+		// IDTHING HIDDEN
+		if ($idthing) {
+			$form->input('idthing', $idthing, 'hidden');
+		}
 		// name
 		$form->fieldsetWithInput('name', $name, $nameOfName ?? _('Name'));
 		// alternateName
@@ -68,10 +71,19 @@ class ThingComponentView implements ModuleComponentViewInterface
 			$form->fieldsetWithTextarea('disambiguatingDescription', $disambiguatingDescription, _('Short description for disambiguating'),['class'=>'thing-disambiguatingDescription']);
 		}
 		// description
-		$form->content(
-			ComponentFactory::box()->expandingBox(_('Description'),"<textarea name='description' class='thing-description' id='description$idthing' style='min-height: 300px;'>$description</textarea>", false,'width: 100%;')
-		);
-		$form->setEditor("description$idthing", "editor$case$idthing");
+		if ($richtext) {
+			$form->content(
+				ComponentFactory::box()->expandingBox(
+					_('Description'),
+					"<textarea name='description' class='thing-description' id='description$idthing' style='min-height: 300px;'>$description</textarea>",
+					false,
+					'width: 100%;'
+				)
+			);
+			$form->setEditor("description$idthing", "editor$case$idthing");
+		} else {
+			$form->fieldsetWithTextarea('description', $description, _('Description'), attributesTextarea: ['style'=>'min-height: 75px;']);
+		}
 		// url
 		$form->fieldsetWithInput('url', $url, _('url'));
 		// image url

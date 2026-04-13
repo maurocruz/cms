@@ -1,5 +1,5 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\Action;
+namespace Plinct\Cms\Http\View\Modules\Thing\Action;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
@@ -59,16 +59,16 @@ class ActionComponentView implements ModuleComponentViewInterface
 	 * @param array|null $value
 	 * @return array
 	 */
-	public static function form(Form $form, string $case = 'new', array $value = null): array
+	public static function form(Form $form, string $case = 'create', array $value = null): array
 	{
 		$actionProcess = $value['actionProcess'] ?? null;
 		$actionStatus = $value['actionStatus'] ?? null;
 		$agent = $value['agent'] ?? null;
 		$endTime = $value['endTime'] ?? null;
-		$object = $value['object'] ?? null;
+		$object = $value['object'][0] ?? $value['object'] ?? null;
 		if (is_array($object)) {
 			$tbobject = Support::typeBuilder($object);
-			$object = $tbobject->getPropertyValue('idthing');
+			$object = $tbobject->getIdthing();
 		}
 		$provider = $value['provider'] ?? null;
 		$result = $value['result'] ?? null;
@@ -77,7 +77,7 @@ class ActionComponentView implements ModuleComponentViewInterface
 
 		$form->action("/admin/action/$case")->method('post');
 		$form->addMandatories(['agent','object']);
-		if ($case == 'edit') {
+		if ($case == 'update') {
 			$typeBuilder = Support::typeBuilder($value);
 			$idaction = $typeBuilder->getId();
 			$form->input('idaction', (string) $idaction, 'hidden');
@@ -103,7 +103,7 @@ class ActionComponentView implements ModuleComponentViewInterface
 		// PROVIDER
 		$form->relationshipOneToOne('organization,person',_('Provider'),'provider', $provider);
 		// RESULT
-		$form->fieldsetWithTextarea('result', $result, _('Result'));
+		$form->fieldsetWithTextarea('result', $result, _('Result'), attributesTextarea: ['style'=>'min-height: 80px;']);
 		// TARGET COLLECTION
 		$form->fieldsetWithInput('targetCollection', $targetCollection, _('Collection'));
 		// START TIME
@@ -111,12 +111,12 @@ class ActionComponentView implements ModuleComponentViewInterface
 		// END TIME
 		$form->fieldsetWithInput('endTime', $endTime, _("End time"), 'datetime-local');
 		// SUBMIT
-		if ($case == 'edit') {
+		if ($case == 'update') {
 			$form->submitButtonDelete('/admin/action/delete');
 		}
 		$form->submitButtonSend();
 		// READY
-		return ComponentFactory::box()->expandingBox(_('Edit action'), $form->ready(), true);
+		return $form->ready();
 	}
 
 	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form

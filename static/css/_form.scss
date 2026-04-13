@@ -282,7 +282,7 @@ form {
 /* ACTION
 ======================================================= */
 .form-action {
-  fieldset.actionStatus { flex-basis: 185px; }
+  fieldset.actionStatus { flex-basis: fit-content; }
   fieldset.endTime { flex-basis: fit-content; }
   fieldset.startTime { flex-basis: fit-content; }
 
@@ -298,7 +298,7 @@ form {
 
   @media (min-width: 992px) {
     fieldset.object { flex-basis: 25%; }
-    fieldset.actionProcess { flex-basis: calc(75% - 185px); }
+    fieldset.actionProcess { flex-basis: calc(75% - 155px); }
   }
 
   @media (min-width: 1024px) {

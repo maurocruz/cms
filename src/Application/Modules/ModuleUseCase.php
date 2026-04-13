@@ -7,16 +7,18 @@ use Plinct\Cms\Infrastructure\Modules\ModuleApiProvider;
 
 readonly class ModuleUseCase
 {
-	public function __construct(private ModuleApiProvider $moduleApi)
-	{
-	}
+	public function __construct(
+		private ModuleApiProvider $moduleApi
+	) { }
 
 	/**
 	 * @throws GuzzleException
 	 */
 	public function find(string $type, array $params = [] ): array
 	{
-		$dataApi = $this->moduleApi->read($type, $params);
-		return SupportApplication::returnsModules($type, $dataApi);
+		// SANITIZE PARAMS
+		$params = SupportApplication::sanitizeParams($params);
+		// OBTÉM MODULO
+		return $this->moduleApi->read($type, $params);
 	}
 }
