@@ -929,6 +929,7 @@ COLLECTION
   fieldset.purchaseDate { flex-basis: min-content; }
 
   @media (min-width: 576px) {
+    fieldset.manufacturer { flex-basis: 50%; }
     fieldset.brand { flex-basis: 50%; }
     fieldset.category { flex-basis: 50%; }
     fieldset.material { flex-basis: 50%; }
@@ -936,9 +937,9 @@ COLLECTION
     fieldset.mpn { flex-basis: 50%; }
     fieldset.model { flex-basis: 50%; }
     fieldset.keywords { flex-basis: 50%; }
+    fieldset.productId { flex-basis: 120px; }
   }
   @media (min-width: 768px) {
-    fieldset.manufacturer { flex-basis: 50%; }
   }
   @media (min-width: 992px) {
     fieldset.manufacturer { flex-basis: 33.3%; }

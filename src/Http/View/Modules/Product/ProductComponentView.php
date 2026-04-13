@@ -80,6 +80,8 @@ class ProductComponentView implements ModuleComponentViewInterface
 		$form->fieldsetWithInput('category', $category, _('Category'));
 		// KEYWORDS
 		$form->fieldsetWithInput('keywords', $keywords, _('Keywords'));
+		// PRODUCT ID
+		$form->fieldsetWithInput('productId', $value['productId'] ?? null, _('Product ID'));
 		// PRODUCTION DATE
 		$form->fieldsetWithInput('productionDate', $productionDate, _('Production date'), 'date');
 		// PURCHASE DATE
