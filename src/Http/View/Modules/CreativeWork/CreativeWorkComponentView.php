@@ -31,7 +31,7 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		return [];
 	}
 
-	public static function form(Form $form, string $case = 'new', array $value = null, string $idcreativeWork = null): array
+	public static function form(Form $form, string $case = 'create', array $value = null, string $idcreativeWork = null): array
 	{
 		// FORM
 		$form->method('post');
@@ -44,8 +44,8 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		self::formFragment($form, $value);
 		//button
 		$form->submitButtonSend();
-		if ($case == 'edit') {
-			$form->submitButtonDelete("/admin/creativeWork/erase");
+		if ($case == 'update') {
+			$form->submitButtonDelete("/admin/creativeWork/delete");
 		}
 		//return
 		return $form->ready();

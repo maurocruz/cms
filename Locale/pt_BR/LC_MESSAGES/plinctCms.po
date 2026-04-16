@@ -11,6 +11,9 @@ msgstr ""
 
 #. use fot update -> msgfmt plinct/cms/Locale/pt_BR/LC_MESSAGES/plinctCms.po --output-file=plinct/cms/Locale/pt_BR/LC_MESSAGES/plinctCms.mo
 
+msgid "You do not have privileges to access this area!"
+msgstr "Você não tem privilégios para acessar esta área!"
+
 msgid "AudioObject"
 msgstr "Áudio"
 

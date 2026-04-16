@@ -10,8 +10,8 @@ use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleActionController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleUpdateController;
 use Plinct\Cms\Http\Controllers\Modules\ProductController;
-use Plinct\Cms\Http\Controllers\Modules\WebPageController;
-use Plinct\Cms\Http\Controllers\Modules\WebSiteController;
+use Plinct\Cms\Http\Controllers\Modules\CreativeWork\WebPageController;
+use Plinct\Cms\Http\Controllers\Modules\CreativeWork\WebSiteController;
 use Slim\Routing\RouteCollectorProxy;
 
 return function (RouteCollectorProxy $route)

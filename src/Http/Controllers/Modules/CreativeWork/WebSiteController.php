@@ -1,5 +1,5 @@
 <?php
-namespace Plinct\Cms\Http\Controllers\Modules;
+namespace Plinct\Cms\Http\Controllers\Modules\CreativeWork;
 
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Application\Modules\ModuleUseCase;

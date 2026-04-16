@@ -414,18 +414,6 @@ form button svg {
   border: 0;
   color: #40d377;
 }
-form .form-submit-button-send {
-  border: 0;
-  background-color: transparent;
-}
-form .form-submit-button-delete {
-  margin-right: auto;
-  border: 0;
-  background-color: transparent;
-}
-form .form-submit-button-delete svg {
-  color: #e61919;
-}
 form .mandatory-field {
   color: yellow;
   line-height: 0;
@@ -571,6 +559,44 @@ form .mandatory-field {
   .formPadrao fieldset {
     width: 50%;
   }
+}
+
+.form-submit-button-send {
+  border: 0;
+  background-color: transparent;
+}
+.form-submit-button-send svg {
+  overflow: hidden;
+  width: 30px;
+  height: 30px;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  color: #40d377;
+}
+
+.form-submit-button-delete {
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  color: #f33;
+}
+.form-submit-button-delete svg {
+  color: #e61919;
+  overflow: hidden;
+  width: 30px;
+  height: 30px;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+}
+.form-submit-button-delete .material-icons {
+  font-size: 20px;
 }
 
 /* FORM TABLE
@@ -1755,14 +1781,13 @@ COLLECTION
 
 /* PROPERTY VALUE
 ===================================================== */
-.form-propertyValue {
-  justify-content: flex-start;
+.pl-propertyValueList {
+  overflow-x: auto;
 }
-.form-propertyValue fieldset.name {
-  flex-basis: calc(50% - 30px);
-}
-.form-propertyValue fieldset.value {
-  flex-basis: calc(50% - 30px);
+
+.form-propertyValue td > input {
+  width: 100%;
+  line-height: 1.5;
 }
 
 /* REGISTER USER
@@ -2093,17 +2118,6 @@ table tr:nth-child(odd) {
 }
 table tbody tr:nth-child(even) {
   background-color: #f2faff;
-}
-table .form-submit-button-delete {
-  height: 20px;
-  margin: 0;
-  background-color: transparent;
-  cursor: pointer;
-  border: 0;
-  color: #f33;
-}
-table .form-submit-button-delete .material-icons {
-  font-size: 20px;
 }
 table .table-delete-button {
   background-color: transparent;

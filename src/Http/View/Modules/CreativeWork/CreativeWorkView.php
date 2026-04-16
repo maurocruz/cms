@@ -36,7 +36,7 @@ class CreativeWorkView extends ThingView
 	{
 		$form = ComponentFactory::form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
 		$this->addMain(
-			ComponentFactory::box()->expandingBox(_('Edit creativeWork'), CreativeWorkComponentView::form($form, 'edit', $data), true)
+			ComponentFactory::box()->expandingBox(_('Edit creativeWork'), CreativeWorkComponentView::form($form, 'update', $data), true)
 		);
 	}
 }
