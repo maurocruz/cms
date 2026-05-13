@@ -1,9 +1,9 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebSite;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkComponentView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 use Plinct\Tool\TypeBuilder;
 
 class WebSiteComponent
@@ -48,7 +48,7 @@ class WebSiteComponent
 			$form->input('idwebSite',(string) $idwebSite,'hidden');
 		}
 		// form creativeWork
-		$form = CreativeWorkComponentView::formFragment($form, $value, true);
+		$form = CreativeWorkComponentView::formThing($form, $value, true);
 		//button
 		$form->submitButtonSend();
 		if ($case == 'update') {

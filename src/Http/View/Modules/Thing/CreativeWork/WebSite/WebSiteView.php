@@ -1,9 +1,9 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebSite;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
 use Plinct\Cms\Http\View\Template\Template;
 
 class WebSiteView extends CreativeWorkView
@@ -47,7 +47,7 @@ class WebSiteView extends CreativeWorkView
 		$form = SupportHttp::form('form-webSite',['class'=>'form-basic form-webSite']);
 		$this->addMain([
 			SupportHttp::box()->simpleBox(WebSiteComponent::formWebSite($form, 'update', $webSiteValue), _('Edit webSite')),
-			ComponentFactory::reactShell('webPage')->setIdIsPartOf($typeBuilder->getIdthing())->ready()
+			ComponentFactory::reactShell('webPage')->setIdHasPart($typeBuilder->getIdthing())->ready()
 		]);
 	}
 
