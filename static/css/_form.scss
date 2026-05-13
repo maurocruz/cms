@@ -508,12 +508,12 @@ form {
 .form-book {
   @media (min-width: 320px) {
     fieldset.bookFormat { flex-basis: fit-content; }
-    fieldset.isbn { flex-basis: calc(100% - 155px); }
+    fieldset.isbn { flex-basis: calc(100% - 172px); }
     fieldset.bookEdition { flex-basis: 50%; }
     fieldset.numberOfPages { flex-basis: 50%; }
   }
   @media (min-width: 480px) {
-    fieldset.isbn { flex-basis: calc(50% - 155px); }
+    fieldset.isbn { flex-basis: calc(50% - 172px); }
     fieldset.bookEdition { flex-basis: 25%; }
     fieldset.numberOfPages { flex-basis: 25%; }
   }

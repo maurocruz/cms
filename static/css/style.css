@@ -100,7 +100,7 @@ dd {
   margin: 5px;
   font-size: 0.9em;
 }
-.header .menu a {
+.header .menu > a {
   background-color: #222226;
   color: #97b7c7;
   border-color: #aaa;
@@ -930,7 +930,7 @@ form .mandatory-field {
     flex-basis: fit-content;
   }
   .form-book fieldset.isbn {
-    flex-basis: calc(100% - 155px);
+    flex-basis: calc(100% - 172px);
   }
   .form-book fieldset.bookEdition {
     flex-basis: 50%;
@@ -941,7 +941,7 @@ form .mandatory-field {
 }
 @media (min-width: 480px) {
   .form-book fieldset.isbn {
-    flex-basis: calc(50% - 155px);
+    flex-basis: calc(50% - 172px);
   }
   .form-book fieldset.bookEdition {
     flex-basis: 25%;

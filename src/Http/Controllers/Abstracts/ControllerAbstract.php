@@ -14,10 +14,10 @@ use Slim\Routing\RouteContext;
 
 abstract class ControllerAbstract implements ModuleControllerInterface
 {
-
-	public function __construct(private readonly ModuleUseCase $moduleUseCase, private readonly TemplateInterface|ModulesViewInterface $view)
-	{
-	}
+	public function __construct(
+		protected readonly ModuleUseCase $moduleUseCase,
+		protected readonly TemplateInterface|ModulesViewInterface $view
+	) { }
 
 	public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
