@@ -1,13 +1,12 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Contracts\ModuleComponentViewInterface;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 
-class CreativeWorkComponentView implements ModuleComponentViewInterface
+class CreativeWorkComponentView extends ThingComponentView
 {
 	public static function navbar(array $querystrings = null): array
 	{
@@ -21,17 +20,12 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		return $navbar->ready();
 	}
 
-	public static function navbarItem(string $name, string $id, array $querystrings = null): array
-	{
-		return [];
-	}
-
 	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
 	{
 		return [];
 	}
 
-	public static function form(Form $form, string $case = 'create', array $value = null, string $idcreativeWork = null): array
+	public static function formSelf(Form $form, string $case = 'create', array $value = null, string $idcreativeWork = null): Form
 	{
 		// FORM
 		$form->method('post');
@@ -41,17 +35,18 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 			$form->input('idcreativeWork', $idcreativeWork, 'hidden');
 		}
 		// creativeWork form
-		self::formFragment($form, $value);
+		self::formCreativeWork($form, $value);
+
 		//button
 		$form->submitButtonSend();
 		if ($case == 'update') {
 			$form->submitButtonDelete("/admin/creativeWork/delete");
 		}
 		//return
-		return $form->ready();
+		return $form;
 	}
 
-	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
+	public static function formCreativeWork(Form $form, array $value = null, bool $isChildren = false, array $excludes = [], bool $richtext = false): Form
 	{
 		$alternativeHeadline = $value['alternativeHeadline'] ?? null;
 		$position = isset($value['position']) ? (string) $value['position'] : null;
@@ -60,7 +55,7 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		$datePublished = $value['datePublished'] ?? null;
 		$creativeWorkStatus = $value['creativeWorkStatus'] ?? null;
 		// thing
-		$form = ThingComponentView::formFragment($form, $value);
+		$form = ThingComponentView::formThing($form, $value);
 
 		if ($isChildren) {
 			$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork"));
@@ -72,7 +67,12 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 		// text
 		$form->fieldsetWithTextarea('text', $value['text'] ?? null, _('Text'));
 		// author
-		$form->relationshipOneToOne('person,organization',_('Author'), 'author', $value['author'] ?? null);
+		$author = $value['author'] ?? null;
+		if (is_null($author) || is_numeric($author)) {
+			$form->relationshipOneToOne('person,organization', _('Author'), 'author', $value['author'] ?? null);
+		} else {
+			$form->fieldsetWithInput('author', $author, _('Author'));
+		}
 		// copyrightHolder
 		//var_dump($value['copyrightHolder']); TODO: consertar
 		$form->relationshipOneToOne('person,organization',_('Copyright holder'), 'copyrightHolder', $value['copyrightHolder'] ?? null);
@@ -139,7 +139,7 @@ class CreativeWorkComponentView implements ModuleComponentViewInterface
 				$encodingFormat = $tbIsPartOf->getValue('encodingFormat');
 				$lastModified = $tbIsPartOf->getPropertyValue('lastModified');
 				$table->addRow(
-					"<a href='/admin/$typeIsPartOf/edit?thing=$idIsPartOf'>" . ComponentFactory::icon()->edit(18, 18) . "</a>",
+					"<a href='/admin/". lcfirst($typeIsPartOf). "/show/$idIsPartOf'>" . ComponentFactory::icon()->edit(18, 18) . "</a>",
 					$typeIsPartOf,
 					$name,
 					$encodingFormat,
