@@ -1,9 +1,9 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebPage;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Modules\CreativeWork\WebSite\WebSiteComponent;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponent;
 
 class WebPageView extends WebPageEditView
 {
@@ -22,11 +22,11 @@ class WebPageView extends WebPageEditView
 		}
 
 		$this->addHeader(
-			WebPageComponent::navbar($queryParams)
+			WebPageComponentView::navbarMasterWebPage($queryParams)
 		);
 
 		$this->addMain(
-			ComponentFactory::reactShell('webPage')->setIdHasPart($idIsPartOf)->ready()
+			ComponentFactory::reactShell('webPage')->setIdHasPart($idIsPartOf)->setDataset('opensection',true)->ready()
 		);
 	}
 
@@ -45,13 +45,13 @@ class WebPageView extends WebPageEditView
 
 		// NAVBAR MASTER
 		$this->addHeader(
-			WebPageComponent::navbar($queryParams)
+			WebPageComponentView::navbar($queryParams)
 		);
 
-		$form = ComponentFactory::form("form-webPage", ['class' => 'form-basic form-webPage']);
+		// FORM
 		$this->addMain(
 			ComponentFactory::box()->simpleBox(
-				WebPageComponent::formWebPage($form, 'create', $webSiteValue),
+				WebPageComponentView::formWebPage('create', $webSiteValue),
 				_('New webPage')
 			)
 		);

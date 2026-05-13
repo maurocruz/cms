@@ -1,10 +1,10 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebPage;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkView;
-use Plinct\Cms\Http\View\Modules\CreativeWork\WebSite\WebSiteComponent;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponent;
 use Plinct\Cms\Http\View\Template\Template;
 
 class WebPageEditView extends CreativeWorkView
@@ -40,18 +40,17 @@ class WebPageEditView extends CreativeWorkView
 			}
 			// NAVBAR MASTER
 			$this->addHeader(
-				WebPageComponent::navbar($querystrings)
+				WebPageComponentView::navbarMasterWebPage($querystrings)
 			);
 			// NAVBAR ITEM
 			$this->addHeader(
-				WebPageComponent::navbarItem($typeBuilder)
+				WebPageComponentView::navbarItem($typeBuilder)
 			);
 
 			// FORM
-			$form = ComponentFactory::form("form-webPage", ['class' => 'form-basic form-webPage']);
 			$this->addMain([
 				ComponentFactory::box()->simpleBox(
-					WebPageComponent::formWebPage($form, 'update', $value),
+					WebPageComponentView::formWebPage('update', $value),
 					_('Edit webPage')
 				),
 				ComponentFactory::reactShell('imageObject')->setIdHasPart($typeBuilder->getIdthing())->ready(),

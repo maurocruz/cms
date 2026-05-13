@@ -1,14 +1,12 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebPage;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage;
 
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkComponentView;
-use Plinct\Tool\TypeBuilder;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 
-class WebPageComponent
+class WebPageComponentView extends CreativeWorkComponentView
 {
-	public static function navbar(array $querystrings = null, int $level = 5): array
+	public static function navbarMasterWebPage(array $querystrings = null, int $level = 5): array
 	{
 		$query = $querystrings ? "?" . http_build_query($querystrings) : null;
 		return SupportHttp::navbar()
@@ -17,28 +15,13 @@ class WebPageComponent
 			->level($level)
 			->newTab('/admin/webPage' . $query, SupportHttp::icons()->home())
 			->newTab('/admin/webPage/new' . $query, SupportHttp::icons()->plus())
+			->search()
 			->ready();
 	}
 
-	public static function navbarItem(TypeBuilder $typeBuilder, int $level = 6): array
+	public static function formWebPage(string $method = 'create', array $value = null): array
 	{
-		$name = $typeBuilder->getValue('name');
-		$type = $typeBuilder->getType();
-		$idparent = $typeBuilder->getId();
-		$parentThing = $typeBuilder->getIdthing();
-
-		return SupportHttp::navbar()
-			->type('webPage')
-			->title($name)
-			->level($level)
-			->newTab("/admin/".lcfirst($type)."/edit/".$idparent, SupportHttp::icons()->home())
-			->newTab("/admin/webPageElement?isPartOf=$parentThing", _("Web page elements"))
-			->ready();
-	}
-
-	public static function formWebPage(Form $form, string $method = 'create', array $value = null): array
-	{
-		$form->action("/admin/webPage/$method")->method('post');
+		$form = parent::form('webPage', $method);
 
 		// IF CREATE
 		if ($value && $method == 'create') {
@@ -59,7 +42,7 @@ class WebPageComponent
 			$form->input('idthing',(string) $idthing,'hidden');
 		}
 		// CREATIVE WORK FORM
-		$form = CreativeWorkComponentView::formFragment($form, $value, true);
+		$form = CreativeWorkComponentView::formCreativeWork($form, $value, true);
 
 		// SUBMITS
 		$form->submitButtonSend();
