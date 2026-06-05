@@ -1,9 +1,9 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebPageElement;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPageElement;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkComponentView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 use Plinct\Tool\TypeBuilder;
 
 class WebPageElementComponent
@@ -41,7 +41,7 @@ class WebPageElementComponent
 			$form->input('idthing',(string) $idthing,'hidden');
 		}
 		// creativeWork form
-		CreativeWorkComponentView::formFragment($form, $value, true);
+		CreativeWorkComponentView::formCreativeWork($form, $value, true);
 		// SUBMITS
 		$form->submitButtonSend();
 		if ($value) {

@@ -1,12 +1,12 @@
 <?php
-namespace Plinct\Cms\Http\Controllers\Modules\CreativeWork;
+namespace Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork;
 
 use GuzzleHttp\Exception\GuzzleException;
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Application\Modules\ModuleUseCase;
 use Plinct\Cms\Application\Modules\Thing\CreativeWork\WebPageElementUseCase;
 use Plinct\Cms\Http\Controllers\Abstracts\ControllerAbstract;
-use Plinct\Cms\Http\View\Modules\CreativeWork\WebPageElement\WebPageElementView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPageElement\WebPageElementView;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -34,7 +34,7 @@ class WebPageElementController extends ControllerAbstract
 		return $response;
 	}
 
-	public function show(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+	public function edit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
 		$context = $request->getAttribute(RequestContext::class);
 		$this->view->setContext($context);

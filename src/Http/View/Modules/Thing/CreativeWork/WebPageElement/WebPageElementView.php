@@ -1,11 +1,11 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\CreativeWork\WebPageElement;
+namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPageElement;
 
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Modules\CreativeWork\CreativeWorkView;
-use Plinct\Cms\Http\View\Modules\CreativeWork\WebPage\WebPageComponent;
-use Plinct\Cms\Http\View\Modules\CreativeWork\WebSite\WebSiteComponent;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage\WebPageComponentView;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponent;
 
 class WebPageElementView extends CreativeWorkView
 {
@@ -35,8 +35,8 @@ class WebPageElementView extends CreativeWorkView
 				$webPageTypeBuilder = SupportHttp::typeBuilder($webPage);
 				$webPageIdthing = $webPageTypeBuilder->getIdthing();
 				$this->addHeader([
-					WebPageComponent::navbar(['isPartOf' => $webSiteIdthing ?? null]),
-					WebPageComponent::navbarItem($webPageTypeBuilder),
+					WebPageComponentView::navbar(['isPartOf' => $webSiteIdthing ?? null]),
+					WebPageComponentView::navbarItem($webPageTypeBuilder),
 				]);
 			}
 
@@ -72,8 +72,7 @@ class WebPageElementView extends CreativeWorkView
 			}
 			// NAVBAR WEB PAGE
 			$this->addHeader([
-				WebPageComponent::navbar(['isPartOf' => $this->idthing]),
-				WebPageComponent::navbarItem($webPageTypeBuilder)
+				WebPageComponentView::navbarItem($webPageTypeBuilder)
 			]);
 		}
 
