@@ -43,4 +43,13 @@ readonly class OrganizationController
 		$response->getBody()->write($this->organizationView->render());
 		return $response;
 	}
+
+	public function new(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+	{
+		$context = $request->getAttribute(RequestContext::class);
+		$this->organizationView->setContext($context);
+		$this->organizationView->new();
+		$response->getBody()->write($this->organizationView->render());
+		return $response;
+	}
 }

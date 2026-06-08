@@ -61,6 +61,7 @@ return function (RouteCollectorProxy $route)
 	// ORGANIZATION
 	$route->get('/organization', [OrganizationController::class,'index'])->setName('product.modules.index');
 	$route->get('/organization/edit[/{id}]', [OrganizationController::class, 'edit'])->setName('product.modules.edit');
+	$route->get('/organization/new', [OrganizationController::class,'new'])->setName('product.modules.new');
 
 	// PLACE
 	$route->get('/place', [PlaceController::class, 'index'])->setName('place.modules.index');

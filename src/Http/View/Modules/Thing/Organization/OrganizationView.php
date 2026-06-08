@@ -54,4 +54,17 @@ class OrganizationView extends ThingView
 			]);
 		}
 	}
+
+	public function new(array $data = null): void
+	{
+		// NAVBAR
+		$this->addHeader(
+			OrganizationComponentView::navbarMasterOrganization()
+		);
+
+		// FORM
+		$this->addMain(
+			SupportHttp::box()->simpleBox(OrganizationComponentView::formOrganization(),_("New Organization"))
+		);
+	}
 }
