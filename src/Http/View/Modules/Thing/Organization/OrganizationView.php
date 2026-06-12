@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Organization;
 
+use Plinct\Cms\Domain\Entities\Organization\Organization;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
@@ -31,26 +32,22 @@ class OrganizationView extends ThingView
 			$this->warning('No organization selected.');
 		} else {
 			$value = $data[0];
-			$typeBuilder = SupportHttp::typeBuilder($value);
-			$value['thing'] = $typeBuilder->getIdthing();
-			$value['idorganization'] = $typeBuilder->getId();
-			$value['type'] = $typeBuilder->getType();
-			$location = $value['location'] ?? null;
+			$organization = new Organization($value);
 			// NAVBAR ITEM
 			$this->addHeader(
-				OrganizationComponentView::navbarItemOrganization($typeBuilder)
+				OrganizationComponentView::navbarItemOrganization($organization)
 			);
 
 			// FORMS
 			$this->addMain([
 				// FORM  ORGANIZATION
-				SupportHttp::box()->simpleBox(OrganizationComponentView::formOrganization('update', $value),_("Edit Organization")),
+				SupportHttp::box()->simpleBox(OrganizationComponentView::formOrganization('update', $organization),_("Edit Organization")),
 				// CONTACT POINT
-				SupportHttp::reactShell('contactPoint')->setIdHasPart($value['thing'])->ready(),
+				SupportHttp::reactShell('contactPoint')->setIdHasPart($organization->idthing)->ready(),
 				// PLACE
-				SupportHttp::reactShell('geoCoordinates')->setDataset('location',$location)->ready(),
+				SupportHttp::reactShell('geoCoordinates')->setDataset('location',$organization->location)->ready(),
 				// CREATIVE WORK
-				SupportHttp::reactShell('creativeWork')->setIdHasPart($value['thing'])->ready()
+				SupportHttp::reactShell('creativeWork')->setIdHasPart($organization->idthing)->ready()
 			]);
 		}
 	}

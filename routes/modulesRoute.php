@@ -9,6 +9,7 @@ use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageElementController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebSiteController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Event\EventController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\Intangible\Order\OrderController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\OrganizationController;
 use Plinct\Cms\Http\Controllers\Modules\MediaObjectController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
@@ -57,6 +58,11 @@ return function (RouteCollectorProxy $route)
 	$route->get('/mediaObject/edit[/{id}]', [MediaObjectController::class, 'edit'])->setName('mediaObject.modules.edit');
 	$route->get('/mediaObject/show[/{thing}]', [MediaObjectController::class, 'show'])->setName('mediaObject.modules.edit');
 	$route->get('/mediaObject/new', [MediaObjectController::class,'new'])->setName('mediaObject.modules.new');
+
+	// ORDER
+	$route->get('/order', [OrderController::class,'index'])->setName('order.modules.index');
+	$route->get('/order/edit[/{id}]', [OrderController::class, 'edit'])->setName('order.modules.edit');
+	$route->get('/order/new', [OrderController::class,'new'])->setName('order.modules.new');
 
 	// ORGANIZATION
 	$route->get('/organization', [OrganizationController::class,'index'])->setName('product.modules.index');
