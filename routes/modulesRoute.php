@@ -5,13 +5,14 @@ use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\BookController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CertificationController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CollectionController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CreativeWorkController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\ImageObjectController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageElementController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebSiteController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Event\EventController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Intangible\Order\OrderController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\OrganizationController;
-use Plinct\Cms\Http\Controllers\Modules\MediaObjectController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\MediaObjectController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleActionController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleUpdateController;
@@ -52,6 +53,11 @@ return function (RouteCollectorProxy $route)
 	$route->get('/event', [EventController::class,'index'])->setName('event.modules.index');
 	$route->get('/event/edit[/{idevent}]', [EventController::class, 'show'])->setName('event.modules.edit');
 	$route->get('/event/new', [EventController::class,'new'])->setName('event.modules.new');
+
+	// IMAGE OBJECT
+	$route->get('/imageObject', [ImageObjectController::class,'index'])->setName('imageObject.modules.index');
+	$route->get('/imageObject/edit[/{id}]', [ImageObjectController::class, 'edit'])->setName('imageObject.modules.edit');
+	$route->get('/imageObject/new', [ImageObjectController::class,'new'])->setName('imageObject.modules.new');
 
 	// MEDIA OBJECT
 	$route->get('/mediaObject', [MediaObjectController::class,'index'])->setName('mediaObject.modules.index');

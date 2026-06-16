@@ -9,6 +9,7 @@ class Thing
 	public ?string $id;
 	public ?string $type;
 	public ?string $name;
+	public ?string $alternateName = null;
 	public ?string $description = null;
 	public ?string $disambiguatingDescription = null;
 	public ?string $url = null;
@@ -26,6 +27,7 @@ class Thing
 
 		$this->type = $value['@type'];
 		$this->name = $value['name'] ?? null;
+		$this->alternateName = $value['alternateName'] ?? null;
 		$this->description = $value['description'] ?? null;
 		$this->disambiguatingDescription = $value['disambiguatingDescription'] ?? null;
 		$this->url = $value['url'] ?? null;
