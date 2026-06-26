@@ -1,5 +1,6 @@
 <?php
 
+use Plinct\Cms\Http\ExceptionHandlers\HttpDefaultException;
 use Plinct\Cms\Http\ExceptionHandlers\HttpUnauthorizedHandler;
 use Plinct\Cms\Http\ExceptionHandlers\HttpForbiddenHandler;
 use Plinct\Cms\Http\ExceptionHandlers\HttpNotFoundHandler;
@@ -30,5 +31,8 @@ return function (SlimApp $slimApp, bool $debug = false)
 	$errorMiddleware->setErrorHandler(HttpUnauthorizedException::class, HttpUnauthorizedHandler::class);
 	// FORBIDDEN HANDLER
 	$errorMiddleware->setErrorHandler(HttpForbiddenException::class, HttpForbiddenHandler::class);
+
+	// DEFAULT
+	$errorMiddleware->setDefaultErrorHandler(HttpDefaultException::class);
 
 };

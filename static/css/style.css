@@ -398,6 +398,19 @@ a.white {
   margin: 0;
 }
 
+.exception-context {
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 10px;
+  background-color: #FE3;
+  color: black;
+  border: 1px dashed red;
+  border-radius: 5px;
+}
+.exception-context dt {
+  font-weight: bold;
+}
+
 form button {
   display: inline-grid;
   cursor: pointer;
