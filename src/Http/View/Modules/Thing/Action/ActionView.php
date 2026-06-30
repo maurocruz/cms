@@ -1,9 +1,10 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Action;
 
+use Plinct\Cms\Domain\Entities\Action\Action;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Modules\Product\ProductComponentView;
+use Plinct\Cms\Http\View\Modules\Thing\Product\ProductComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
 use Plinct\Cms\Support\Support;
 
@@ -22,12 +23,14 @@ class ActionView extends ThingView
 			$idthingObject = $object->getIdthing();
 			if ($type == 'Product') {
 				$this->addHeader(
-					ProductComponentView::navbarItem($name, $idobject, ['object'=>$idthingObject])
+					ProductComponentView::navbarProductItem($name, $idobject, ['object'=>$idthingObject])
 				);
 			}
 		}
 		// NAVBAR ACTION
-		$this->addHeader(ActionComponentView::navbar(['object'=>$idthingObject]));
+		$this->addHeader(
+			ActionComponentView::navbar(['object'=>$idthingObject])
+		);
 
 		// CONTENT
 		$reactComponent = ComponentFactory::reactShell('action');
@@ -58,35 +61,31 @@ class ActionView extends ThingView
 			ActionComponentView::navbar(['object'=>$idthingObject])
 		);
 		// FORM
-		$form = ComponentFactory::form('form-action', ['class'=>'form-basic form-action']);
 		$this->addMain(
-			ComponentFactory::box()->simpleBox(ActionComponentView::form($form, 'create', $data), _('New action'))
+			ComponentFactory::box()->simpleBox(ActionComponentView::formAction(), _('New action'))
 		);
 	}
 
 	public function edit(array $data = null): void
 	{
-		$typeValue = Support::typeBuilder($data);
-		$idthing = $typeValue->getIdthing();
-		$this->setIdthing($idthing);
-		$this->setType($typeValue->getType());
-		$name = $typeValue->getValue('name');
-		$idaction = $typeValue->getId();
-		$object = $data['object'][0] ?? null;
+		$action = new Action($data);
 		$idobject = null;
-		if ($object) {
-			$objectBuilder = Support::typeBuilder($object);
+		if ($action->object) {
+			$objectBuilder = Support::typeBuilder($action->object);
 			$idobject = $objectBuilder->getIdthing();
-			$this->addHeader(ActionComponentView::navbarObject($object));
+			$this->addHeader(ActionComponentView::navbarObject($action->object));
 		}
 		// NAVBAR
-		$this->addHeader(ActionComponentView::navbarItem($name, $idaction, ['object' => $idobject]));
+		if($idobject) {
+			$this->addHeader(
+				ActionComponentView::navbarActionItem($action->name, $action->id, ['object' => $idobject])
+			);
+		}
 
 		// CONTENT
-		$form = ComponentFactory::form('form-action', ['class'=>'form-basic form-action']);
 		$this->addMain([
-			ComponentFactory::box()->expandingBox(_('Edit action'), ActionComponentView::form($form, 'update', $data), true),
-			ComponentFactory::reactShell('imageObject')->setIdHasPart($idthing)->ready()
+			ComponentFactory::box()->expandingBox(_('Edit action'), ActionComponentView::formAction('update', $action), true),
+			ComponentFactory::reactShell('imageObject')->setIdHasPart($action->idthing)->ready()
 		]);
 	}
 }

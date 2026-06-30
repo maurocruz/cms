@@ -1,14 +1,18 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Event;
 
+use Plinct\Cms\Domain\Entities\Event\Event;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
-use Plinct\Cms\Support\Support;
 
 class EventView extends ThingView
 {
+	/**
+	 * @param array|null $data
+	 * @return void
+	 */
 	public function index(array $data = null): void
 	{
 		$this->addHeader(
@@ -20,13 +24,26 @@ class EventView extends ThingView
 		);
 	}
 
+	/**
+	 * @param array|null $data Optional data to be used during the creation of a new event.
+	 * @return void
+	 */
 	public function new(array $data = null): void
 	{
+		// NAVBAR
 		$this->addHeader(
 			ThingComponentView::navbarMaster('Event', 2)
 		);
+		// FORM
+		$this->addMain(
+			SupportHttp::box()->simpleBox( EventComponentView::formEvent(), _('New event') )
+		);
 	}
 
+	/**
+	 * @param array|null $data
+	 * @return void
+	 */
 	public function edit(array $data = null): void
 	{
 		if (empty($data) || empty($data[0])) {
@@ -36,22 +53,19 @@ class EventView extends ThingView
 				ThingComponentView::navbarMaster('Event', 2)
 			);
 			$value = $data[0];
-			$eventTypeBuilder = Support::typeBuilder($value);
-			$idevent = $eventTypeBuilder->getId();
-			$thingId = $eventTypeBuilder->getIdthing();
-			$value['idevent'] = $idevent;
+			$event = new Event($value);
 			// NAVBAR ITEM
 			$this->addHeader(
-				ThingComponentView::navbarItem($eventTypeBuilder)
+				ThingComponentView::navbarThing($event)
 			);
 			// FORM
 			$this->addMain([
 				// FORM EVENT
-				SupportHttp::box()->simpleBox( EventComponentView::formEvent('update', $value), _('Edit event') ),
+				SupportHttp::box()->simpleBox( EventComponentView::formEvent('update', $event), _('Edit event') ),
 				// ADDITIONAL TYPE
-				SupportHttp::reactShell('event')->setProperty('additionalType')->setIdHasPart($thingId)->ready(),
+				SupportHttp::reactShell('event')->setProperty('additionalType')->setIdHasPart($event->idthing)->ready(),
 				// IMAGE OBJECT
-				SupportHttp::reactShell('imageObject')->setIdHasPart($thingId)->ready()
+				SupportHttp::reactShell('imageObject')->setIdHasPart($event->idthing)->ready()
 			]);
 		}
 	}

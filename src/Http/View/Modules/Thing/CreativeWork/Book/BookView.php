@@ -1,10 +1,10 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\Book;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\Book;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
-use Plinct\Cms\Support\Support;
 
 class BookView extends CreativeWorkView
 {
@@ -37,22 +37,22 @@ class BookView extends CreativeWorkView
 
 	public function edit(array $data = null): void
 	{
-		$typeBuilder = Support::typeBuilder($data);
+		$book = new Book($data);
 
 		// NAVBAR MASTER
 		$this->addHeader([
 			BookComponentView::navbarMaster('Book', 2),
-			BookComponentView::navbarItem($typeBuilder),
+			BookComponentView::navbarThing($book)
 		]);
 
 		// FORM BOOK
 		$this->addMain([
 			ComponentFactory::box()->expandingBox(
 				_('Edit'),
-				BookComponentView::formBook('update', $data),
+				BookComponentView::formBook('update', $book),
 				true
 			),
-			ComponentFactory::reactShell('imageObject')->setIdHasPart($typeBuilder->getIdthing())->ready(),
+			ComponentFactory::reactShell('imageObject')->setIdHasPart($book->idthing)->ready(),
 		]);
 	}
 }

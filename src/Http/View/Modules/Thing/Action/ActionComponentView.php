@@ -1,16 +1,14 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Action;
 
+use Plinct\Cms\Domain\Entities\Action\Action;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
-use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Component\Navbar\Navbar;
-use Plinct\Cms\Http\View\Contracts\ModuleComponentViewInterface;
-use Plinct\Cms\Http\View\Modules\Product\ProductComponentView;
+use Plinct\Cms\Http\View\Modules\Thing\Product\ProductComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
-use Plinct\Cms\Support\Support;
 
-class ActionComponentView implements ModuleComponentViewInterface
+class ActionComponentView extends ThingComponentView
 {
 	public static function navbarObject(array $objectData): array
 	{
@@ -20,7 +18,7 @@ class ActionComponentView implements ModuleComponentViewInterface
 		$idobject = $object->getId();
 		$idthingObject = $object->getIdthing();
 		if ($type == 'Product') {
-			return ProductComponentView::navbarItem($name, $idobject, ['object'=>$idthingObject]);
+			return ProductComponentView::navbarProductItem($name, $idobject, ['object'=>$idthingObject]);
 		}
 		return [];
 	}
@@ -35,7 +33,7 @@ class ActionComponentView implements ModuleComponentViewInterface
 		return $navbar->ready();
 	}
 
-	public static function navbarItem(string $name, string $id, array $querystrings = null): array
+	public static function navbarActionItem(string $name, string $id, array $querystrings = null): array
 	{
 		$navbar = new Navbar();
 		$navbar->title(_($name));
@@ -54,42 +52,27 @@ class ActionComponentView implements ModuleComponentViewInterface
 	}
 
 	/**
-	 * @param Form $form
 	 * @param string $case
-	 * @param array|null $value
+	 * @param Action|null $action
 	 * @return array
 	 */
-	public static function form(Form $form, string $case = 'create', array $value = null): array
+	public static function formAction(string $case = 'create', Action $action = null): array
 	{
-		$actionProcess = $value['actionProcess'] ?? null;
-		$actionStatus = $value['actionStatus'] ?? null;
-		$agent = $value['agent'] ?? null;
-		$endTime = $value['endTime'] ?? null;
-		$object = $value['object'][0] ?? $value['object'] ?? null;
-		if (is_array($object)) {
-			$tbobject = Support::typeBuilder($object);
-			$object = $tbobject->getIdthing();
-		}
-		$provider = $value['provider'] ?? null;
-		$result = $value['result'] ?? null;
-		$startTime = $value['startTime'] ?? null;
-		$targetCollection = $value['targetCollection'] ?? null;
+		$action = $action ?? new Action();
 
-		$form->action("/admin/action/$case")->method('post');
+		$form = parent::form('action', $case);
 		$form->addMandatories(['agent','object']);
 		if ($case == 'update') {
-			$typeBuilder = Support::typeBuilder($value);
-			$idaction = $typeBuilder->getId();
-			$form->input('idaction', (string) $idaction, 'hidden');
+			$form->input('idaction', (string) $action->id, 'hidden');
 		}
 		// THING
-		$form = ThingComponentView::formFragment($form, $value);
+		$form = parent::formThing($form, $action);
 		// OBJECT
-		$form->relationshipOneToOne('thing', _('Object'), 'object', (int) $object);
+		$form->relationshipOneToOne('thing', _('Object'), 'object', (int) $action->object);
 		// ACTION PROCESS
-		$form->fieldsetWithInput('actionProcess', $actionProcess, _('Process'));
+		$form->fieldsetWithInput('actionProcess', $action->actionProcess, _('Process'));
 		// ACTION STATUS
-		$form->fieldsetWithSelect('actionStatus', $actionStatus, [
+		$form->fieldsetWithSelect('actionStatus', $action->actionStatus, [
 			'ActiveActionStatus' => _('Active'),
 			'CompletedActionStatus' => _('Completed'),
 			'FailedActionStatus' => _('Failed'),
@@ -99,17 +82,18 @@ class ActionComponentView implements ModuleComponentViewInterface
 			'DeleteActionStatus' => _('Deleted'),
 		], _('Status'));
 		// AGENT
-		$form->relationshipOneToOne('person,organization',_('Agent'),'agent', $agent);
+		$form->relationshipOneToOne('person,organization',_('Agent'),'agent', $action->agent);
 		// PROVIDER
-		$form->relationshipOneToOne('organization,person',_('Provider'),'provider', $provider);
+		$form->relationshipOneToOne('organization,person',_('Provider'),'provider', $action->provider);
 		// RESULT
-		$form->fieldsetWithTextarea('result', $result, _('Result'), attributesTextarea: ['style'=>'min-height: 80px;']);
+		$form->fieldsetWithTextarea('result', $action->result, _('Result'), attributesTextarea: ['style'=>'min-height: 80px;']);
 		// TARGET COLLECTION
-		$form->fieldsetWithInput('targetCollection', $targetCollection, _('Collection'));
+		$form->fieldsetWithInput('targetCollection', $action->targetCollection, _('Collection'));
 		// START TIME
-		$form->fieldsetWithInput('startTime', $startTime, _("Start time"), 'datetime-local');
+		var_dump($action->startTime);
+		$form->fieldsetWithInput('startTime', $action->startTime, _("Start time"), 'datetime-local');
 		// END TIME
-		$form->fieldsetWithInput('endTime', $endTime, _("End time"), 'datetime-local');
+		$form->fieldsetWithInput('endTime', $action->endTime, _("End time"), 'datetime-local');
 		// SUBMIT
 		if ($case == 'update') {
 			$form->submitButtonDelete('/admin/action/delete');
@@ -117,10 +101,5 @@ class ActionComponentView implements ModuleComponentViewInterface
 		$form->submitButtonSend();
 		// READY
 		return $form->ready();
-	}
-
-	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
-	{
-		return $form;
 	}
 }

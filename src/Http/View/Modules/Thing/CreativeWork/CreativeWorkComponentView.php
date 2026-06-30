@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\CreativeWork;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
@@ -8,6 +9,10 @@ use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 
 class CreativeWorkComponentView extends ThingComponentView
 {
+	/**
+	 * @param array|null $querystrings
+	 * @return array
+	 */
 	public static function navbar(array $querystrings = null): array
 	{
 		$navbar = ComponentFactory::navbar()
@@ -20,98 +25,100 @@ class CreativeWorkComponentView extends ThingComponentView
 		return $navbar->ready();
 	}
 
+	/**
+	 * @param string $name
+	 * @param string $id
+	 * @param string $nameParent
+	 * @param string $idparent
+	 * @param array|null $queryStrings
+	 * @return array
+	 */
 	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
 	{
 		return [];
 	}
 
-	public static function formSelf(Form $form, string $case = 'create', array $value = null, string $idcreativeWork = null): Form
+	/**
+	 * @param CreativeWork|null $creativeWork
+	 * @return Form
+	 */
+	public static function formSelf(CreativeWork $creativeWork = null): Form
 	{
+		$creativeWork = $creativeWork ?? new CreativeWork();
+
+		$idcreativeWork = $creativeWork->id;
 		// FORM
-		$form->method('post');
-		$form->action("/admin/creativeWork/$case");
+		$form = parent::form('creativeWork', $idcreativeWork ? 'update' : 'create');
+
 		// id
 		if ($idcreativeWork) {
 			$form->input('idcreativeWork', $idcreativeWork, 'hidden');
 		}
 		// creativeWork form
-		self::formCreativeWork($form, $value);
+		self::formCreativeWork($form, $creativeWork);
 
 		//button
 		$form->submitButtonSend();
-		if ($case == 'update') {
+		if ($idcreativeWork) {
 			$form->submitButtonDelete("/admin/creativeWork/delete");
 		}
 		//return
 		return $form;
 	}
 
-	public static function formCreativeWork(Form $form, array $value = null, bool $isChildren = false, array $excludes = [], bool $richtext = false): Form
+	public static function formCreativeWork(Form $form, CreativeWork $creativeWork = null, bool $isChildren = false, array $excludes = [], bool $richtext = false): Form
 	{
-		$alternativeHeadline = $value['alternativeHeadline'] ?? null;
-		$position = isset($value['position']) ? (string) $value['position'] : null;
-		$publisher = isset($value['publisher']) ? (string) $value['publisher'] : null;
-		$editor = isset($value['editor']) ? (string) $value['editor'] : null;
-		$datePublished = $value['datePublished'] ?? null;
-		$creativeWorkStatus = $value['creativeWorkStatus'] ?? null;
 		// thing
-		$form = ThingComponentView::formThing($form, $value);
+		$form = parent::formThing($form, $creativeWork, $isChildren, $excludes, $richtext);
 
 		if ($isChildren) {
 			$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork"));
 		}
 		// headline
-		$form->fieldsetWithInput('headline', $value['headline'] ?? null, _('Headline'));
+		$form->fieldsetWithInput('headline', $creativeWork->headline, _('Headline'));
 		// alternativeHeadline
-		$form->fieldsetWithInput('alternativeHeadline', $alternativeHeadline, _('Alternative headline'));
+		$form->fieldsetWithInput('alternativeHeadline', $creativeWork->alternativeHeadline, _('Alternative headline'));
 		// text
-		$form->fieldsetWithTextarea('text', $value['text'] ?? null, _('Text'));
+		$form->fieldsetWithTextarea('text', $creativeWork->text, _('Text'));
 		// author
-		$author = $value['author'] ?? null;
+		$author = $creativeWork->author;
 		if (is_null($author) || is_numeric($author)) {
-			$form->relationshipOneToOne('person,organization', _('Author'), 'author', $value['author'] ?? null);
+			$form->relationshipOneToOne('person,organization', _('Author'), 'author', $author);
 		} else {
 			$form->fieldsetWithInput('author', $author, _('Author'));
 		}
 		// copyrightHolder
 		//var_dump($value['copyrightHolder']); TODO: consertar
-		$form->relationshipOneToOne('person,organization',_('Copyright holder'), 'copyrightHolder', $value['copyrightHolder'] ?? null);
+		$form->relationshipOneToOne('person,organization',_('Copyright holder'), 'copyrightHolder', $creativeWork->copyrightHolder);
 		// keywords
-		$form->fieldsetWithInput('keywords', $value['keywords'] ?? null, _('Keywords'));
+		$form->fieldsetWithInput('keywords', $creativeWork->keywords, _('Keywords'));
 		// position
-		if ($position) $form->fieldsetWithInput('position', $position, _('Position'));
+		if ($creativeWork->position) $form->fieldsetWithInput('position', $creativeWork->position, _('Position'));
 		// version
-		$form->fieldsetWithInput('version', $value['version'] ?? null, _('Version'));
+		$form->fieldsetWithInput('version', $creativeWork->version, _('Version'));
 		// size
-		$form->fieldsetWithInput('size', $value['size'] ?? null, _('Size'));
+		$form->fieldsetWithInput('size', $creativeWork->size, _('Size'));
 		// license
-		$form->fieldsetWithInput('license', $value['license'] ?? null, _('License'));
+		$form->fieldsetWithInput('license', $creativeWork->licence, _('License'));
 		// acquireLicensePage
-		$form->fieldsetWithInput('acquireLicensePage', $value['acquireLicensePage'] ?? null, _('Acquire license page'));
-
+		$form->fieldsetWithInput('acquireLicensePage', $creativeWork->acquireLicensePage, _('Acquire license page'));
 		// locationCreated
-		//var_dump($value['locationCreated']); TODO: consertar
-		$form->relationshipOneToOne('place',_('Location created'), 'locationCreated', $value['locationCreated'] ?? null);
-
+		$form->relationshipOneToOne('place',_('Location created'), 'locationCreated', $creativeWork->locationCreated);
 		// editor
-		//var_dump($editor); TODO: consertar
-		$form->relationshipOneToOne('person',_('Editor'), 'editor', $editor);
-
+		$form->relationshipOneToOne('person',_('Editor'), 'editor', $creativeWork->editor);
 		// publisher
-		if ($publisher) $form->fieldsetWithInput('publisher', $publisher, _('Publisher'));
-
+		if ($creativeWork->publisher) $form->fieldsetWithInput('publisher', $creativeWork->publisher, _('Publisher'));
 		// creative work status
-		$form->fieldsetWithSelect('creativeWorkStatus', $creativeWorkStatus,[
+		$form->fieldsetWithSelect('creativeWorkStatus', $creativeWork->creativeWorkStatus,[
 			"draft"=>_("Draft"),
 			"in production"=>_("In production"),
 			"suspended"=>_("Suspended"),
 			"Waiting for review"=>_("Waiting for review"),
 			"published"=>_("Published")
 		],_("Creative work status"), ['class'=>'form-creativeWork-creativeWorkStatus']);
-
 		// datePublished
-		if ($datePublished) {
-			$form->fieldsetWithInput('datePublished', $datePublished, _('Date published'), 'datetime-local', null, ['disable']);
+		if ($creativeWork->datePublished) {
+			$form->fieldsetWithInput('datePublished', $creativeWork->datePublished, _('Date published'), 'datetime-local', null, ['disable']);
 		}
 		if ($isChildren) {
 			$form->content("</div>");
@@ -119,6 +126,10 @@ class CreativeWorkComponentView extends ThingComponentView
 		return $form;
 	}
 
+	/**
+	 * @param array|null $valueIsPartOf
+	 * @return array
+	 */
 	public static function tableIsPartOf(array $valueIsPartOf = null): array
 	{
 		$table = ComponentFactory::table(['class' => 'table-isPartOf']);

@@ -1,5 +1,5 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\Product;
+namespace Plinct\Cms\Http\View\Modules\Thing\Product;
 
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
@@ -11,7 +11,7 @@ class ProductView extends ThingView
 	public function index(array $data = null): void
 	{
 		// NAVBAR
-		$this->addHeader(ProductComponentView::navbar());
+		$this->addHeader(ProductComponentView::navbarMaster('product',2));
 
 		// CONTENT MAIN
 		$this->addMain(
@@ -22,12 +22,14 @@ class ProductView extends ThingView
 	public function new(array $data = null): void
 	{
 		// NAVBAR
-		$this->addHeader(ProductComponentView::navbar());
+		$this->addHeader(ProductComponentView::navbarMaster('product',2));
 
 		$this->type = 'product';
 		$form = ComponentFactory::form("form-product",['class'=>'form-basic form-product']);
 		$this->addMain([
-			ComponentFactory::box()->simpleBox(ProductComponentView::form($form),_('New product')),
+			ComponentFactory::box()->simpleBox(
+				ProductComponentView::formProduct($form),_('New product')
+			),
 		]);
 	}
 
@@ -39,15 +41,16 @@ class ProductView extends ThingView
 		$idproduct = $typeValue->getId();
 
 		// NAVBAR
-		$this->addHeader(
-			ProductComponentView::navbarItem($name, $idproduct, ["object"=>$this->idthing])
-		);
+		$this->addHeader([
+			ProductComponentView::navbarMaster('product',2),
+			ProductComponentView::navbarProductItem($name, $idproduct, ["object"=>$this->idthing])
+		]);
 
 		// CONTENT MAIN
 		$this->addMain([
 			// FORM
 			ComponentFactory::box()->simpleBox(
-				ProductComponentView::form(
+				ProductComponentView::formProduct(
 					ComponentFactory::form("form-product",['class'=>'form-basic form-product']),
 					'update',$data
 				),_('Product')

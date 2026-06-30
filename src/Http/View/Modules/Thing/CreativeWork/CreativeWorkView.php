@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\CreativeWork;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
 use Plinct\Cms\Http\View\Template\Template;
@@ -26,11 +27,10 @@ class CreativeWorkView extends ThingView
 	public function new(array $data = null): void
 	{
 		// CONTENT MAIN
-		$form = ComponentFactory::form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
 		$this->addMain(
 			ComponentFactory::box()->expandingBox(
 				_('New creativeWork'),
-				CreativeWorkComponentView::formSelf($form)->ready(),
+				CreativeWorkComponentView::formSelf()->ready(),
 				true
 			)
 		);
@@ -38,11 +38,11 @@ class CreativeWorkView extends ThingView
 
 	public function edit(array $data = null): void
 	{
-		$form = ComponentFactory::form("form-creativeWork", ['class'=>'form-basic form-creativeWork']);
+		$creativeWork = new CreativeWork($data);
 		$this->addMain(
 			ComponentFactory::box()->expandingBox(
 				_('Edit creativeWork'),
-				CreativeWorkComponentView::formSelf($form, 'update', $data)->ready(),
+				CreativeWorkComponentView::formSelf($creativeWork)->ready(),
 				true
 			)
 		);

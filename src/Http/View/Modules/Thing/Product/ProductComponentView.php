@@ -1,13 +1,12 @@
 <?php
-namespace Plinct\Cms\Http\View\Modules\Product;
+namespace Plinct\Cms\Http\View\Modules\Thing\Product;
 
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Contracts\ModuleComponentViewInterface;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 use Plinct\Cms\Support\Support;
 
-class ProductComponentView implements ModuleComponentViewInterface
+class ProductComponentView extends ThingComponentView
 {
 
 	public static function navbar(array $querystrings = null): array
@@ -19,7 +18,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 		return $navbar->ready();
 	}
 
-	public static function navbarItem(string $name, string $id, array $querystrings = null): array
+	public static function navbarProductItem(string $name, string $id, array $querystrings = null): array
 	{
 		$string = http_build_query($querystrings);
 		$navbar = ComponentFactory::navbar();
@@ -27,10 +26,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 		$navbar->level(3);
 		$navbar->newTab("/admin/product/edit/$id", ComponentFactory::icon()->home());
 		$navbar->newTab("/admin/action". ($string ? "?".$string : ''), ComponentFactory::icon()->action());
-		return [
-			self::navbar(),
-			$navbar->ready()
-		];
+		return $navbar->ready();
 	}
 
 	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
@@ -38,7 +34,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 		return [];
 	}
 
-	public static function form(Form $form, string $case = 'create', array $value = null): array
+	public static function formProduct(Form $form, string $case = 'create', array $value = null): array
 	{
 		$brand = $value['brand'] ?? null;
 		$category = $value['category'] ?? null;
@@ -63,7 +59,7 @@ class ProductComponentView implements ModuleComponentViewInterface
 			$form->action('/admin/product/create');
 		}
 		// THING FORM
-		$form = ThingComponentView::formFragment($form, $value);
+		$form = ThingComponentView::formThing($form, $value);
 		// manufacturer
 		$form->relationshipOneToOne('Organization',_('Manufacturer'),'manufacturer', $manufacturer);
 		// brand
@@ -92,10 +88,5 @@ class ProductComponentView implements ModuleComponentViewInterface
 			$form->submitButtonDelete('/admin/product/delete');
 		}
 		return $form->ready();
-	}
-
-	public static function formFragment(Form $form, array $value = null, bool $isChildren = false): Form
-	{
-		return $form;
 	}
 }
