@@ -6,11 +6,13 @@ use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CertificationControll
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CollectionController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CreativeWorkController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\ImageObjectController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\VideoObjectController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageElementController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebSiteController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Event\EventController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Intangible\Order\OrderController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\LocalBusinessController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\OrganizationController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\MediaObjectController;
 use Plinct\Cms\Http\Controllers\Modules\ModuleCreateController;
@@ -59,6 +61,11 @@ return function (RouteCollectorProxy $route)
 	$route->get('/imageObject/edit[/{id}]', [ImageObjectController::class, 'edit'])->setName('imageObject.modules.edit');
 	$route->get('/imageObject/new', [ImageObjectController::class,'new'])->setName('imageObject.modules.new');
 
+	// LOCAL BUSINESS
+	$route->get('/localBusiness', [LocalBusinessController::class,'index'])->setName('localBusiness.modules.index');
+	$route->get('/localBusiness/edit[/{id}]', [LocalBusinessController::class, 'edit'])->setName('localBusiness.modules.edit');
+	$route->get('/localBusiness/new', [LocalBusinessController::class,'new'])->setName('localBusiness.modules.new');
+
 	// MEDIA OBJECT
 	$route->get('/mediaObject', [MediaObjectController::class,'index'])->setName('mediaObject.modules.index');
 	$route->get('/mediaObject/edit[/{id}]', [MediaObjectController::class, 'edit'])->setName('mediaObject.modules.edit');
@@ -84,6 +91,11 @@ return function (RouteCollectorProxy $route)
 	$route->get('/product', [ProductController::class,'index'])->setName('product.modules.index');
 	$route->get('/product/edit[/{id}]', [ProductController::class, 'edit'])->setName('product.modules.edit');
 	$route->get('/product/new', [ProductController::class,'new'])->setName('product.modules.new');
+
+	// VIDEO OBJECT
+	$route->get('/videoObject', [VideoObjectController::class, 'index'])->setName('videoObject.modules.index');
+	$route->get('/videoObject/edit[/{id}]', [VideoObjectController::class, 'edit'])->setName('videoObject.modules.edit');
+	$route->get('/videoObject/new', [VideoObjectController::class,'new'])->setName('videoObject.modules.new');
 
 	// WEB PAGE
 	$route->get('/webPage', [WebPageController::class,'index'])->setName('module.modules.index');

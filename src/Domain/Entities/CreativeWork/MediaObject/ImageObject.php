@@ -1,5 +1,4 @@
 <?php
-
 namespace Plinct\Cms\Domain\Entities\CreativeWork\MediaObject;
 
 class ImageObject extends MediaObject

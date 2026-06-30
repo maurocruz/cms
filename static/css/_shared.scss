@@ -179,8 +179,8 @@ a.white { color: white; }
   border: 1px red dashed;
   border-radius: 5px;
   font-size: 1.3em;
-  max-width: 520px;
-  min-height: 30px;
+  //max-width: 520px;
+  //min-height: 30px;
   ::before {
     content: "⚠️";
     font-size: 1.5em;

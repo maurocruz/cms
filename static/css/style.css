@@ -368,8 +368,6 @@ a.white {
   border: 1px red dashed;
   border-radius: 5px;
   font-size: 1.3em;
-  max-width: 520px;
-  min-height: 30px;
 }
 .warning ::before {
   content: "⚠️";
@@ -1890,7 +1888,7 @@ COLLECTION
 /* THING
 ====================================================== */
 .form-thing {
-  padding: 0 5px;
+  padding: 0 5px 5px;
 }
 .form-thing fieldset:nth-of-type(n) {
   width: 100%;
