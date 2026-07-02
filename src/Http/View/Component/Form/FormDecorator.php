@@ -167,17 +167,6 @@ class FormDecorator extends ElementDecorator implements FormInterface
 	}
 
 	/**
-   * GET DATA FROM SOLOINE SERVER
-   * @param array $params
-   * @return mixed
-   */
-  /*protected static function getData(array $params): mixed
-  {
-    $params = array_merge(['subClass'=>'true','format'=>'hierarchyText'], $params);
-    return json_decode((ServerFactory::soloine())->get($params), true);
-  }*/
-
-	/**
 	 * @param string $type
 	 * @param string $legend
 	 * @param string $propertyName
@@ -186,11 +175,14 @@ class FormDecorator extends ElementDecorator implements FormInterface
 	 */
 	public function relationshipOneToOne(string $type, string $legend, string $propertyName, int|string $value = null): FormInterface
 	{
-		$this->content([
-			"<fieldset class='$propertyName'><legend>". self::writeLegend($propertyName, $legend) ."</legend>",
-				ComponentFactory::reactShell($type)->getItemType($propertyName, $value)->ready(),
-			"</fieldset>"
-		]);
+		$content[] = "<fieldset class='$propertyName'><legend>". self::writeLegend($propertyName, $legend) ."</legend>";
+		if (is_null($value) || is_numeric($value)) {
+			$content[] = ComponentFactory::reactShell($type)->getItemType($propertyName, $value)->ready();
+		} else {
+			return $this->fieldsetWithInput($propertyName, $value, $legend);
+		}
+		$content[] = "</fieldset>";
+		$this->content($content);
 		return $this;
 	}
 

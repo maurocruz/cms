@@ -1,12 +1,11 @@
 <?php
 namespace Plinct\Cms\Http\View\Component\Form;
 
-use Plinct\Cms\CmsFactory;
-use Plinct\Cms\Controller\App;
+use Plinct\Cms\Domain\Config\ConfigDomain;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Tool\ToolBox;
 use Plinct\Web\Element\ElementFactory;
 use Plinct\Web\Element\Form\Form as WebForm;
-use Plinct\Web\Element\Form\FormInterface;
 
 class Form extends FormDecorator implements RelationshipInterface
 {
@@ -63,31 +62,6 @@ class Form extends FormDecorator implements RelationshipInterface
 		return $this;
 	}
 
-	/**
-   * WRITE <SELECT> AN ELEMENT TO CHOOSE THE 'ADDITIONAL TYPE' OF A 'TYPE'
-   *
-   * @param string $class
-   * @param string|null $value
-   * @return array
-   */
- /* public function selectAdditionalType(string $class = "thing", string $value = null): array
-  {
-      return parent::selectReady('additionalType', parent::getData(['class'=>$class]), $value);
-  }*/
-
-	/**
-	 * WRITE <SELECT> AN ELEMENT TO CHOOSE THE 'CATEGORY' OF A 'TYPE'
-	 *
-	 * @param string $class
-	 * @param string|null $value
-	 * @return WebForm|FormInterface
-	 */
- /* public function selectCategory(string $class = "thing", string $value = null): WebForm|FormInterface
-  {
-      $this->form->fieldset(self::selectReady('category', self::getData(['class'=>$class,'source'=>'category']), $value), _("Category"));
-			return $this->form;
-  }*/
-
   /**
    * WRITE <FORM> WITH SEARCH <INPUT> ELEMENT
    *
@@ -130,7 +104,7 @@ class Form extends FormDecorator implements RelationshipInterface
 	 */
 	private function oneToMany(array $value = null, string $orberBy = null): array
 	{
-		$apiHost = CmsFactory::controller()->getApiHost();
+		$apiHost = ConfigDomain::getApiHost();
 		$table = lcfirst($this->tableIsPartOf);
 		// items exist
 		if ($value) {
@@ -138,7 +112,7 @@ class Form extends FormDecorator implements RelationshipInterface
 				$tb = ToolBox::typeBuilder($item);
 				$idevent = $tb->getId();
 				$idthing = $tb->getIdthing();
-				$form = CmsFactory::view()->fragment()->form("form-relationshio",["class" => "form-basic form-relationship"])
+				$form = SupportHttp::form("form-relationshio",["class" => "form-basic form-relationship"])
 					->action("/admin/$table/edit")->method("post");
 				$form->input("typeHasPart", $this->tableHasPart, "hidden")
 					->input("idHasPart", (string) $this->idHasPart, "hidden")
@@ -208,24 +182,18 @@ class Form extends FormDecorator implements RelationshipInterface
 	 * @param string $legend
 	 * @param string $property
 	 * @param array|string $typesForChoose
-	 * @param array|string|null $value
+	 * @param string $idthing
 	 * @param array $attributes
 	 */
-	public function chooseType(string $legend, string $property, array|string $typesForChoose, array|string|null $value, array $attributes = []): void
+	public function chooseType(string $legend, string $property, array|string $typesForChoose, string $idthing, array $attributes = []): void
 	{
-		if (is_array($value)) {
-			$typeBuilder = ToolBox::typeBuilder($value);
-			$idthing = $typeBuilder->getIdthing();
-		} else {
-			$idthing = $value;
-		}
 		$attributes['class'] = "plinct-shell";
 		$attributes['data-action'] = "getItemType";
 		$attributes['data-type'] = is_array($typesForChoose) ? implode(",",$typesForChoose) : $typesForChoose;
 		$attributes['data-property'] = $property;
 		$attributes['data-ispartof'] = $idthing;
 		$attributes['data-legend'] = $legend;
-		$attributes['data-apihost'] = App::getApiHost();
+		$attributes['data-apihost'] = ConfigDomain::getApiHost() ;
 		$this->fieldset([ "tag" => "div", "attributes" => $attributes ], parent::writeLegend($property, $legend),['class'=>$property]);
 	}
 }

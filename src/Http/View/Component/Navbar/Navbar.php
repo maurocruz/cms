@@ -118,7 +118,7 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 			$searchBy = $this->search['searchBy'] ?? null;
 			$params = $this->search['params'] ?? null;
 			$linkList = $this->search['linkList'] ?? null;
-			$this->content("<div class='search-box plinct-shell' data-action='searchNavbar' data-type='$this->type' data-searchBy='$searchBy' data-params='$params' data-linkList='$linkList' data-apihost='$apiHost'></div>");
+			$this->content("<div class='search-box plinct-shell' data-action='searchNavbar' data-type='".lcfirst($this->type)."' data-searchBy='$searchBy' data-params='$params' data-linkList='$linkList' data-apihost='$apiHost'></div>");
 		}
     return $this->wrapper;
   }

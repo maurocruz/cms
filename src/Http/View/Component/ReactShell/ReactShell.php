@@ -122,12 +122,12 @@ class ReactShell
 	}
 
 	/**
-	 * @param ?int $idHasPart
+	 * @param ?int $idIsPartOf
 	 * @return $this
 	 */
-	public function setIdIsPartOf(?int $idHasPart): ReactShell
+	public function setIdIsPartOf(?int $idIsPartOf): ReactShell
 	{
-		$this->setAttribute('data-idispartof', $idHasPart);
+		$this->setAttribute('data-idispartof', $idIsPartOf);
 		return $this;
 	}
 
