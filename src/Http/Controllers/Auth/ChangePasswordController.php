@@ -8,9 +8,9 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class ChangePasswordController
 {
-	public function __construct(private ChangePasswordUseCase $changePassword)
-	{
-	}
+	public function __construct(
+		private ChangePasswordUseCase $changePassword
+	) {	}
 
 	/**
 	 * @throws GuzzleException

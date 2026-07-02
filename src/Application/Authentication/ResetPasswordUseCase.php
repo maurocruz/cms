@@ -10,22 +10,18 @@ use Psr\Container\NotFoundExceptionInterface;
 
 class ResetPasswordUseCase extends UseCaseAbstract
 {
-	private string $mailHost;
-	private string $mailUsername;
-	private string $mailPassword;
 	private string $urlToResetPassword;
 
-	public function __construct(ContainerInterface $container, private readonly ApiAuthProvider $apiAuthProvider)
-	{
+	public function __construct(
+		ContainerInterface $container,
+		private readonly ApiAuthProvider $apiAuthProvider
+	)	{
 		$settings = [];
 		try {
 			$settings = $container->get('settings');
 		} catch (NotFoundExceptionInterface|ContainerExceptionInterface $e) {
 			error_log($e->getMessage());
 		}
-		$this->mailHost = $settings['mailHost'] ?? '';
-		$this->mailUsername = $settings['mailUsername'] ?? '';
-		$this->mailPassword = $settings['mailPassword'] ?? '';
 		$this->urlToResetPassword = $settings['urlToResetPassword'] ?? '';
 	}
 
@@ -34,12 +30,16 @@ class ResetPasswordUseCase extends UseCaseAbstract
 	 */
 	public function sendEmail(string $email)
 	{
+		$mailHost = $_ENV['MAIL_HOST'] ?? null;
+		$mailUsername = $_ENV['MAIL_USERNAME'] ?? null;
+		$mailPassword = $_ENV['MAIL_PASSWORD'] ?? null;
+
 		$responseApiData = null;
-		if ($this->mailHost && $this->mailUsername && $this->mailPassword && $this->urlToResetPassword) {
-			$responseApiData = $this->apiAuthProvider->resetPassword($email, $this->mailHost, $this->mailUsername, $this->mailPassword, $this->urlToResetPassword);
+		if ($mailHost && $mailUsername && $mailPassword && $this->urlToResetPassword) {
+			$responseApiData = $this->apiAuthProvider->resetPassword($email, $mailHost, $mailUsername, $mailPassword, $this->urlToResetPassword);
 		}
 		if ($this->isSuccess($responseApiData)) {
-			return $responseApiData['data']['mail']['message'];
+			return $responseApiData['data']['message'];
 		} else {
 			return false;
 		}

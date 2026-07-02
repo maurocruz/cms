@@ -12,7 +12,6 @@ class UserDomain
 
 	public static array $privileges;
 
-
 	public const array FUNCTIONS = [
 		'1'=>'visitor',
 		'2'=>'collaborator',
@@ -20,12 +19,6 @@ class UserDomain
 		'4'=>'administrator',
 		'5'=>'super'
 	];
-
-	public static function isLogged(): bool
-	{
-
-		return false;
-	}
 
 	public static function comparePrivileges(array $privileges, int $function, string $action, string $namespace): bool
 	{

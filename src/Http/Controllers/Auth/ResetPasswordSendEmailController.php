@@ -9,9 +9,9 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class ResetPasswordSendEmailController
 {
-	public function __construct(private ResetPasswordUseCase $resetPassword)
-	{
-	}
+	public function __construct(
+		private ResetPasswordUseCase $resetPassword
+	) { }
 
 	/**
 	 * @throws GuzzleException

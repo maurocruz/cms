@@ -8,9 +8,9 @@ use Plinct\Cms\Infrastructure\Auth\ApiAuthProvider;
 
 class RegisterUseCase extends UseCaseAbstract
 {
-	 public function __construct(private readonly ApiAuthProvider $apiAuthProvider)
-	 {
-	 }
+	 public function __construct(
+		 private readonly ApiAuthProvider $apiAuthProvider
+	 ) { }
 
 	/**
 	 * @throws GuzzleException
@@ -24,9 +24,9 @@ class RegisterUseCase extends UseCaseAbstract
 		 if ($name && $email && $password && $passwordConfirm) {
 			 $responseData = $this->apiAuthProvider->register($name, $email, $password, $passwordConfirm);
 			 if ($this->isSuccess($responseData)) {
-				 return "/admin/auth/login?ntcc=" . SupportHttp::encodeCript(urlencode($responseData['message'] ?? '?'));
+				 return "/admin/auth/login?ntcc=" . SupportHttp::encodeCript($responseData['message'] ?? '?');
 			 } else {
-				 return "/admin/auth/register?wrnc=" . SupportHttp::encodeCript(urlencode($responseData['message'] ?? '?'));
+				 return "/admin/auth/register?wrnc=" . SupportHttp::encodeCript($responseData['message'] ?? '?');
 			 }
 		 } else {
 			 return "/admin/auth/register?wrn=".urldecode('Please fill all the required fields');

@@ -8,10 +8,9 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class RegisterSendController
 {
-
-	public function __construct(private RegisterUseCase $register)
-	{
-	}
+	public function __construct(
+		private RegisterUseCase $register
+	) { }
 
 	/**
 	 * @throws GuzzleException

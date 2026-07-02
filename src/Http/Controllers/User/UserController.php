@@ -12,10 +12,11 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class UserController
 {
-
-	public function __construct(private UserUseCase $userUseCase, private UserlistView $list, private UserShowView $show)
-	{
-	}
+	public function __construct(
+		private UserUseCase $userUseCase,
+		private UserlistView $list,
+		private UserShowView $show
+	) { }
 
 	/**
 	 * @throws GuzzleException

@@ -9,9 +9,9 @@ use Plinct\Cms\Infrastructure\Http\ApiClient;
 class UserUseCase extends UseCaseAbstract
 {
 
-	public function __construct(private readonly ApiClient $apiClient)
-	{
-	}
+	public function __construct(
+		private readonly ApiClient $apiClient
+	) { }
 
 	/**
 	 * @throws GuzzleException

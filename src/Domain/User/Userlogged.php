@@ -4,6 +4,7 @@ namespace Plinct\Cms\Domain\User;
 class Userlogged extends UserDomain
 {
 	private string $token;
+	private static bool $isLogged = false;
 
 	/**
 	 * @param int $iduser
@@ -16,6 +17,15 @@ class Userlogged extends UserDomain
 		$this->name = $username;
 		$this->token = $token;
 		parent::$privileges = $privileges;
+		self::$isLogged = true;
+	}
+
+	/**
+	 * @return bool
+	 */
+	public static function isLogged(): bool
+	{
+		return self::$isLogged;
 	}
 
 	/**
@@ -50,8 +60,11 @@ class Userlogged extends UserDomain
 	 */
 	public static function hasPrivilege(int $function, string $actions, string $namespace): bool
 	{
-		if (parent::$privileges === null) return false;
-		foreach (parent::$privileges as $value) {
+		$privileges = parent::$privileges;
+
+		if (isset($privileges['status']) && $privileges['status'] === false) return false;
+
+		foreach ($privileges as $value) {
 			$functionValue = $value['function'];
 			$actionsValue = $value['action'];
 			$namespaceValue = $value['namespace'];

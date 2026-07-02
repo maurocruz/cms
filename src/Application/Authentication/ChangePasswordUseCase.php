@@ -7,9 +7,9 @@ use Plinct\Cms\Infrastructure\Auth\ApiAuthProvider;
 
 class ChangePasswordUseCase extends UseCaseAbstract
 {
-	public function __construct(private readonly ApiAuthProvider $apiAuthProvider)
-	{
-	}
+	public function __construct(
+		private readonly ApiAuthProvider $apiAuthProvider
+	) { }
 
 	/**
 	 * @throws GuzzleException
