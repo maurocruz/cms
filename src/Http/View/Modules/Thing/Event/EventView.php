@@ -62,8 +62,6 @@ class EventView extends ThingView
 			$this->addMain([
 				// FORM EVENT
 				SupportHttp::box()->simpleBox( EventComponentView::formEvent('update', $event), _('Edit event') ),
-				// ADDITIONAL TYPE
-				SupportHttp::reactShell('event')->setProperty('additionalType')->setIdHasPart($event->idthing)->ready(),
 				// IMAGE OBJECT
 				SupportHttp::reactShell('imageObject')->setIdHasPart($event->idthing)->ready()
 			]);

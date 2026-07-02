@@ -1,7 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Place;
 
-use Plinct\Cms\Http\Support\SupportHttp;
+use Plinct\Cms\Domain\Entities\Place\Place;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
 
@@ -23,25 +23,24 @@ class PlaceView extends ThingView
 
 	public function edit(?array $data = []): void
 	{
-		$typeBuilder = SupportHttp::typeBuilder($data);
+		$place = new Place($data);
+
 		// NAVBAR
 		$this->addHeader([
 			PlaceComponentView::navbarMaster('place',2),
-			PlaceComponentView::navbarItem($typeBuilder)
+			PlaceComponentView::navbarThing($place)
 		]);
 
 		// FORMS
-		$this->addMain(
-			ComponentFactory::box()->simpleBox([
-				// FORM PLACE
-				PlaceComponentView::formPlace('update', $typeBuilder),
-				// GEO COORDINATES
-				PlaceComponentView::reactShell('geoCoordinates')->setDataset('location', $typeBuilder->getIdthing())->ready(),
-				// IMAGE OBJECT
-				PlaceComponentView::reactShell('imageObject')->setIdHasPart($typeBuilder->getIdthing())->ready(),
-				// REVIEW
-				PlaceComponentView::reactShell('review')->setIdHasPart($typeBuilder->getIdthing())->ready(),
-			], _('Place'))
-		);
+		$this->addMain([
+			// FORM PLACE
+			ComponentFactory::box()->simpleBox(PlaceComponentView::formPlace('update', $place), _('Place')),
+			// GEO COORDINATES
+			PlaceComponentView::reactShell('geoCoordinates')->setDataset('location', $place->idthing)->ready(),
+			// IMAGE OBJECT
+			PlaceComponentView::reactShell('imageObject')->setIdHasPart($place->idthing)->ready(),
+			// REVIEW
+			PlaceComponentView::reactShell('review')->setIdHasPart($place->idthing)->ready()
+		]);
 	}
 }

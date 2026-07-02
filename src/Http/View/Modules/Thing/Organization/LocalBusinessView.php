@@ -25,7 +25,7 @@ class LocalBusinessView extends OrganizationView
 		// NAVBAR
 		$this->addHeader([
 			LocalBusinessComponentView::navbarMasterOrganization(),
-			LocalBusinessComponentView::navbarMaster('LocalBusiness', 3),
+			LocalBusinessComponentView::navbarMaster('localBusiness', 3),
 			LocalBusinessComponentView::navbarThing($localBusiness)
 		]);
 		// FORM
@@ -37,6 +37,7 @@ class LocalBusinessView extends OrganizationView
 			ComponentFactory::reactShell('contactPoint')->setIdHasPart($localBusiness->idthing)->ready(),
 			ComponentFactory::reactShell('geoCoordinates')->setDataset('location',$localBusiness->location)->ready(),
 			ComponentFactory::reactShell('creativeWork')->setIdHasPart($localBusiness->idthing)->ready(),
+			ComponentFactory::reactShell('review')->setIdHasPart($localBusiness->idthing)->ready(),
 		]);
 	}
 
