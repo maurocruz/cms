@@ -1,12 +1,11 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\WebSite;
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
-use Plinct\Tool\TypeBuilder;
 
-class WebSiteComponent
+class WebSiteComponentView extends CreativeWorkComponentView
 {
 	public static function navbar(array $querystrings = null): array
 	{
@@ -21,12 +20,12 @@ class WebSiteComponent
 		return $navbar->ready();
 	}
 
-	public static function navbarItem(TypeBuilder $typeBuilder, int $level = 4): array
+	public static function navbarWebSiteItem(WebSite $website, int $level = 4): array
 	{
-		$name = $typeBuilder->getValue('name');
-		$id = $typeBuilder->getId();
-		$idthing = $typeBuilder->getIdthing();
+		$id = $website->id;
+		$idthing = $website->idthing;
 		$query = "?isPartOf=$idthing";
+		$name = $website->name;
 
 		return SupportHttp::navbar()
 			->type('webSite')
@@ -37,18 +36,18 @@ class WebSiteComponent
 			->ready();
 	}
 
-	public static function formWebSite(Form $form, string $case='create', array $value = null): array
+	public static function formWebSite(string $case='create', WebSite $webSite = null): array
 	{
-		$form->action("/admin/webSite/$case")->method('post');
-		if ($value) {
-			$tbWebSite = SupportHttp::typeBuilder($value);
-			$idthing = $tbWebSite->getIdthing();
-			$idwebSite = $tbWebSite->getId();
-			$form->input('idthing',(string) $idthing,'hidden');
-			$form->input('idwebSite',(string) $idwebSite,'hidden');
+		$webSite = $webSite ?? new WebSite();
+
+		$form = parent::form('webSite',$case);
+
+		if ($case === 'update') {
+			$form->input('idthing', $webSite->idthing,'hidden');
+			$form->input('idwebSite',$webSite->id,'hidden');
 		}
 		// form creativeWork
-		$form = CreativeWorkComponentView::formThing($form, $value, true);
+		$form = parent::formCreativeWork($form, $webSite, true);
 		//button
 		$form->submitButtonSend();
 		if ($case == 'update') {

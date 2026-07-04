@@ -1,12 +1,12 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPageElement;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\WebPageElement;
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
-use Plinct\Tool\TypeBuilder;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage\WebPageComponentView;
 
-class WebPageElementComponent
+class WebPageElementComponent extends WebPageComponentView
 {
 	public static function navbar(array $querystrings = null): array
 	{
@@ -19,35 +19,21 @@ class WebPageElementComponent
 			->ready();
 	}
 
-	public static function navbarItem(TypeBuilder $typeBuilder): array
+	public static function formWebPageElement(string $case = 'create', WebPageElement $webPageElement = null): array
 	{
-		$name = $typeBuilder->getValue('name');
-		$id = $typeBuilder->getId();
-		return SupportHttp::navbar()
-			->title(_($name))
-			->level(4)
-			->newTab("/admin/webPageElement/edit/$id", SupportHttp::icons()->home())
-			->ready();
-	}
-
-	public static function formWebPageElement(Form $form, string $case = 'create', array $value = null): array
-	{
-		$form->action("/admin/webPageElement/$case")->method('post');
-		if ($value) {
-			$tbWebPageElement = SupportHttp::typeBuilder($value);
-			$idwebPageElement = $tbWebPageElement->getId();
-			$form->input('idwebPageElement',(string) $idwebPageElement,'hidden');
-			$idthing = $tbWebPageElement->getIdthing();
-			$form->input('idthing',(string) $idthing,'hidden');
+		$webPageElement = $webPageElement ?? new WebPageElement();
+		$form = parent::form('webPageElement', $case);
+		if ($case === 'update') {
+			$form->input('idwebPageElement', $webPageElement->id,'hidden');
+			$form->input('idthing', $webPageElement->idthing,'hidden');
 		}
 		// creativeWork form
-		CreativeWorkComponentView::formCreativeWork($form, $value, true);
+		CreativeWorkComponentView::formCreativeWork($form, $webPageElement, true);
 		// SUBMITS
 		$form->submitButtonSend();
-		if ($value) {
+		if ($case === 'update') {
 			$form->submitButtonDelete('/admin/webPageElement/delete');
 		}
-
 		return $form->ready();
 	}
 }

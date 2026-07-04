@@ -5,7 +5,6 @@ use Plinct\Cms\Domain\Entities\Thing;
 
 class CreativeWork extends Thing
 {
-
 	public ?int $about = null;
 	public ?string $acquireLicensePage = null;
 	public ?string $alternativeHeadline = null;

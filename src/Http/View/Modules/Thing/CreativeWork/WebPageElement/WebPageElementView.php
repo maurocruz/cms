@@ -1,11 +1,14 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPageElement;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\WebPage;
+use Plinct\Cms\Domain\Entities\CreativeWork\WebPageElement;
+use Plinct\Cms\Domain\Entities\CreativeWork\WebSite;
 use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage\WebPageComponentView;
-use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponent;
+use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponentView;
 
 class WebPageElementView extends CreativeWorkView
 {
@@ -21,14 +24,14 @@ class WebPageElementView extends CreativeWorkView
 			if ($webPageData) {
 				$webPage = $webPageData[0];
 				$webSiteData = $webPage['isPartOf'] ?? null;
-				// NAVBAR WEB SITE
+				// NAVBAR WEBSITE
 				if ($webSiteData) {
 					$webSite = $webSiteData[0];
 					$webSiteTypeBuilder = SupportHttp::typeBuilder($webSite);
 					$webSiteIdthing = $webSiteTypeBuilder->getIdthing();
 					$this->addHeader([
-						WebSiteComponent::navbar(),
-						WebSiteComponent::navbarItem($webSiteTypeBuilder),
+						WebSiteComponentView::navbar(),
+						WebSiteComponentView::navbarItem($webSiteTypeBuilder),
 					]);
 				}
 				// NAVBAR WEB PAGE
@@ -52,43 +55,43 @@ class WebPageElementView extends CreativeWorkView
 			$this->warning($data['message']);
 		}
 		$webPageElementValue = $data['data'][0];
-		$webPageElementTypeBuilder = SupportHttp::typeBuilder($webPageElementValue);
-		$this->idthing = $webPageElementTypeBuilder->getIdthing();
+		$webPageElement = new WebPageElement($webPageElementValue);
 
 		// PARENTS NAVBAR
 		$isPartOf = $webPageElementValue['isPartOf'] ?? null;
 		if ($isPartOf) {
 			$webPageValue = $isPartOf[0];
-			$webPageTypeBuilder = SupportHttp::typeBuilder($webPageValue);
+			$webPage = new WebPage($webPageValue);
 			$webPageIsPartOf = $webPageValue['isPartOf'] ?? null;
 			// WEBSITE NAVBAR
 			if ($webPageIsPartOf) {
 				$webSiteValue = $webPageIsPartOf[0];
-				$webSiteTypeBuilder = SupportHttp::typeBuilder($webSiteValue);
+				$webSite = new WebSite($webSiteValue);
 				$this->addHeader([
-					WebSiteComponent::navbar(),
-					WebSiteComponent::navbarItem($webSiteTypeBuilder)
+					WebSiteComponentView::navbarMaster('webSite', 3),
+					WebSiteComponentView::navbarWebSiteItem($webSite)
 				]);
 			}
 			// NAVBAR WEB PAGE
 			$this->addHeader([
-				WebPageComponentView::navbarItem($webPageTypeBuilder)
+				WebPageComponentView::navbarThing($webPage, 5)
 			]);
 		}
 
 		// NAVBAR WEB PAGE ELEMENT
-		$this->addHeader(WebPageElementComponent::navbarItem($webPageElementTypeBuilder));
+		$this->addHeader(
+			WebPageElementComponent::navbarThing($webPageElement, 6)
+		);
 
 		// FORM
-		$form = ComponentFactory::form('form-webPageElement', ['class'=>'form-basic form-webPageElement']);
 		// HAS PART
 		$this->addMain([
 			ComponentFactory::box()->simpleBox(
-				WebPageElementComponent::formWebPageElement($form, 'update', $webPageElementValue),
+				WebPageElementComponent::formWebPageElement('update', $webPageElement),
 				_('Edit webPageElement')
 			),
-			ComponentFactory::reactShell('propertyValue')->setIdHasPart($this->idthing)->ready(),
-			ComponentFactory::reactShell('imageObject')->setIdHasPart($this->idthing)->ready(),
+			ComponentFactory::reactShell('propertyValue')->setIdHasPart($webPageElement->idthing)->ready(),
+			ComponentFactory::reactShell('imageObject')->setIdHasPart($webPageElement->idthing)->ready(),
 		]);
 	}
 }
