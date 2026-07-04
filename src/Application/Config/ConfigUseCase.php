@@ -6,9 +6,9 @@ use Plinct\Cms\Infrastructure\Config\ConfigApiProvider;
 
 readonly class ConfigUseCase
 {
-	public function __construct(private ConfigApiProvider $configApi)
-	{
-	}
+	public function __construct(
+		private ConfigApiProvider $configApi
+	) { }
 
 	/**
 	 * @throws GuzzleException

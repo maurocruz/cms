@@ -6,9 +6,9 @@ use Plinct\Cms\Infrastructure\Http\ApiClient;
 
 readonly class ConfigApiProvider
 {
-	public function __construct(private ApiClient $client)
-	{
-	}
+	public function __construct(
+		private ApiClient $client
+	) { }
 
 	/**
 	 * @throws GuzzleException
@@ -16,6 +16,6 @@ readonly class ConfigApiProvider
 	public function installModule(string $module): array
 	{
 		$this->client->setQueries([]);
-		return $this->client->post('config/installModule', ['module' => $module]);
+		return $this->client->post('config/installModule', ['moduleName' => $module]);
 	}
 }

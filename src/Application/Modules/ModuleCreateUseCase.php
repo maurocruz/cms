@@ -1,7 +1,9 @@
 <?php
 namespace Plinct\Cms\Application\Modules;
 
+use Exception;
 use GuzzleHttp\Exception\GuzzleException;
+use Plinct\Cms\Http\ExceptionHandlers\ApiException;
 use Plinct\Cms\Infrastructure\Modules\ModuleApiProvider;
 use Plinct\Cms\Support\Support;
 
@@ -13,6 +15,7 @@ readonly class ModuleCreateUseCase
 
 	/**
 	 * @throws GuzzleException
+	 * @throws Exception
 	 */
 	public function create(string $type, array $data, array $filesUpload = null): array
 	{
@@ -20,7 +23,7 @@ readonly class ModuleCreateUseCase
 
 		// SE HOUVER EXCEPTION NA RESPOSTA
 		if (is_int($dataApi['status'])) {
-			return  ['status' => false, 'message' => 'Error: '. $dataApi['reasonPhrase'], 'data' => $dataApi];
+			throw new Exception('Error: '. $dataApi['reasonPhrase'], $dataApi['status']);
 		}
 
 		if ($dataApi['status'] === true) {
@@ -37,7 +40,6 @@ readonly class ModuleCreateUseCase
 			return ['status'=>true, 'message'=>'Module created successfully', 'data'=>$dataReturn];
 		}
 
-		return ['status'=>false, 'message'=>'Error: '. $dataApi['message'], 'data'=>$dataApi['message']];
-
+		throw new ApiException($dataApi);
 	}
 }

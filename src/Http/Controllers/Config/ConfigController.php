@@ -12,10 +12,10 @@ use Slim\Exception\HttpMethodNotAllowedException;
 
 readonly class ConfigController
 {
-
-	public function __construct(private ConfigView $view, private ConfigUseCase $configUseCase)
-	{
-	}
+	public function __construct(
+		private ConfigView $view,
+		private ConfigUseCase $configUseCase
+	) { }
 
 	public function dashboard(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{

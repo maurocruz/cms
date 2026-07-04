@@ -17,7 +17,7 @@ class ConfigView extends TemplateViewAbstract
 		$this->addHeader(
 			ComponentFactory::navbar()
 				->title(_('Configuration'))
-				->newTab('/admin/configuration', ComponentFactory::icon()->home())
+				->newTab('/admin/config', ComponentFactory::icon()->home())
 				->newTab('/admin/thing', _('Thing'))
 				->ready()
 		);
@@ -49,7 +49,7 @@ class ConfigView extends TemplateViewAbstract
 		$this->addMain("<tbody>");
 		foreach ($modulesAvailable as $item) {
 			$isInstalled = in_array($item, $modulesEnabled);
-			$this->addMain("<tr></tr><td>"._($item)."</td>");
+			$this->addMain("<tr><td>"._($item)."</td>");
 			$this->addMain("<td>");
 			$this->addMain("<form action='/admin/config/installModule' method='post' class='form-config-installModule'>");
 			$this->addMain("<input type='hidden' name='moduleName' value='$item'/>");
