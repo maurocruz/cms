@@ -1,9 +1,9 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\Collection;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\Collection;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
-use Plinct\Cms\Support\Support;
 
 class CollectionView extends CreativeWorkView
 {
@@ -12,7 +12,7 @@ class CollectionView extends CreativeWorkView
 	{
 		// NAVBAR
 		$this->addHeader(
-			CollectionComponentView::navbar()
+			CollectionComponentView::navbarMaster('Collection',3)
 		);
 		$this->addMain(
 			ComponentFactory::reactShell('collection')->setColumnsTable(['@type'=>_('Types')])->ready()
@@ -21,31 +21,33 @@ class CollectionView extends CreativeWorkView
 
 	public function new(array $data = null): void
 	{
-		$form = ComponentFactory::form('form-collection',['class'=>'form-basic form-collection']);
+		// NAVBAR
+		$this->addHeader(
+			CollectionComponentView::navbarMaster('Collection',3)
+		);
 		$this->addMain(
-			ComponentFactory::box()->simpleBox(CollectionComponentView::form($form),_('New collection'))
+			ComponentFactory::box()->simpleBox(CollectionComponentView::formCollection(),_('New collection'))
 		);
 	}
 
 	public function edit(array $data = null): void
 	{
-		$typeBuilder = Support::typeBuilder($data);
-		$idthing = $typeBuilder->getIdthing();
+		$collection = new Collection($data);
 
-		// NAVBAR ITEM
-		$this->addHeader(
-			CollectionComponentView::navbarItem($typeBuilder)
-		);
+		// NAVBAR
+		$this->addHeader([
+			CollectionComponentView::navbarMaster('Collection',3),
+			CollectionComponentView::navbarThing($collection)
+		]);
 
 		// FORM COLLECTION
-		$form = ComponentFactory::form('form-collection',['class'=>'form-basic form-collection']);
 		$this->addMain(
-			ComponentFactory::box()->simpleBox(CollectionComponentView::form($form,'edit',$data),_('Edit collection'))
+			ComponentFactory::box()->simpleBox(CollectionComponentView::formCollection('update',$collection),_('Edit collection'))
 		);
 
 		// HAS PART REACT
 		$this->addMain(
-			ComponentFactory::reactShell('collection')->setProperty('hasPart')->setIdHasPart($idthing)->ready()
+			ComponentFactory::reactShell('collection')->setProperty('hasPart')->setIdHasPart($collection->idthing)->ready()
 		);
 	}
 }
