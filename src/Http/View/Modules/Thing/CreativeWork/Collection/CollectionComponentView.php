@@ -16,7 +16,7 @@ class CollectionComponentView extends CreativeWorkComponentView
 			$form->input('idcollection', $collection->id,'hidden');
 		}
 		// CREATIVE WORK FORM
-		$form = CreativeWorkComponentView::formCreativeWork($form, $collection, true);
+		$form = CreativeWorkComponentView::formCreativeWork($form, $collection, $case === 'update');
 		// SUBMIT
 		$form->submitButtonSend();
 		if ($case === 'update') {

@@ -71,9 +71,9 @@ class CreativeWorkComponentView extends ThingComponentView
 		// thing
 		$form = parent::formThing($form, $creativeWork, $isChildren, $excludes, $richtext);
 
-		if ($isChildren) {
-			$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork"));
-		}
+		// DIV WRAPPER
+		$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork", !$isChildren));
+
 		// headline
 		$form->fieldsetWithInput('headline', $creativeWork->headline, _('Headline'));
 		// alternativeHeadline
@@ -120,9 +120,9 @@ class CreativeWorkComponentView extends ThingComponentView
 		if ($creativeWork->datePublished) {
 			$form->fieldsetWithInput('datePublished', $creativeWork->datePublished, _('Date published'), 'datetime-local', null, ['disable']);
 		}
-		if ($isChildren) {
-			$form->content("</div>");
-		}
+		// close div wrapper
+		$form->content("</div>");
+
 		return $form;
 	}
 

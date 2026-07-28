@@ -40,7 +40,7 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 			$form->input('idmediaObject', $mediaObject->id,'hidden');
 		}
 		// form
-		self::formMO($form, $mediaObject, true);
+		self::formMediaObjectFragment($form, $mediaObject, true);
 		// submit
 		$form->submitButtonSend();
 		if ($mediaObject->id) {
@@ -49,7 +49,7 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 		return $form->ready();
 	}
 
-	public static function formMO(Form $form, MediaObject $mediaObject = null, bool $isChildren = false, array $excludes = [], bool $richtext = false): Form
+	public static function formMediaObjectFragment(Form $form, MediaObject $mediaObject = null, bool $isChildren = false, array $excludes = [], bool $richtext = false): Form
 	{
 		// CREATIVE WORK FORM
 		$form = parent::formCreativeWork($form, $mediaObject, $isChildren, $excludes, $richtext);
@@ -57,7 +57,7 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 		if ($mediaObject->id) {
 			if ($mediaObject->type !== 'MediaObject') {
 				$form->content(
-					ComponentFactory::box()->expandingBoxWithoutContent(_("Media object") . " " . _('properties'), "form-mediaObject")
+					ComponentFactory::box()->expandingBoxWithoutContent(_("Media object"), "form-mediaObject")
 				);
 			}
 

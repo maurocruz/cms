@@ -32,7 +32,9 @@ class VideoObjectView extends MediaObjectView
 
 		$this->addMain(
 			ComponentFactory::box()->simpleBox([
+				// FORM VIDEO
 				VideoObjectComponentView::formVideoObject($videoObject),
+				// IS PART OF
 				ComponentFactory::reactShell('videoObject')->setIdIsPartOf($videoObject->idthing)->setProperty('isPartOf')->ready(),
 			],
 				_('Edit imageObject')

@@ -26,7 +26,7 @@ class ImageObjectComponentView extends MediaObjectComponentView
 			$form->content("<figure class='form-imageObject-image'><img src='$imageObject->contentUrl' alt='$imageObject->name'></figure>");
 		}
 
-		$form = parent::formMO($form, $imageObject, true);
+		$form = parent::formMediaObjectFragment($form, $imageObject, true);
 
 		// submit
 		$form->submitButtonSend();

@@ -40,14 +40,13 @@ class CollectionView extends CreativeWorkView
 			CollectionComponentView::navbarThing($collection)
 		]);
 
-		// FORM COLLECTION
-		$this->addMain(
-			ComponentFactory::box()->simpleBox(CollectionComponentView::formCollection('update',$collection),_('Edit collection'))
-		);
-
-		// HAS PART REACT
-		$this->addMain(
-			ComponentFactory::reactShell('collection')->setProperty('hasPart')->setIdHasPart($collection->idthing)->ready()
-		);
+		$this->addMain([
+			// FORM COLLECTION
+			ComponentFactory::box()->simpleBox(CollectionComponentView::formCollection('update',$collection),_('Edit collection')),
+			// HAS PART REACT
+			ComponentFactory::reactShell('creativeWork')->setProperty('hasPart')->setIdHasPart($collection->idthing)->ready(),
+			// IMAGES
+			ComponentFactory::reactShell('imageObject')->setIdHasPart($collection->idthing)->ready()
+		]);
 	}
 }

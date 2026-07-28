@@ -20,14 +20,13 @@ class VideoObjectComponentView extends MediaObjectComponentView
 	public static function formVideoObject(VideoObject $videoObject = null): array
 	{
 		$videoObject = $videoObject ?? new VideoObject();
-		$form = parent::form('imageObject', $videoObject->id ? 'update' : 'create');
-
+		$form = parent::form('videoObject', $videoObject->id ? 'update' : 'create');
 		if ($videoObject->id) {
-			$form->input('idimageObject', $videoObject->id, 'hidden');
-			$form->content("<video class='form-imageObject-image' controls><source src='$videoObject->contentUrl'/></video>");
+			$form->input('idvideoObject', $videoObject->id, 'hidden');
+			$form->content("<video class='form-imageObject-image' controls preload='none' poster='$videoObject->image' width='360'><source src='$videoObject->contentUrl'/></video>");
 		}
 
-		$form = parent::formMO($form, $videoObject, true);
+		$form = parent::formMediaObjectFragment($form, $videoObject, true);
 
 		// submit
 		$form->submitButtonSend();
