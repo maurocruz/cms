@@ -15,6 +15,10 @@ class CmsFactory
 	 */
   public static function create(array $settings = []): App
   {
+		if (isset($settings['timezone'])) {
+			date_default_timezone_set($settings['timezone']);
+		}
+
 		$debug = $settings['debug'] ?? false;
 		$apiHost = $settings['apiHost'] ?? 'localhost/api';
 		ConfigDomain::setApiHost($apiHost);
@@ -23,9 +27,6 @@ class CmsFactory
 		$builder->addDefinitions(__DIR__.'/Container/container.php');
 		// BASEDIR
 	  $settings['basedir'] = realpath(__DIR__.'/../');
-		if ($_ENV['MAIL_HOST']) $settings['mailHost'] = $_ENV['MAIL_HOST'];
-		if ($_ENV['MAIL_USERNAME']) $settings['mailUsername'] = $_ENV['MAIL_USERNAME'];
-		if ($_ENV['MAIL_PASSWORD']) $settings['mailPassword'] = $_ENV['MAIL_PASSWORD'];
 		// ADD SETTINGS
 		$builder->addDefinitions(['settings' => $settings]);
 		// BUILD CONTAINER
