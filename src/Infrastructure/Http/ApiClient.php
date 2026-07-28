@@ -1,6 +1,7 @@
 <?php
 namespace Plinct\Cms\Infrastructure\Http;
 
+use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Container\ContainerExceptionInterface;
@@ -67,15 +68,23 @@ class ApiClient
 
 	/**
 	 * @throws GuzzleException
+	 * @throws Exception
 	 */
-	public function get(string $uri = null)
+	public function get(string $uri = null, array $queryparams = []): array
 	{
 		$this->method = 'GET';
+		unset($this->options['query']);
+		// QUERY PARAMS
+		$this->options['query'] = $queryparams;
 		// URL
 		$this->url = $this->url ?? $uri ? $this->apiHost.$uri : $this->apiHost.$this->uri;
 		// REQUEST
 		$this->response = $this->client->get($this->url, $this->options);
-		return $this->render();
+		$render = $this->render();
+		if (!$render) {
+			throw new Exception("Problema na conexão");
+		}
+		return $render;
 	}
 
 	/**
@@ -141,6 +150,7 @@ class ApiClient
 	 */
 	public function put(string $uri, array $formParams = null)
 	{
+		unset($this->options['query']);
 		$this->method = 'PUT';
 		// URL
 		$this->url = $this->url ?? $uri ? $this->apiHost.$uri : $this->apiHost.$this->uri;

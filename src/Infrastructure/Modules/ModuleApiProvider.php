@@ -6,16 +6,16 @@ use Plinct\Cms\Infrastructure\Http\ApiClient;
 
 readonly class ModuleApiProvider
 {
-	public function __construct(private ApiClient $client)
-	{
-	}
+	public function __construct(
+		private ApiClient $client
+	) {	}
 
 	/**
 	 * @throws GuzzleException
 	 */
-	public function read(string $moduleName, $params = []) {
-		$this->client->setQueries($params);
-		return $this->client->get($moduleName);
+	public function read(string $moduleName, $params = []): array
+	{
+		return $this->client->get($moduleName, $params);
 	}
 
 	/**

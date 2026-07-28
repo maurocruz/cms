@@ -27,15 +27,12 @@ class ApiAuthProvider
 	 */
 	public function getPrivileges(int $iduser, string $token): array
 	{
-		$this->client->setQueries(['iduser'=>$iduser,'properties'=>'privileges']);
-		$this->client->setUserToken($token);
-		$userData = $this->client->get('user');
-
-		if (isset($userData[0])) {
-			$value = $userData[0];
-			return $value['privileges'] ?? [];
+		$userData = $this->client->get('user', ['iduser'=>$iduser,'properties'=>'privileges']);
+		if ($userData['status'] === false) {
+			return $userData;
 		}
-		return [];
+		$value = $userData['data'][0];
+		return $value['privileges'] ?? [];
 	}
 
 	/**
@@ -51,9 +48,9 @@ class ApiAuthProvider
 	/**
 	 * @throws GuzzleException
 	 */
-	public function register(string $name, string $email, string $password, string $passwordRepeat): array
+	public function register(string $name, string $email, string $password, string $passwordConfirm): array
 	{
-		$response = $this->client->post('auth/register', ['name'=>$name,'email'=>$email,'password'=>$password, 'passwordRepeat'=>$passwordRepeat]);
+		$response = $this->client->post('auth/register', ['name'=>$name,'email'=>$email,'password'=>$password, 'passwordConfirm'=>$passwordConfirm]);
 		return $this->returnResponse($response);
 	}
 
