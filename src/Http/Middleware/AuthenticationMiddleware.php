@@ -15,6 +15,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Slim\Exception\HttpInternalServerErrorException;
 
 class AuthenticationMiddleware implements MiddlewareInterface
 {
@@ -54,7 +55,6 @@ class AuthenticationMiddleware implements MiddlewareInterface
 	 */
   public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
   {
-		$authAttr = ['name' => null, 'uid' => null];
 	  $token = $_COOKIE['API_TOKEN'] ?? null;
 	  $uri = $request->getUri();
 		$query = $uri->getQuery();
@@ -84,10 +84,19 @@ class AuthenticationMiddleware implements MiddlewareInterface
     if ($token) {
 	    $tokenParts = explode(".", $token);
 	    if (count($tokenParts) == 3) {
+
 				// ARMAZENA O TOKEN NA API CLIENT
 				$this->apiClient->setUserToken($token);
+
 				// VALIDA O TOKEN
-		    if ($this->apiClient->get("auth/tokenValidator")) {
+		    $validatorToken  = $this->apiClient->get("auth/tokenValidator");
+
+				if (is_int($validatorToken['status'])) {
+					throw  new HttpInternalServerErrorException($request,$validatorToken['message']);
+				}
+
+		    if ($validatorToken['status'] === true) {
+
 					// VERIFICA SE JÁ EXISTE UMA SESSÃO ABERTA
 			    if (isset($_SESSION['userLogin'])) {
 				    $name = $_SESSION['userLogin']['name'];
@@ -101,14 +110,12 @@ class AuthenticationMiddleware implements MiddlewareInterface
 				    $_SESSION['userLogin']['name'] = $name;
 				    $_SESSION['userLogin']['uid'] = $uid;
 			    }
-
+					// SAVE USER
 					$this->authUser->load($uid,$name,$token);
 
 					// SET CONTEXT
 					$context->setUser($this->authUser->getUser());
 
-			    $authAttr['name'] = $name;
-			    $authAttr['uid'] = $uid;
 		    } else {
 			    unset($_SESSION['userLogin']);
 		    }
@@ -117,10 +124,9 @@ class AuthenticationMiddleware implements MiddlewareInterface
       unset($_SESSION['userLogin']);
     }
 		session_write_close();
+
 	  // save context
 	  $request = $request->withAttribute(RequestContext::class, $context);
-
-	  $request = $request->withAttribute("auth", $authAttr);
 
     return $handler->handle($request);
   }

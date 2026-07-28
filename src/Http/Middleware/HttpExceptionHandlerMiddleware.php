@@ -1,7 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\Middleware;
 
-use Plinct\Cms\Application\Context\RequestContext;
+use Plinct\Cms\Domain\User\Userlogged;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -14,8 +14,6 @@ class HttpExceptionHandlerMiddleware implements MiddlewareInterface
 {
 	public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
 	{
-		$context = $request->getAttribute(RequestContext::class);
-		$user = $context->getUser();
 		$routeContext = RouteContext::fromRequest($request);
 		$route = $routeContext->getRoute();
 		$nameRoute = $route->getName();
@@ -28,12 +26,13 @@ class HttpExceptionHandlerMiddleware implements MiddlewareInterface
 			"DELETE" => "d",
 			default => "x"
 		};
+
 		// VERIFICAR LOGIN
-		if(!$user && $namespace != 'auth') {
+		if(!Userlogged::isLogged() && $namespace != 'auth') {
 			throw  new HttpUnauthorizedException($request);
     }
 		// VERIFICAR PRIVILEGIOS
-		if ($namespace != 'auth' && $namespace != 'home' && ($user && !$user->hasPrivilege(1,$action,$namespace))) {
+		if ($namespace != 'auth' && $namespace != 'home' && (Userlogged::isLogged() && !Userlogged::hasPrivilege(1,$action,$namespace))) {
 			throw new HttpForbiddenException($request);
 		}
 		return $handler->handle($request);
