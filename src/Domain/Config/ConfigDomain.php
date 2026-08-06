@@ -6,7 +6,28 @@ class ConfigDomain
 	private static string $apiHost;
 	private static array $modulesAvailable = [];
 	private static array $modulesEnabled = [];
+	private static array $additionalMenu = [];
 
+	/**
+	 * @param array $additionalMenu
+	 */
+	public static function setAdditionalMenu(array $additionalMenu): void
+	{
+		self::$additionalMenu = $additionalMenu;
+	}
+
+	/**
+	 * @return array
+	 */
+	public static function getAdditionalMenu(): array
+	{
+		return self::$additionalMenu;
+	}
+
+	/**
+	 * @param string $apiHost
+	 * @return void
+	 */
 	public static function setApiHost(string $apiHost): void
 	{
 		self::$apiHost = $apiHost;

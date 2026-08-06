@@ -22,6 +22,9 @@ class CmsFactory
 		$debug = $settings['debug'] ?? false;
 		$apiHost = $settings['apiHost'] ?? 'localhost/api';
 		ConfigDomain::setApiHost($apiHost);
+		if (isset($settings['additionalMenu'])) {
+			ConfigDomain::setAdditionalMenu($settings['additionalMenu']);
+		}
 		// CONTAINER
 		$builder = new ContainerBuilder();
 		$builder->addDefinitions(__DIR__.'/Container/container.php');

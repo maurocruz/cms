@@ -2,7 +2,8 @@
 namespace Plinct\Cms\Http\View\Template;
 
 use Plinct\Cms\Application\Context\RequestContext;
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\Config\ConfigDomain;
+use Plinct\Cms\Domain\User\Userlogged;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 
 class Header
@@ -15,8 +16,10 @@ class Header
 
 	/**
 	 */
-	public function __construct(ComponentFactory $componentFactory, RequestContext $context)
-	{
+	public function __construct(
+		ComponentFactory $componentFactory,
+		RequestContext $context
+	) {
 		$this->user = $context->getUser();
 		$this->version = $context->getVersion();
 		$this->commit = $context->getCommit();
@@ -49,7 +52,10 @@ class Header
 			_('Working in localhost').". "._('Version').": <b>$this->version</b>; Commit: <b>$this->commit</b>"
 			:  _('Version').": <b>$this->version</b>.";
 
-		return '<p style="display: inline;"><a href="/admin" style="font-weight: bold; font-size: 200%; margin: 0 10px; text-decoration: none; color: inherit;">' . $this->context->getSitename() . '</a> ' . _("Control Panel") . '. Api: ' . $apiLocation .". ". $version . '</p>';
+		return '<p style="display: inline;">'
+			. '<a href="/admin" style="font-weight: bold; font-size: 200%; margin: 0 10px; text-decoration: none; color: inherit;">' . $this->context->getSitename() . '</a> '
+			. _("Control Panel") . ". Api: $apiLocation. $version."
+			. '</p>';
 	}
 
 	/**
@@ -65,18 +71,28 @@ class Header
 			->newTab("/admin/user",_("Users"))
 			->level(1);
 		$tabs = [];
+
+
 		foreach ($this->context->getModulesEnabled() as $value) {
-			if (in_array($value,['Action','Organization','Event','Person','Place','Product','Taxon'])) {
+			if (in_array($value,['Action','Organization','Event','Person','Place','Product','Taxon','Trip'])) {
 				$url = lcfirst($value);
 				$tabs["/admin/$url"] =  ucfirst($value);
 			}
-			if (in_array($value,['Article','Book','Certification','MediaObject','WebPage','WebPageElement','WebSite'])) {
+
+			if (in_array($value,['Article','Book','Certification','Collection','MediaObject','WebPage','WebPageElement','WebSite'])) {
 				$tabs["/admin/creativeWork"] =  "Creative work";
 			}
 		}
+
+		// ADDITIONAL MENU
+		foreach (ConfigDomain::getAdditionalMenu() as $key => $value) {
+			$tabs[$key] = $value;
+		}
+
 		foreach ($tabs as $key => $tab) {
 			$navbar->newTab($key, _($tab));
 		}
+
 		return $navbar->ready();
 	}
 }
