@@ -2,7 +2,6 @@
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\Certification;
 
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
@@ -12,12 +11,12 @@ class CertificationComponentView extends ThingComponentView
 {
 	public static function navbar(array $querystrings = null): array
 	{
-		return ComponentFactory::navbar()
+		return SupportHttp::navbar()
 			->type('certification')
 			->title(_("Certification"))
 			->level(3)
-			->newTab('/admin/certification', ComponentFactory::icon()->home())
-			->newTab('/admin/certification/new',  ComponentFactory::icon()->plus())
+			->newTab('/admin/certification', SupportHttp::icons()->home())
+			->newTab('/admin/certification/new',  SupportHttp::icons()->plus())
 			->search()
 			->ready();
 	}
@@ -26,10 +25,10 @@ class CertificationComponentView extends ThingComponentView
 	{
 		$name = $typeBuilder->getValue('name');
 		$id = $typeBuilder->getId();
-		return ComponentFactory::navbar()
+		return SupportHttp::navbar()
 			->title(_($name))
 			->level(4)
-			->newTab("/admin/certification/edit/$id", ComponentFactory::icon()->home())
+			->newTab("/admin/certification/edit/$id", SupportHttp::icons()->home())
 			->ready();
 	}
 
@@ -38,7 +37,7 @@ class CertificationComponentView extends ThingComponentView
 		return [];
 	}
 
-	public static function form(Form $form, string $case = 'new', array $value = null): array
+	public static function formCertification(Form $form, string $case = 'new', array $value = null): array
 	{
 		$about = $about ?? $value['about'] ?? null;
 		$issuedBy = $value['issuedBy'] ?? null;

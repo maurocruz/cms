@@ -2,7 +2,7 @@
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\MediaObject;
 
 use Plinct\Cms\Domain\Entities\CreativeWork\MediaObject\MediaObject;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 
@@ -10,11 +10,11 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 {
 	public static function navbarMediaObject(): array
 	{
-		return ComponentFactory::navbar()
+		return SupportHttp::navbar()
 			->type('mediaObject')
 			->title(_('Media object'))
 			->level(3)
-			->newTab('/admin/mediaObject', ComponentFactory::icon()->home())
+			->newTab('/admin/mediaObject', SupportHttp::icons()->home())
 			->newTab('/admin/audioObject', _('Audios'))
 			->newTab('/admin/imageObject', _('Images'))
 			->newTab('/admin/videoObject', _('Videos'))
@@ -23,7 +23,7 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 
 	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
 	{
-		return ComponentFactory::navbar()->ready();
+		return SupportHttp::navbar()->ready();
 	}
 
 	public static function formMediaObject(MediaObject $mediaObject = null): array
@@ -57,7 +57,7 @@ class MediaObjectComponentView extends CreativeWorkComponentView
 		if ($mediaObject->id) {
 			if ($mediaObject->type !== 'MediaObject') {
 				$form->content(
-					ComponentFactory::box()->expandingBoxWithoutContent(_("Media object"), "form-mediaObject")
+					SupportHttp::box()->expandingBoxWithoutContent(_("Media object"), "form-mediaObject")
 				);
 			}
 

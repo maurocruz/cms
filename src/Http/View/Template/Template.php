@@ -2,7 +2,6 @@
 namespace Plinct\Cms\Http\View\Template;
 
 use Plinct\Cms\Application\Context\RequestContext;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Tool\Locale;
 use Plinct\Web\Render;
 use Psr\Container\ContainerExceptionInterface;
@@ -11,11 +10,9 @@ use Psr\Container\NotFoundExceptionInterface;
 
 class Template extends TemplateAbstract
 {
-	private ComponentFactory $component;
-
 	/**
 	 */
-	public function __construct(ContainerInterface $container, ComponentFactory $component)
+	public function __construct(ContainerInterface $container)
 	{
 		$settings = '';
 		try {
@@ -30,16 +27,6 @@ class Template extends TemplateAbstract
 		$this->HTML['attributes'] = ["lang" => $locale];
 		// TRANSLATE BY GETTEXT
 		Locale::translateByGettext($locale, "plinctCms", $basedirectory."/Locale");
-
-		$this->component = $component;
-	}
-
-	/**
-	 * @return ComponentFactory
-	 */
-	public function getComponent(): ComponentFactory
-	{
-		return $this->component;
 	}
 
 	/**
@@ -52,7 +39,7 @@ class Template extends TemplateAbstract
 		$head = new Head($context1);
 		$this->addHead($head->get());
 		// HEADER
-		$header = new Header($this->component, $context1);
+		$header = new Header($context1);
 		$this->addHeader([
 			$header->userBar(),
 			$header->header(),

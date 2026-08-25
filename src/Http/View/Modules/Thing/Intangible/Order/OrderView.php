@@ -3,7 +3,7 @@ namespace Plinct\Cms\Http\View\Modules\Thing\Intangible\Order;
 
 use Plinct\Cms\Domain\Entities\Intangible\Order;
 use Plinct\Cms\Domain\Entities\Organization\Organization;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Modules\Thing\Organization\OrganizationComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingView;
@@ -42,7 +42,7 @@ class OrderView extends ThingView
 					"<h3>$titlePage</h3>"
 				);
 
-				$reactShell = ComponentFactory::reactShell('order')->setDataset('seller', $organization->idthing);
+				$reactShell = SupportHttp::reactShell('order')->setDataset('seller', $organization->idthing);
 				if ($filter) {
 					$reactShell->setDataset('filter', $filter);
 				}
@@ -69,23 +69,49 @@ class OrderView extends ThingView
 				$this->addHeader([
 					ThingComponentView::navbarMaster('Organization', 2),
 					OrganizationComponentView::navbarItemOrganization($seller),
-					OrderComponentView::navbarOrderMaster($seller)
+					OrderComponentView::navbarOrderMaster($seller),
+					OrderComponentView::navbarOrder($order)
 				]);
 			}
 
 			// FORM
 			$this->addMain([
-				ComponentFactory::box()->simpleBox(
+				SupportHttp::box()->simpleBox(
 					OrderComponentView::formOrder('update', $order),
 					_('Edit order')
 				),
-				ComponentFactory::reactShell('order')->setDataset('idorder', $order->id)->ready(),
+				SupportHttp::reactShell('order')->setDataset('idorder', $order->id)->ready(),
 			]);
 		}
 	}
 
 	public function new(array $data = null): void
 	{
-		var_dump($data);
+		if ($data['status'] === false) {
+			$this->warning($data['message']);
+		} elseif (!isset($data['data'][0])) {
+			$this->warning('No order found');
+		} else {
+			$value = $data['data'][0];
+			$seller = new Organization($value);
+
+			$order = new Order(['seller' => $seller]);
+			//$order->seller = $seller;
+
+			if ($seller->type === 'Organization') {
+				$this->addHeader([
+					ThingComponentView::navbarMaster('Organization', 2),
+					OrganizationComponentView::navbarItemOrganization($seller),
+					OrderComponentView::navbarOrderMaster($seller),
+				]);
+			}
+			// FORM
+			$this->addMain([
+				SupportHttp::box()->simpleBox(
+					OrderComponentView::formOrder('create', $order),
+					_('New order')
+				)
+			]);
+		}
 	}
 }

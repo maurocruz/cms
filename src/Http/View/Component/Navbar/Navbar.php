@@ -83,16 +83,12 @@ class Navbar extends NavbarAbstract implements NavbarInterface
     return $this;
   }
 
-	/**
-	 * @param string|null $action
-	 * @param string $searchBy
-	 * @param string|null $params
-	 * @param string|null $linkList
-	 * @return NavbarInterface
-	 */
-  public function search(string $action = null, string $searchBy = 'name', string $params = null, string $linkList = null): NavbarInterface
+  public function search(array $dataPropertiesValue = []): NavbarInterface
   {
-		$this->setSearch(['searchBy'=>$searchBy,'params'=>$params,'linkList'=>$linkList]);
+		if (!array_key_exists('searchby', $dataPropertiesValue)) {
+			$dataPropertiesValue['searchby'] = 'name';
+		}
+		$this->setSearch($dataPropertiesValue);
     return $this;
   }
 
@@ -115,10 +111,15 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 			}
 		}
 		if ($this->search) {
-			$searchBy = $this->search['searchBy'] ?? null;
-			$params = $this->search['params'] ?? null;
-			$linkList = $this->search['linkList'] ?? null;
-			$this->content("<div class='search-box plinct-shell' data-action='searchNavbar' data-type='".lcfirst($this->type)."' data-searchBy='$searchBy' data-params='$params' data-linkList='$linkList' data-apihost='$apiHost'></div>");
+			$contentDiv = ['tag'=>'div'];
+			$contentDiv['attributes']['class'] = 'search-box plinct-shell';
+			$contentDiv['attributes']['data-action'] = 'searchNavbar';
+			$contentDiv['attributes']['data-type'] = lcfirst($this->type);
+			foreach($this->search as $key => $value) {
+				$contentDiv['attributes']["data-$key"] = $value;
+			}
+			$contentDiv['attributes']['data-apihost'] = $apiHost;
+			$this->content($contentDiv);
 		}
     return $this->wrapper;
   }

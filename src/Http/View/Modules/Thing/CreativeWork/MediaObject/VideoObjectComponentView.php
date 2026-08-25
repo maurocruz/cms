@@ -2,18 +2,18 @@
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\MediaObject;
 
 use Plinct\Cms\Domain\Entities\CreativeWork\MediaObject\VideoObject;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 
 class VideoObjectComponentView extends MediaObjectComponentView
 {
 
 	public static function navbarVideoObject(): array
 	{
-		return ComponentFactory::navbar()
+		return SupportHttp::navbar()
 			->type('videoObject')
 			->title(_('Video object'))
 			->level(3)
-			->newTab('/admin/videoObject', ComponentFactory::icon()->home())
+			->newTab('/admin/videoObject', SupportHttp::icons()->home())
 			->ready();
 	}
 

@@ -2,17 +2,17 @@
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\MediaObject;
 
 use Plinct\Cms\Domain\Entities\CreativeWork\MediaObject\ImageObject;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 
 class ImageObjectComponentView extends MediaObjectComponentView
 {
 	public static function navbarImageObject(): array
 	{
-		return ComponentFactory::navbar()
+		return SupportHttp::navbar()
 			->type('imageObject')
 				->title(_('Image object'))
 				->level(3)
-				->newTab('/admin/imageObject', ComponentFactory::icon()->home())
+				->newTab('/admin/imageObject', SupportHttp::icons()->home())
 				->ready();
 	}
 

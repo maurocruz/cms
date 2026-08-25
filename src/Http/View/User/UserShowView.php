@@ -1,8 +1,8 @@
 <?php
 namespace Plinct\Cms\Http\View\User;
 
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 
 class UserShowView extends TemplateViewAbstract
@@ -27,7 +27,10 @@ class UserShowView extends TemplateViewAbstract
 			$iduser = $item['iduser'];
 			// NAVBAR
 			$this->addHeader(
-				ComponentFactory::navbar($name,[], 3)->ready()
+				SupportHttp::navbar()
+					->title($name)
+					->level(3)
+					->ready()
 			);
 			// FROM USER
 			$this->formUser($item);
@@ -45,7 +48,7 @@ class UserShowView extends TemplateViewAbstract
 		$email = $item['email'];
 		$dateCreated = $item['dateCreated'];
 		$dateModified = $item['dateModified'];
-		$form = ComponentFactory::form("form-user",['class'=>'box form-basic form-user']);
+		$form = SupportHttp::form("form-user",['class'=>'box form-basic form-user']);
 		$form->action("/admin/user/update")->method('post');
 		$form->content("<h3>" . _('Edit') . ' ' . _('User') . "</h3>");
 		// ID

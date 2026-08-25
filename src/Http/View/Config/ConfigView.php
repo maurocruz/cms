@@ -1,8 +1,8 @@
 <?php
 namespace Plinct\Cms\Http\View\Config;
 
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Abstracts\TemplateViewAbstract;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Template\Template;
 
 class ConfigView extends TemplateViewAbstract
@@ -15,9 +15,9 @@ class ConfigView extends TemplateViewAbstract
 	public function index(array $data = null): void
 	{
 		$this->addHeader(
-			ComponentFactory::navbar()
+			SupportHttp::navbar()
 				->title(_('Configuration'))
-				->newTab('/admin/config', ComponentFactory::icon()->home())
+				->newTab('/admin/config', SupportHttp::icons()->home())
 				->newTab('/admin/thing', _('Thing'))
 				->ready()
 		);

@@ -1,7 +1,7 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\Product;
 
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 use Plinct\Cms\Support\Support;
@@ -11,21 +11,21 @@ class ProductComponentView extends ThingComponentView
 
 	public static function navbar(array $querystrings = null): array
 	{
-		$navbar = ComponentFactory::navbar();
+		$navbar = SupportHttp::navbar();
 		$navbar->title(_('Products'));
-		$navbar->newTab("/admin/product", ComponentFactory::icon()->home());
-		$navbar->newTab("/admin/product/new", ComponentFactory::icon()->plus());
+		$navbar->newTab("/admin/product", SupportHttp::icons()->home());
+		$navbar->newTab("/admin/product/new", SupportHttp::icons()->plus());
 		return $navbar->ready();
 	}
 
 	public static function navbarProductItem(string $name, string $id, array $querystrings = null): array
 	{
 		$string = http_build_query($querystrings);
-		$navbar = ComponentFactory::navbar();
+		$navbar = SupportHttp::navbar();
 		$navbar->title(_($name));
 		$navbar->level(3);
-		$navbar->newTab("/admin/product/edit/$id", ComponentFactory::icon()->home());
-		$navbar->newTab("/admin/action". ($string ? "?".$string : ''), ComponentFactory::icon()->action());
+		$navbar->newTab("/admin/product/edit/$id", SupportHttp::icons()->home());
+		$navbar->newTab("/admin/action". ($string ? "?".$string : ''), SupportHttp::icons()->action());
 		return $navbar->ready();
 	}
 

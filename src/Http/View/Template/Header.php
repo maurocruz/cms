@@ -4,26 +4,23 @@ namespace Plinct\Cms\Http\View\Template;
 use Plinct\Cms\Application\Context\RequestContext;
 use Plinct\Cms\Domain\Config\ConfigDomain;
 use Plinct\Cms\Domain\User\Userlogged;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
+use Plinct\Cms\Http\Support\SupportHttp;
 
 class Header
 {
 	private ?Userlogged $user;
 	private string $version;
 	private string $commit;
-	private ComponentFactory $componentFactory;
 	private RequestContext $context;
 
 	/**
 	 */
 	public function __construct(
-		ComponentFactory $componentFactory,
 		RequestContext $context
 	) {
 		$this->user = $context->getUser();
 		$this->version = $context->getVersion();
 		$this->commit = $context->getCommit();
-		$this->componentFactory = $componentFactory;
 		$this->context = $context;
 	}
 
@@ -65,9 +62,9 @@ class Header
 	{
 		if (!$this->user) return null;
 
-		$navbar = $this->componentFactory->navbar()
-			->newTab("/admin", $this->componentFactory->icon()->home())
-			->newTab("/admin/config", $this->componentFactory->icon()->config())
+		$navbar = SupportHttp::navbar()
+			->newTab("/admin", SupportHttp::icons()->home())
+			->newTab("/admin/config", SupportHttp::icons()->config())
 			->newTab("/admin/user",_("Users"))
 			->level(1);
 		$tabs = [];

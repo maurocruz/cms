@@ -3,7 +3,6 @@ namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork;
 
 use Plinct\Cms\Domain\Entities\CreativeWork\CreativeWork;
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Component\Form\Form;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
 
@@ -15,11 +14,11 @@ class CreativeWorkComponentView extends ThingComponentView
 	 */
 	public static function navbar(array $querystrings = null): array
 	{
-		$navbar = ComponentFactory::navbar()
+		$navbar = SupportHttp::navbar()
 			->type('creativeWork')
 			->setTitle(_('Creative work'))
-			->newTab('/admin/creativeWork',  ComponentFactory::icon()->home())
-			->newTab('/admin/creativeWork/new',  ComponentFactory::icon()->plus())
+			->newTab('/admin/creativeWork',  SupportHttp::icons()->home())
+			->newTab('/admin/creativeWork/new',  SupportHttp::icons()->plus())
 			->setModulesAvailable(['Article','Book','Certification','Collection','MediaObject','Review','WebPage','WebPageElement','WebSite'])
 			->search();
 		return $navbar->ready();
@@ -72,7 +71,7 @@ class CreativeWorkComponentView extends ThingComponentView
 		$form = parent::formThing($form, $creativeWork, $isChildren, $excludes, $richtext);
 
 		// DIV WRAPPER
-		$form->content(ComponentFactory::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork", !$isChildren));
+		$form->content(SupportHttp::box()->expandingBoxWithoutContent(_("Creative work"), "form-creativeWork", !$isChildren));
 
 		// headline
 		$form->fieldsetWithInput('headline', $creativeWork->headline, _('Headline'));
@@ -132,7 +131,7 @@ class CreativeWorkComponentView extends ThingComponentView
 	 */
 	public static function tableIsPartOf(array $valueIsPartOf = null): array
 	{
-		$table = ComponentFactory::table(['class' => 'table-isPartOf']);
+		$table = SupportHttp::table(['class' => 'table-isPartOf']);
 		if ($valueIsPartOf) {
 			$table->caption(_('Is part of'));
 			$table->labels(
@@ -150,7 +149,7 @@ class CreativeWorkComponentView extends ThingComponentView
 				$encodingFormat = $tbIsPartOf->getValue('encodingFormat');
 				$lastModified = $tbIsPartOf->getPropertyValue('lastModified');
 				$table->addRow(
-					"<a href='/admin/". lcfirst($typeIsPartOf). "/show/$idIsPartOf'>" . ComponentFactory::icon()->edit(18, 18) . "</a>",
+					"<a href='/admin/". lcfirst($typeIsPartOf). "/show/$idIsPartOf'>" . SupportHttp::icons()->edit(18, 18) . "</a>",
 					$typeIsPartOf,
 					$name,
 					$encodingFormat,
