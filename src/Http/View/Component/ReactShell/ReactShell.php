@@ -39,7 +39,9 @@ class ReactShell
 	 */
 	public function setDataset(string $name, ?string $value): ReactShell
 	{
-		$this->setAttribute("data-$name", $value);
+		if (is_string($value)) {
+			$this->setAttribute("data-$name", $value);
+		}
 		return $this;
 	}
 
