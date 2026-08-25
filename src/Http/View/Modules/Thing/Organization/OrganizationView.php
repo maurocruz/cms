@@ -23,21 +23,14 @@ class OrganizationView extends ThingView
 
 	public function edit(array $data = null): void
 	{
-		// NAVBAR MASTER
-		$this->addHeader(
-			OrganizationComponentView::navbarMasterOrganization()
-		);
-		// NAVBAR ITEM
-		if (empty($data)) {
-			$this->warning('No organization selected.');
-		} else {
+		if (isset($data[0])) {
 			$value = $data[0];
 			$organization = new Organization($value);
-			// NAVBAR ITEM
-			$this->addHeader(
+			// NAVBAR MASTER
+			$this->addHeader([
+				OrganizationComponentView::navbarMasterOrganization(),
 				OrganizationComponentView::navbarItemOrganization($organization)
-			);
-
+			]);
 			// FORMS
 			$this->addMain([
 				// FORM  ORGANIZATION
@@ -49,6 +42,8 @@ class OrganizationView extends ThingView
 				// CREATIVE WORK
 				SupportHttp::reactShell('creativeWork')->setIdHasPart($organization->idthing)->ready()
 			]);
+		} else {
+			$this->warning('No organization selected.');
 		}
 	}
 
@@ -58,7 +53,6 @@ class OrganizationView extends ThingView
 		$this->addHeader(
 			OrganizationComponentView::navbarMasterOrganization()
 		);
-
 		// FORM
 		$this->addMain(
 			SupportHttp::box()->simpleBox(OrganizationComponentView::formOrganization(),_("New Organization"))
