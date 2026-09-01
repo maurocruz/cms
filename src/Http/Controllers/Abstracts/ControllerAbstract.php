@@ -19,6 +19,11 @@ abstract class ControllerAbstract implements ModuleControllerInterface
 		protected readonly TemplateInterface|ModulesViewInterface $view
 	) { }
 
+	/**
+	 * @param ServerRequestInterface $request
+	 * @param ResponseInterface $response
+	 * @return ResponseInterface
+	 */
 	public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
 		$context = $request->getAttribute(RequestContext::class);
@@ -28,6 +33,11 @@ abstract class ControllerAbstract implements ModuleControllerInterface
 		return $response;
 	}
 
+	/**
+	 * @param ServerRequestInterface $request
+	 * @param ResponseInterface $response
+	 * @return ResponseInterface
+	 */
 	public function new(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
 		$context = $request->getAttribute(RequestContext::class);

@@ -1,6 +1,7 @@
 <?php
 
 use Plinct\Cms\Http\Controllers\Modules\Thing\Action\ActionController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\ArticleController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\BookController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CertificationController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\CollectionController;
@@ -29,6 +30,11 @@ return function (RouteCollectorProxy $route)
 	$route->get('/action/edit/{id}', [ActionController::class,'edit'])->setName('action.modules.edit');
 	$route->get('/action/new', [ActionController::class,'new'])->setName('action.modules.new');
 	$route->post('/action/delete', [ActionController::class,'delete'])->setName('action.modules.delete');
+
+	// ARTICLE
+	$route->get('/article', [ArticleController::class,'index'])->setName('article.modules.index');
+	$route->get('/article/edit[/{id}]', [ArticleController::class, 'edit'])->setName('article.modules.edit');
+	$route->get('/article/new', [ArticleController::class,'new'])->setName('article.modules.new');
 
 	// BOOK
 	$route->get('/book', [BookController::class,'index'])->setName('book.modules.index');
