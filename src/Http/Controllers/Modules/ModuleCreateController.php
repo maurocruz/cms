@@ -21,11 +21,7 @@ readonly class ModuleCreateController
 		$params = $request->getParsedBody();
 		$filesUpload = $request->getUploadedFiles();
 		$dataUseCase = $this->moduleCreateUseCase->create($type, $params, $filesUpload);
-		if ($dataUseCase['status'] === true) {
-			$location = "/admin/".$type."/edit/".$dataUseCase['data']['id'.$type];
-		} else {
-			$location = "/admin/".$type."/new?wrn=".urlencode($dataUseCase['message']);
-		}
+		$location = "/admin/".$type."/edit/".$dataUseCase['data']['id'.$type];
 		return $response->withHeader('Location', $location)->withStatus(302);
 	}
 }

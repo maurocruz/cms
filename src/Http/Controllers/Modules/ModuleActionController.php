@@ -9,9 +9,9 @@ use Psr\Http\Message\ServerRequestInterface;
 
 readonly class ModuleActionController
 {
-	public function __construct(private ModuleActionsUseCase $moduleActionsUseCase)
-	{
-	}
+	public function __construct(
+		private ModuleActionsUseCase $moduleActionsUseCase
+	) { }
 
 	/**
 	 * @throws GuzzleException
@@ -21,9 +21,10 @@ readonly class ModuleActionController
 		$type = $request->getAttributes()['type'];
 		$params = $request->getParsedBody();
 		$id = $params["id$type"] ?? "";
+		$seller = $params["seller"] ?? "";
 		$dataUseCase = $this->moduleActionsUseCase->delete($type, $params);
 		if ($dataUseCase['status'] === true) {
-			$location = "/admin/$type?ntcc=" . SupportHttp::encodeCript($dataUseCase['message']);
+			$location = "/admin/$type?seller=$seller&ntcc=" . SupportHttp::encodeCript($dataUseCase['message']);
 		} else {
 			$location = "/admin/".$type."/edit/$id?wrnc=" . SupportHttp::encodeCript($dataUseCase['message']);
 		}
