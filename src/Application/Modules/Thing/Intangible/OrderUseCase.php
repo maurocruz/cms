@@ -41,6 +41,20 @@ readonly class OrderUseCase
 	 */
 	public function show(string $id, array $queryParams = []): array
 	{
-		return $this->moduleApi->read('order', ['idorder'=>$id, 'properties'=>'seller']);
+		return $this->moduleApi->read('order', ['idorder'=>$id, 'properties'=>'seller,customer']);
+	}
+
+	/**
+	 * @throws GuzzleException
+	 */
+	public function new(array $queryParams): false|array
+	{
+		$seller = $queryParams['seller'] ?? null;
+		if ($seller) {
+			return $this->moduleApi->read('thing',['idthing'=>$seller, 'hasPart'=>true]);
+		}
+		return false;
+
+
 	}
 }

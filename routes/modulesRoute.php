@@ -12,6 +12,7 @@ use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebPageElementController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\CreativeWork\WebSiteController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Event\EventController;
+use Plinct\Cms\Http\Controllers\Modules\Thing\Intangible\InvoiceController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Intangible\Order\OrderController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\LocalBusinessController;
 use Plinct\Cms\Http\Controllers\Modules\Thing\Organization\OrganizationController;
@@ -61,11 +62,16 @@ return function (RouteCollectorProxy $route)
 	$route->get('/event', [EventController::class,'index'])->setName('event.modules.index');
 	$route->get('/event/edit[/{idevent}]', [EventController::class, 'show'])->setName('event.modules.edit');
 	$route->get('/event/new', [EventController::class,'new'])->setName('event.modules.new');
+	$route->post('/event/update', [EventController::class, 'update'])->setName('event.modules.update');
+	$route->post('/event/create', [EventController::class, 'create'])->setName('event.modules.create');
 
 	// IMAGE OBJECT
 	$route->get('/imageObject', [ImageObjectController::class,'index'])->setName('imageObject.modules.index');
 	$route->get('/imageObject/edit[/{id}]', [ImageObjectController::class, 'edit'])->setName('imageObject.modules.edit');
 	$route->get('/imageObject/new', [ImageObjectController::class,'new'])->setName('imageObject.modules.new');
+
+	// INVOICE
+	$route->get('/invoice',[InvoiceController::class,'index'])->setName('invoice.modules.index');
 
 	// LOCAL BUSINESS
 	$route->get('/localBusiness', [LocalBusinessController::class,'index'])->setName('localBusiness.modules.index');

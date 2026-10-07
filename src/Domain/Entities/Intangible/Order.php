@@ -16,14 +16,23 @@ class Order extends Thing
 
 	public function __construct(array $value)
 	{
+		$value['@type'] = 'Order';
+
 		parent::__construct($value);
 
 		// SELLER
 		if (is_array($value['seller']) && $value['seller']['@type'] === 'Organization') {
 			$this->seller = new Organization($value['seller']);
+		} else {
+			$this->seller = $value['seller'] ?? null;
+		}
+		// CUSTOMER
+		if (isset($value['customer']) && is_array($value['customer']) && $value['customer']['@type'] === 'Organization') {
+			$this->customer = new Organization($value['customer']);
+		} else {
+			$this->customer = $value['customer'] ?? null;
 		}
 
-		$this->customer = $value['customer'] ?? null;
 		$this->orderDate = $value['orderDate'] ?? null;
 		$this->orderStatus = $value['orderStatus'] ?? null;
 		$this->paymentDueDate = $value['paymentDueDate'] ?? null;

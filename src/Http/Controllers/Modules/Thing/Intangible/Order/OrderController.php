@@ -41,8 +41,16 @@ readonly class OrderController
 		return $response;
 	}
 
+	/**
+	 * @throws GuzzleException
+	 */
 	public function new(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
+		$context = $request->getAttribute(RequestContext::class);
+		$this->orderView->setContext($context);
+		$dataUseCase = $this->orderUseCase->new($request->getQueryParams());
+		$this->orderView->new($dataUseCase);
+		$response->getBody()->write($this->orderView->render());
 		return $response;
 	}
 }
