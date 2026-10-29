@@ -41,8 +41,16 @@ class WebPageElementController extends ControllerAbstract
 		$idwebPageElement = $request->getAttributes()['idwebPageElement'];
 		$queryParams = $request->getQueryParams();
 		$useCaseData = $this->webPageElementUseCase->show($idwebPageElement, $queryParams);
-		$this->view->edit($useCaseData, $queryParams);
-		$response->getBody()->write($this->view->render());
+		if ($useCaseData['status'] !== true) {
+			$response = $response->withHeader('Content-Type', 'application/json')->withStatus(500);
+			$response->getBody()->write(json_encode($useCaseData));
+		} elseif (empty($useCaseData['data'])) {
+			$response = $response->withStatus(404);
+			$this->view->warning('WebPageElement not found');
+		} else {
+			$this->view->edit($useCaseData['data'][0], $queryParams);
+			$response->getBody()->write($this->view->render());
+		}
 		return $response;
 	}
 }

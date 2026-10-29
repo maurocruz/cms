@@ -15,50 +15,41 @@ class WebPageElementView extends CreativeWorkView
 
 	public function index(array $data = null, array $queryParams = []): void
 	{
-		if ($data['status'] === false) {
-			$this->warning($data['message']);
-		} else {
-			// NAVBAR PARENT
-			$data = $data['data'];
-			$webPageData = $data['isPartOf'] ?? null;
-			if ($webPageData) {
-				$webPage = $webPageData[0];
-				$webSiteData = $webPage['isPartOf'] ?? null;
-				// NAVBAR WEBSITE
-				if ($webSiteData) {
-					$webSite = $webSiteData[0];
-					$webSiteTypeBuilder = SupportHttp::typeBuilder($webSite);
-					$webSiteIdthing = $webSiteTypeBuilder->getIdthing();
-					$this->addHeader([
-						WebSiteComponentView::navbar(),
-						WebSiteComponentView::navbarItem($webSiteTypeBuilder),
-					]);
-				}
-				// NAVBAR WEB PAGE
-				$webPageTypeBuilder = SupportHttp::typeBuilder($webPage);
-				$webPageIdthing = $webPageTypeBuilder->getIdthing();
+		// NAVBAR PARENT
+		$webPageData = $data['isPartOf'] ?? null;
+		if ($webPageData) {
+			$webPage = $webPageData[0];
+			$webSiteData = $webPage['isPartOf'] ?? null;
+			// NAVBAR WEBSITE
+			if ($webSiteData) {
+				$webSite = $webSiteData[0];
+				$webSiteTypeBuilder = SupportHttp::typeBuilder($webSite);
+				$webSiteIdthing = $webSiteTypeBuilder->getIdthing();
 				$this->addHeader([
-					WebPageComponentView::navbar(['isPartOf' => $webSiteIdthing ?? null]),
-					WebPageComponentView::navbarItem($webPageTypeBuilder),
+					WebSiteComponentView::navbar(),
+					WebSiteComponentView::navbarItem($webSiteTypeBuilder),
 				]);
 			}
-
-			$this->addMain(
-				ComponentFactory::reactShell('webPageElement')->setIdIsPartOf($webPageIdthing ?? null)->ready()
-			);
+			// NAVBAR WEB PAGE
+			$webPageTypeBuilder = SupportHttp::typeBuilder($webPage);
+			$webPageIdthing = $webPageTypeBuilder->getIdthing();
+			$this->addHeader([
+				WebPageComponentView::navbar(['isPartOf' => $webSiteIdthing ?? null]),
+				WebPageComponentView::navbarItem($webPageTypeBuilder),
+			]);
 		}
+
+		$this->addMain(
+			ComponentFactory::reactShell('webPageElement')->setIdIsPartOf($webPageIdthing ?? null)->ready()
+		);
 	}
 
 	public function edit(array $data = null, array $queryParams =[]): void
 	{
-		if ($data['status'] === false) {
-			$this->warning($data['message']);
-		}
-		$webPageElementValue = $data['data'][0];
-		$webPageElement = new WebPageElement($webPageElementValue);
-
+		$webPageElement = new WebPageElement($data);
 		// PARENTS NAVBAR
-		$isPartOf = $webPageElementValue['isPartOf'] ?? null;
+		$isPartOf = $data['isPartOf'] ?? null;
+		$level = 2;
 		if ($isPartOf) {
 			$webPageValue = $isPartOf[0];
 			$webPage = new WebPage($webPageValue);
@@ -68,19 +59,19 @@ class WebPageElementView extends CreativeWorkView
 				$webSiteValue = $webPageIsPartOf[0];
 				$webSite = new WebSite($webSiteValue);
 				$this->addHeader([
-					WebSiteComponentView::navbarMaster('webSite', 3),
-					WebSiteComponentView::navbarWebSiteItem($webSite)
+					WebSiteComponentView::navbarMaster('webSite', $level),
+					WebSiteComponentView::navbarWebSiteItem($webSite, ++$level)
 				]);
 			}
 			// NAVBAR WEB PAGE
 			$this->addHeader([
-				WebPageComponentView::navbarThing($webPage, 5)
+				WebPageComponentView::navbarThing($webPage, ++$level)
 			]);
 		}
 
 		// NAVBAR WEB PAGE ELEMENT
 		$this->addHeader(
-			WebPageElementComponent::navbarThing($webPageElement, 6)
+			WebPageElementComponent::navbarThing($webPageElement, ++$level)
 		);
 
 		// FORM
