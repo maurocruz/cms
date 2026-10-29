@@ -60,11 +60,10 @@ readonly class EventController
 	 */
 	public function create(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
 	{
-		$type = $request->getAttributes()['type'];
 		$params = $request->getParsedBody();
 		$filesUpload = $request->getUploadedFiles();
 		$dataUseCase = $this->eventUseCase->create($params, $filesUpload);
-		$location = "/admin/".$type."/edit/".$dataUseCase['data']['id'.$type];
+		$location = "/admin/event/edit/".$dataUseCase['data']['idevent'];
 		return $response->withHeader('Location', $location)->withStatus(302);
 	}
 
