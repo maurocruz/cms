@@ -82,7 +82,7 @@ class ApiClient
 		$this->response = $this->client->get($this->url, $this->options);
 		$render = $this->render();
 		if (!$render) {
-			throw new Exception("Problema na conexão");
+			throw new Exception("Problema na conexão com a API");
 		}
 		return $render;
 	}
