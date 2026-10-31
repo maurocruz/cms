@@ -1,10 +1,11 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\Certification;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\Certification;
+use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
 use Plinct\Cms\Http\View\Template\Template;
-use Plinct\Cms\Support\Support;
 
 class CertificationView extends CreativeWorkView
 {
@@ -24,20 +25,26 @@ class CertificationView extends CreativeWorkView
 
 	public function new(array $data = null): void
 	{
-		$form = ComponentFactory::form("form-certification",['class'=>'form-basic form-certification']);
+
 		$this->addMain(
-			ComponentFactory::box()->expandingBox(_('New certification'), CertificationComponentView::form($form), true)
+			SupportHttp::box()->simpleBox(CertificationComponentView::formCertification(), _('New certification'))
 		);
 	}
 
 	public function edit(array $data = null): void
 	{
+		$certification = new Certification($data);
+
 		// NAVBAR
-		$typeBuilder = Support::typeBuilder($data);
-		$this->addHeader(CertificationComponentView::navbarItem($typeBuilder));
-		$form = ComponentFactory::form("form-certification",['class'=>'form-basic form-certification']);
-		$this->addMain(
-			ComponentFactory::box()->expandingBox(_('Edit certification'), CertificationComponentView::form($form, 'edit', $data), true)
+		$this->addHeader(
+			CertificationComponentView::navbarThing($certification)
 		);
+
+		// FORM
+		$this->addMain([
+			SupportHttp::box()->simpleBox(CertificationComponentView::formCertification('update', $certification), _('Edit certification')),
+			// IMAGE OBJECT
+			SupportHttp::reactShell('imageObject')->setIdHasPart($certification->idthing)->ready()
+		]);
 	}
 }

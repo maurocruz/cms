@@ -1,11 +1,9 @@
 <?php
 namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\Certification;
 
+use Plinct\Cms\Domain\Entities\CreativeWork\Certification;
 use Plinct\Cms\Http\Support\SupportHttp;
-use Plinct\Cms\Http\View\Component\Form\Form;
-use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkComponentView;
 use Plinct\Cms\Http\View\Modules\Thing\ThingComponentView;
-use Plinct\Tool\TypeBuilder;
 
 class CertificationComponentView extends ThingComponentView
 {
@@ -21,57 +19,39 @@ class CertificationComponentView extends ThingComponentView
 			->ready();
 	}
 
-	public static function navbarItem(TypeBuilder $typeBuilder, int $level = 4, array $tabs = []): array
-	{
-		$name = $typeBuilder->getValue('name');
-		$id = $typeBuilder->getId();
-		return SupportHttp::navbar()
-			->title(_($name))
-			->level(4)
-			->newTab("/admin/certification/edit/$id", SupportHttp::icons()->home())
-			->ready();
-	}
 
-	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
+	public static function formCertification(string $case = 'create', Certification $certification = null): array
 	{
-		return [];
-	}
+		$certification = $certification ?? new Certification();
 
-	public static function formCertification(Form $form, string $case = 'new', array $value = null): array
-	{
-		$about = $about ?? $value['about'] ?? null;
-		$issuedBy = $value['issuedBy'] ?? null;
-		$certificationStatus = $value['certificationStatus'] ?? null;
-		$datePublished = isset($value['datePublished']) ? substr($value['datePublished'],0,10) : null;
-		$expires = isset($value['expires']) ? substr($value['expires'],0,10) : null;
-		$certificationIdentification = $value['certificationIdentification'] ?? null;
 		// FORM
-		$form->action("/admin/certification/$case")->method('post');
+		$form = parent::form('certification', $case);
 		$form->addMandatories(['issuedBy']);
-		if (is_array($value) && $case !== 'new') {
-			$typeBuilder = SupportHttp::typeBuilder($value);
-			$idcertification = $typeBuilder->getId();
-			$form->input('idcertification',(string) $idcertification, 'hidden');
-		} elseif($about) {
+
+		if ($case === 'create') {
+			$form->input('idcertification',$certification->id, 'hidden');
+		} elseif ($certification->about) {
 			$form->input('action','redirectToSamePage', 'hidden');
 		}
+		// THING
+		$form = parent::formThing($form, $certification);
 		// CREATIVE WORK
-		$form = CreativeWorkComponentView::formThing($form, $value, true);
+		//$form = CreativeWorkComponentView::formThing($form, $value, true);
 		// certificationIdentification
-		$form->fieldsetWithInput('certificationIdentification', $certificationIdentification, _('Certification identification'));
+		$form->fieldsetWithInput('certificationIdentification', $certification->certificationIdentification, _('Certification identification'));
 		// about
-		$form->relationshipOneToOne('thing', _("About"), 'about', $about);
+		$form->relationshipOneToOne('thing', _("About"), 'about', $certification->about);
 		// issuedBy
-		$form->relationshipOneToOne('organization', _("Issued by"), 'issuedBy', $issuedBy);
+		$form->relationshipOneToOne('organization', _("Issued by"), 'issuedBy', $certification->issuedBy);
 		// certification status
-		$form->fieldsetWithRadio('certificationStatus',['0'=>_('inactive'), '1'=>_('active')], $certificationStatus, _("Certification status"));
+		$form->fieldsetWithRadio('certificationStatus',['0'=>_('inactive'), '1'=>_('active')], $certification->certificationStatus, _("Certification status"));
 		// datePublished
-		$form->fieldsetWithInput('datePublished', $datePublished, _("Date published"), 'date');
+		$form->fieldsetWithInput('datePublished', $certification->datePublished, _("Date published"), 'date');
 		// expíres
-		$form->fieldsetWithInput('expires', $expires, _("Date expires"), 'date');
+		$form->fieldsetWithInput('expires', $certification->expires, _("Date expires"), 'date');
 		// submit
 		$form->submitButtonSend();
-		if ($case === 'edit') {
+		if ($case === 'update') {
 			$form->submitButtonDelete('/admin/certification/delete');
 		}
 		return $form->ready();
