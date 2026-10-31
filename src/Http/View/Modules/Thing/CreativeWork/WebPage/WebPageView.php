@@ -3,7 +3,6 @@ namespace Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebPage;
 
 use Plinct\Cms\Domain\Entities\CreativeWork\WebPage;
 use Plinct\Cms\Domain\Entities\CreativeWork\WebSite;
-use Plinct\Cms\Http\Support\SupportHttp;
 use Plinct\Cms\Http\View\Component\ComponentFactory;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\CreativeWorkView;
 use Plinct\Cms\Http\View\Modules\Thing\CreativeWork\WebSite\WebSiteComponentView;
@@ -14,20 +13,19 @@ class WebPageView extends CreativeWorkView
 	public function index(array $data = null, array $queryParams = null): void
 	{
 		$idIsPartOf = null;
-		if ($data['status'] === true && !empty($data['data'])) {
-			$items = $data['data'];
-			$item = $items[0];
-			$typeBuilder = SupportHttp::typeBuilder($item);
-			$idIsPartOf = $typeBuilder->getIdthing();
+		// NAVBAR PARENT
+		if (array_key_exists('isPartOf',$queryParams) && isset($data[0])) {
+			$webSite = new WebSite($data[0]);
+			$idIsPartOf = $webSite->idthing;
 			$this->addHeader(
-				WebSiteComponentView::navbarItem($typeBuilder),
+				WebSiteComponentView::navbarWebSiteItem($webSite)
 			);
 		}
-
+		// NAVBAR MASTER
 		$this->addHeader(
 			WebPageComponentView::navbarMasterWebPage($queryParams)
 		);
-
+		// LIST
 		$this->addMain(
 			ComponentFactory::reactShell('webPage')->setIdHasPart($idIsPartOf)->setDataset('opensection',true)->ready()
 		);
@@ -75,15 +73,11 @@ class WebPageView extends CreativeWorkView
 	}
 	public function new(array $data = null, array $queryParams = []): void
 	{
-		if ($data['status'] === false) {
-			$this->warning($data['message']);
-		}
-		$webSiteValue = $data['data'][0];
-		$typeBuilder = SupportHttp::typeBuilder($webSiteValue);
+		$webSite = new WebSite($data);
 
 		// NAVBAR PARENT
 		$this->addHeader(
-			WebSiteComponentView::navbarItem($typeBuilder)
+			WebSiteComponentView::navbarWebSiteItem($webSite)
 		);
 
 		// NAVBAR MASTER
@@ -94,7 +88,7 @@ class WebPageView extends CreativeWorkView
 		// FORM
 		$this->addMain(
 			ComponentFactory::box()->simpleBox(
-				WebPageComponentView::formWebPage('create', $webSiteValue),
+				WebPageComponentView::formWebPage('create', $webSite),
 				_('New webPage')
 			)
 		);

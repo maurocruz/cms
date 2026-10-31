@@ -29,7 +29,12 @@ class WebPageController extends ControllerAbstract
 		$this->view->setContext($context);
 		$queryParams = $request->getQueryParams();
 		$useCaseData = $this->webPageUseCase->index($queryParams);
-		$this->view->index($useCaseData, $queryParams);
+		if ($useCaseData['status'] !== true) {
+			$response = $response->withStatus(404);
+			$this->view->notFound(_("WebPage not found!"));
+		} else {
+			$this->view->index($useCaseData['data'], $queryParams);
+		}
 		$response->getBody()->write($this->view->render());
 		return $response;
 	}
@@ -42,8 +47,12 @@ class WebPageController extends ControllerAbstract
 		$queryParams = $request->getQueryParams();
 		// USE CASE
 		$useCaseData = $this->webPageUseCase->show($idwebpage, $queryParams);
-		// VIEW
-		$this->view->edit($useCaseData, $queryParams);
+		if ($useCaseData['status'] !== true) {
+			$response = $response->withStatus(404);
+			$this->view->notFound(_("WebPage not found!"));
+		} else {
+			$this->view->edit($useCaseData, $queryParams);
+		}
 		$response->getBody()->write($this->view->render());
 		return $response;
 	}
@@ -57,7 +66,15 @@ class WebPageController extends ControllerAbstract
 		$this->view->setContext($context);
 		$queryParams = $request->getQueryParams();
 		$useCaseData = $this->webPageUseCase->create($queryParams);
-		$this->view->new($useCaseData, $queryParams);
+		if ($useCaseData['status'] !== true) {
+			$response = $response->withStatus(500);
+			$this->view->error($useCaseData['message']);
+		} else if (empty($useCaseData['data'])) {
+			$response = $response->withStatus(404);
+			$this->view->notFound(_("WebPage not found!"));
+		} else {
+			$this->view->new($useCaseData['data'][0], $queryParams);
+		}
 		$response->getBody()->write($this->view->render());
 		return $response;
 	}
