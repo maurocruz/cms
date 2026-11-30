@@ -74,7 +74,9 @@ class AuthenticationMiddleware implements MiddlewareInterface
 	  $context->setSitename($this->sitename);
 		$repo = $this->getRepo->getRepo();
 		$context->setVersion($repo['version'] ?? 'NAN');
-		$context->setCommit($repo['commit'] ?? null);
+		if (isset($repo['commit'])) {
+			$context->setCommit($repo['commit']);
+		}
 		$context->setQuery($query);
 
     if (session_status() === PHP_SESSION_NONE) {
