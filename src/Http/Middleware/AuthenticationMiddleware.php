@@ -43,7 +43,7 @@ class AuthenticationMiddleware implements MiddlewareInterface
 		}
 		$this->apiHost = isset($settings['apiHost']) && is_string($settings['apiHost']) ? $settings['apiHost'] : '';
 		$this->basedir = isset($settings['basedir']) && is_string($settings['basedir']) ? $settings['basedir'] : '';
-		$this->sitename = isset($settings['sitename']) && is_string($settings['sitename']) ? $settings['sitename'] : '';
+		$this->sitename = $_ENV['SITE_NAME'] ?? (isset($settings['sitename']) && is_string($settings['sitename']) ? $settings['sitename'] : '');
 	}
 
 	/**

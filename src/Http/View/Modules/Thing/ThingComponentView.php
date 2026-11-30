@@ -97,24 +97,6 @@ class ThingComponentView implements ModuleComponentViewInterface
 		return	$navbar->ready();
 	}
 
-	/**
-	 * @param string $name
-	 * @param string $id
-	 * @param string $nameParent
-	 * @param string $idparent
-	 * @param array|null $queryStrings
-	 * @return array
-	 */
-	public static function navbarParent(string $name, string $id, string $nameParent, string $idparent, array $queryStrings = null): array
-	{
-		return [];
-	}
-
-	/**
-	 * @param string $type
-	 * @param string $case
-	 * @return Form
-	 */
 	public static function form(string $type, string $case = 'create'): Form
 	{
 		$form = ComponentFactory::form("form-$type", ["class"=>"form-basic form-$type"]);
@@ -151,6 +133,8 @@ class ThingComponentView implements ModuleComponentViewInterface
 		}
 		// name
 		$form->fieldsetWithInput('name', $thing->name, $nameOfName ?? _('Name'));
+		// TYPE
+		$form->input('type', $thing->type, 'hidden');
 		// alternateName
 		if (!in_array('alternateName', $excludes)) {
 			$form->fieldsetWithInput('alternateName', $thing->alternateName, _('Alternate name'));
@@ -196,7 +180,7 @@ class ThingComponentView implements ModuleComponentViewInterface
 		$form->content("</div>");
 
 		// additionalType
-		if ($thing->type) {
+		if ($thing->type && $thing->idthing) {
 			$form->content(
 				ComponentFactory::reactShell($thing->type)->setProperty('additionalType')->setIdHasPart($thing->idthing)->ready()
 			);

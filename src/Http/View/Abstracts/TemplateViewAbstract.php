@@ -12,9 +12,9 @@ abstract class TemplateViewAbstract implements TemplateInterface
 	private array $querystring = [];
 	private RequestContext $context;
 
-	public function __construct(protected readonly Template $template)
-	{
-	}
+	public function __construct(
+		protected readonly Template $template
+	) { }
 
 	/**
 	 * @param RequestContext $context
@@ -107,8 +107,18 @@ abstract class TemplateViewAbstract implements TemplateInterface
 		$this->addMain("<div class='warning'><p>"._($message)."</p></div>");
 	}
 
+	public function notFound(string $message): void
+	{
+		$this->addMain("<div class='warning'><p>"._($message)."</p></div>");
+	}
+
 	public function notice(string $message): void
 	{
 		$this->addMain("<div class='notice'><p>"._($message)."</p></div>");
+	}
+
+	public function error(string $message): void
+	{
+		$this->addMain("<div class='error'><p>"._($message)."</p></div>");
 	}
 }

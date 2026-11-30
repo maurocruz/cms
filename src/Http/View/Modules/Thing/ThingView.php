@@ -11,7 +11,6 @@ class ThingView extends TemplateViewAbstract
 	protected string $type;
 	protected ?string $idthing = null;
 
-
 	/**
 	 * @param string $idthing
 	 */
@@ -20,7 +19,6 @@ class ThingView extends TemplateViewAbstract
 		$this->idthing = $idthing;
 	}
 
-
 	/**
 	 * @param string $type
 	 */
@@ -28,22 +26,6 @@ class ThingView extends TemplateViewAbstract
 	{
 		$this->type = $type;
 	}
-
-	public function index(array $data = null): void
-	{
-		// TODO: Implement index() method.
-	}
-
-	public function new(array $data = null): void
-	{
-		// TODO: Implement new() method.
-	}
-
-	public function edit(array $data = null): void
-	{
-		// TODO: Implement edit() method.
-	}
-
 
 	protected function formThing(Form $form, array $value = null, string $nameOfName = null, array $excludes = []): Form
 	{

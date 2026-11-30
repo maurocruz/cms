@@ -2,7 +2,7 @@
 namespace Plinct\Cms\Http\View\Contracts;
 
 use Plinct\Cms\Application\Context\RequestContext;
-use Plinct\Cms\Domain\Auth\Userlogged;
+use Plinct\Cms\Domain\User\Userlogged;
 
 interface TemplateInterface
 {

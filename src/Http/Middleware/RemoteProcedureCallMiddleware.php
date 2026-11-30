@@ -17,12 +17,11 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 readonly class RemoteProcedureCallMiddleware implements MiddlewareInterface
 {
-	private const string RPC_ATTRIBUTE = 'RPC';
-	private const string TYPE_SERVICE = 'Service';
-	private const string OFFER_IN_STOCK = 'InStock';
-
-	private const int CACHE_TTL_CONFIG_OK_SECONDS = 86400;     // 24 h
-	private const int CACHE_TTL_HOME_SECONDS = 10;     // 5 s
+	private const RPC_ATTRIBUTE = 'RPC';
+	private const TYPE_SERVICE = 'Service';
+	private const OFFER_IN_STOCK = 'InStock';
+	private const CACHE_TTL_CONFIG_OK_SECONDS = 86400;     // 24 h
+	private const CACHE_TTL_HOME_SECONDS = 10;     // 5 s
 
 	private ApiClient $api;
 	private string $apiHost;

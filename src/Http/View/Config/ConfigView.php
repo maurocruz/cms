@@ -21,6 +21,9 @@ class ConfigView extends TemplateViewAbstract
 				->newTab('/admin/thing', _('Thing'))
 				->ready()
 		);
+		// system info
+
+
 		// MODULES ENABLED
 		$modulesEnabled = $this->getContext()->getModulesEnabled();
 		$this->addMain([

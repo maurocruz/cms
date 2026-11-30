@@ -21,6 +21,21 @@ class PlaceView extends ThingView
 		);
 	}
 
+	public function new(array $data = null): void
+	{
+		// NAVBAR
+		$this->addHeader(
+			PlaceComponentView::navbarMaster('place',2)
+		);
+		// FORM
+		$this->addMain([
+			ComponentFactory::box()->simpleBox(
+				PlaceComponentView::formPlace(),
+				_('Create a new place'),
+			)
+		]);
+	}
+
 	public function edit(?array $data = []): void
 	{
 		$place = new Place($data);
