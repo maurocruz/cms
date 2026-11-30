@@ -9,9 +9,9 @@ use Psr\Http\Message\ServerRequestInterface;
 readonly class HomeController
 {
 
-	public function __construct(private HomeView $view)
-	{
-	}
+	public function __construct(
+		private HomeView $view
+	) { }
 
 	/**
 	 * @param ServerRequestInterface $request

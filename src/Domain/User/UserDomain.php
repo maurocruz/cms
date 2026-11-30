@@ -12,7 +12,7 @@ class UserDomain
 
 	public static array $privileges;
 
-	public const array FUNCTIONS = [
+	public const FUNCTIONS = [
 		'1'=>'visitor',
 		'2'=>'collaborator',
 		'3'=>'moderator',

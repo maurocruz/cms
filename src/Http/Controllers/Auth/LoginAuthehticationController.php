@@ -22,9 +22,9 @@ readonly class LoginAuthehticationController
 		unset($params['submit']);
 		$loginResponse = $this->loginUser->login($params['email'], $params['password']);
 		// IF FAIL
-		if (isset($loginResponse['status']) && $loginResponse['status'] === "fail")	{
+		if (isset($loginResponse['status']) && $loginResponse['status'] === false)	{
 			return $response->withHeader("Location", "/admin/auth/login?wrnc=" . SupportHttp::encodeCript($loginResponse['message']))->withStatus(302);
-		} elseif ($loginResponse) {
+		} elseif (isset($loginResponse['status']) && $loginResponse['status'] === true) {
 			return $response->withHeader("Location", $_SERVER['HTTP_REFERER'] ?? "/admin")->withStatus(302);
 		} else {
 			return $response->withHeader("Location", "/admin/auth/login?wrnc=" . SupportHttp::encodeCript("Login failed"))->withStatus(302);
