@@ -5,9 +5,9 @@ use Plinct\Web\Element\Element;
 
 class Box
 {
-	private const string CLASS_DROPDOWN_CONTRACTED = 'button-dropdown button-dropdown-contracted';
-	private const string CLASS_DROPDOWN_EXPANDED = 'button-dropdown button-dropdown-expanded';
-	private const string CLASS_BOX_EXPANDING = 'box box-expanding';
+	private const CLASS_DROPDOWN_CONTRACTED = 'button-dropdown button-dropdown-contracted';
+	private const CLASS_DROPDOWN_EXPANDED = 'button-dropdown button-dropdown-expanded';
+	private const CLASS_BOX_EXPANDING = 'box box-expanding';
 
 	/**
 	 * @return string

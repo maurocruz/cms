@@ -75,7 +75,7 @@ abstract class TemplateAbstract
 			$this->FOOTER
 		];
 		$this->BODY['content'][] = $this->CONTENT;
-		$this->BODY['content'][] = '<script type="module" src="https://plinct.com.br/static/dist/plinct-shell/v6/bundle.js"></script>';
+		$this->BODY['content'][] = '<script type="module" src="https://plinct.com.br/static/dist/plinct-shell/v6/plinct-shell.js"></script>';
 		return $this->BODY;
 	}
 

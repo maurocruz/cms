@@ -5,58 +5,49 @@ interface NavbarInterface
 {
 	/**
 	 * @param string|null $title
-	 * @return NavbarInterface
 	 */
-	public function setTitle(?string $title): NavbarInterface;
+	public function setTitle(?string $title): static;
 
 	/**
 	 * @param array|null $search
-	 * @return NavbarInterface
 	 */
-	public function setSearch(?array $search): NavbarInterface;
+	public function setSearch(?array $search): static;
 
   /**
    * @param string $type
-   * @return NavbarInterface
    */
-  public function type(string $type): NavbarInterface;
+  public function type(string $type): static;
 
   /**
    * @param int $level
-   * @return NavbarInterface
    */
-  public function level(int $level): NavbarInterface;
+  public function level(int $level): static;
 
   /**
    * @param string $link
    * @param string $text
-   * @return NavbarInterface
    */
-  public function newTab(string $link, string $text): NavbarInterface;
+  public function newTab(string $link, string $text): static;
 
   /**
    * @param string $title
-   * @return NavbarInterface
    */
-  public function title(string $title): NavbarInterface;
+  public function title(string $title): static;
 
   /**
    * @param $content
-   * @return NavbarInterface
    */
-  public function content($content): NavbarInterface;
+  public function content($content): static;
 
 	/**
 	 * @param array $dataPropertiesValue
-	 * @return NavbarInterface
 	 */
-  public function search(array $dataPropertiesValue = []): NavbarInterface;
+  public function search(array $dataPropertiesValue = []): static;
 
 	/**
 	 * @param array $modulesAvailable
-	 * @return NavbarInterface
 	 */
-	public function setModulesAvailable(array $modulesAvailable): NavbarInterface;
+	public function setModulesAvailable(array $modulesAvailable): static;
 
   /**
    * @return array

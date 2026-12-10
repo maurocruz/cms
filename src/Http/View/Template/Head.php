@@ -31,6 +31,7 @@ class Head
 		$returns .= '<meta name="viewport" content="width=device-width">';
 		$returns .= "<link rel='shortcut icon' href='$this->host/favicon.ico' type='image/x-icon'>";
 		$returns .= '<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">';
+		$returns .= '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.2/dist/leaflet.css" integrity="sha256-wxn0bvASs4VWLkNdZLbtMJxJSk7hbXmj96XO2R0y0bk=" crossorigin="">';
 		$returns .= "<style>$cssReset</style>";
 		$returns .= "<style>$cssEstilos</style>";
 		$returns .= "<style>$cssStyle</style>";

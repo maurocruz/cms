@@ -21,11 +21,11 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 		$this->setWrapper();
   }
 
-  /**
-   * @param string $type
-   * @return NavbarInterface
-   */
-  public function type(string $type): NavbarInterface
+	/**
+	 * @param string $type
+	 * @return Navbar
+	 */
+  public function type(string $type): static
   {
     $this->setType($type);
     return $this;
@@ -33,9 +33,9 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 
 	/**
 	 * @param int $level
-	 * @return NavbarInterface
+	 * @return Navbar
 	 */
-  public function level(int $level = 2): NavbarInterface
+  public function level(int $level = 2): static
   {
 		$this->level = $level;
     $this->setAttributes("class", "menu menu$level");
@@ -44,9 +44,9 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 
 	/**
 	 * @param array $modulesAvailable
-	 * @return NavbarInterface
+	 * @return Navbar
 	 */
-	public function setModulesAvailable(array $modulesAvailable): NavbarInterface
+	public function setModulesAvailable(array $modulesAvailable): static
 	{
 		$modulesEnabled = ConfigDomain::getModulesEnabled();
 		if ($modulesEnabled) {
@@ -61,29 +61,33 @@ class Navbar extends NavbarAbstract implements NavbarInterface
 		return $this;
 	}
 
-  /**
-   * @param string $link
-   * @param string $text
-   * @param array|null $attributes
-   * @return NavbarInterface
-   */
-  public function newTab(string $link, string $text, array $attributes = null): NavbarInterface
+	/**
+	 * @param string $link
+	 * @param string $text
+	 * @param array|null $attributes
+	 * @return Navbar
+	 */
+  public function newTab(string $link, string $text, array $attributes = null): static
   {
 		$this->setTabs([$link => $text], $attributes);
     return $this;
   }
 
-  /**
-   * @param string $title
-   * @return NavbarInterface
-   */
-  public function title(string $title): NavbarInterface
+	/**
+	 * @param string $title
+	 * @return Navbar
+	 */
+  public function title(string $title): static
   {
 		$this->setTitle($title);
     return $this;
   }
 
-  public function search(array $dataPropertiesValue = []): NavbarInterface
+	/**
+	 * @param array $dataPropertiesValue
+	 * @return $this
+	 */
+  public function search(array $dataPropertiesValue = []): static
   {
 		if (!array_key_exists('searchby', $dataPropertiesValue)) {
 			$dataPropertiesValue['searchby'] = 'name';

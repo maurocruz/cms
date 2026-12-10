@@ -30,9 +30,9 @@ abstract class NavbarAbstract
 
 	/**
 	 * @param string|null $title
-	 * @return NavbarInterface
+	 * @return NavbarAbstract
 	 */
-	public function setTitle(?string $title): NavbarInterface
+	public function setTitle(?string $title): static
 	{
 		$this->title = $title;
 		return $this;
@@ -43,7 +43,7 @@ abstract class NavbarAbstract
 	 * @param array|null $attributes
 	 * @return NavbarAbstract
 	 */
-	public function setTabs(?array $tabs, array $attributes = null): NavbarAbstract
+	public function setTabs(?array $tabs, array $attributes = null): static
 	{
 		if (is_array($tabs)) {
 			foreach ($tabs as $link => $value) {
@@ -58,7 +58,7 @@ abstract class NavbarAbstract
 	 * @param int $level
 	 * @return NavbarAbstract
 	 */
-	public function setLevel(int $level = 2): NavbarAbstract
+	public function setLevel(int $level = 2): static
 	{
 		$this->level = $level;
 		return $this;
@@ -66,9 +66,9 @@ abstract class NavbarAbstract
 
 	/**
 	 * @param array|null $search
-	 * @return NavbarInterface
+	 * @return NavbarAbstract
 	 */
-	public function setSearch(?array $search): NavbarInterface
+	public function setSearch(?array $search): static
 	{
 		$this->search = $search;
 		return $this;
@@ -101,9 +101,9 @@ abstract class NavbarAbstract
 
 	/**
 	 * @param $content
-	 * @return NavbarInterface
+	 * @return NavbarAbstract
 	 */
-  public function content($content): NavbarInterface
+  public function content($content): static
   {
     $this->wrapper['content'][] = $content;
     return $this;
